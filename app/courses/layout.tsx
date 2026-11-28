@@ -1,5 +1,5 @@
-import CoursePresentation from '../components/CoursePresentation';
-import UniformCourseNav from '../components/UniformCourseNav';
+import UnifiedCourseShell from "../components/UnifiedCourseShell";
+import { getCoursePaths } from "./learning-paths";
 export default function CoursesLayout({children}:{children:React.ReactNode}) {
- return <><UniformCourseNav/><CoursePresentation>{children}</CoursePresentation></>;
+ return <UnifiedCourseShell paths={getCoursePaths()}>{children}</UnifiedCourseShell>;
 }

@@ -63,6 +63,7 @@ export const featuredVisualPaths = [
   "/courses/aws-solutions-architect-professional",
   "/courses/aws-generative-ai-developer-professional",
   "/courses/aws-security-specialty",
+  "/courses/aws-cloudops-engineer-associate",
 ];
 export const courseDirectory = providers.flatMap(provider =>
   provider.links.filter(([, href]) => href.startsWith("/courses/")).map(([label, href]) => {

@@ -1,0 +1,30 @@
+import aif from "./aws-ai-practitioner/visual-lesson-map.json";
+import aip from "./aws-generative-ai-developer-professional/visual-lesson-map.json";
+import sap from "./aws-solutions-architect-professional/visual-lesson-map.json";
+import saa from "./aws-solutions-architect-associate/visual-plan.json";
+import dva from "./aws-developer-associate/visual-plan.json";
+import scs from "./aws-security-specialty/visual-plan.json";
+import soa from "./aws-cloudops-engineer-associate/visual-course.json";
+import {publishedModuleLessons} from "../components/SapPublishedLessons";
+
+export type LearningModule = {id:string;title:string;lessons:string[];kind:"lessons"|"practice"|"labs";pending?:number};
+export type CoursePath = { key:string; modules:LearningModule[]; sections:{route:string;label:string}[] };
+type ModuleName = {id:string;title:string};
+function modules(list:ModuleName[], ids:(id:string,index:number)=>string[],special:Record<string,{title:string;kind:"practice"|"labs"}>={}):LearningModule[]{
+ return list.map((m,i)=>{const extra=special[m.id];return {id:m.id,title:extra?.title??m.title,lessons:ids(m.id,i),kind:extra?.kind??"lessons" as const};})
+  .filter(m=>m.lessons.length>0||m.kind!=="lessons");
+}
+const allExamSections=[{route:"exam-objectives",label:"Exam objectives"},{route:"services",label:"Course services"}];
+const visuals:Record<string,CoursePath>={
+ "aws-ai-practitioner":{key:"aif",modules:modules(aif.modules,id=>aif.lessons.filter(l=>l.moduleId===id&&l.asset).map(l=>l.id),{"14":{title:"Practice exam",kind:"practice"}}),sections:allExamSections},
+ "aws-generative-ai-developer-professional":{key:"aip",
+   modules:modules(aip.modules.filter(m=>m.id!=="18").concat(aip.modules.filter(m=>m.id==="18")),
+     id=>((aip.lessonsByModule as Record<string,unknown[]>)[id]??[]).map((_,i)=>`aip-${id}-${i+1}`),
+     {"18":{title:"Exam preparation",kind:"practice"},"19":{title:"GenAI troubleshooting",kind:"labs"}}),sections:allExamSections},
+ "aws-solutions-architect-professional":{key:"sap",modules:modules(sap.modules,id=>id==="26"||id==="27"?[]:publishedModuleLessons(id).filter(l=>l.asset&&l.status==="qa-passed").map(l=>l.id),{"26":{title:"Console walkthroughs and labs",kind:"labs"},"27":{title:"Integrated architecture cases and practice exam",kind:"practice"}}),sections:[]},
+ "aws-solutions-architect-associate":{key:"saa",modules:modules(saa.modules,(_,i)=>saa.modules[i].lessons.map(l=>l.id)),sections:[]},
+ "aws-developer-associate":{key:"dva",modules:modules(dva.modules,(_,i)=>dva.modules[i].lessons.map(l=>l.id)),sections:[]},
+ "aws-security-specialty":{key:"scs",modules:modules(scs.modules,(id,i)=>scs.modules[i].slides.map(s=>"lessonId" in s&&typeof s.lessonId==="string"?s.lessonId:`scs-${id}-${s.number}`)),sections:allExamSections},
+ "aws-cloudops-engineer-associate":{key:"soa",modules:soa.modules.map(m=>({id:m.id,title:m.title,pending:m.pending,kind:"lessons",lessons:m.lessons.map(l=>l.id)})),sections:[]}
+};
+export function getCoursePaths(){return visuals;}
