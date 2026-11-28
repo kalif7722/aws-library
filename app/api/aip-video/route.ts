@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 
-const ROOT = "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/aip";
+import { AIP_MEDIA_ROOT as ROOT, AIP_REVIEWED_REVISION, resolveAipReviewedRelease } from "../_shared/aip-reviewed-release";
 const CONFIG: Record<string, {
   prefix: string;
   revision: string;
@@ -1107,6 +1107,18 @@ export async function GET(request: NextRequest) {
     return Response.json({error:"Invalid module or part."},{status:400});
   const key=part ? `${module}-${part}` : module;
   const config=CONFIG[key];
+  const reviewed=await resolveAipReviewedRelease(module,part);
+  if(reviewed) {
+    const rev=encodeURIComponent(AIP_REVIEWED_REVISION);
+    return response("ready",{
+      module,part,title:config?.title??reviewed.scenes[0].title,
+      revision:AIP_REVIEWED_REVISION,videoUrl:`${reviewed.url}.mp4?v=${rev}`,
+      captionsUrl:`/api/aip-video-captions?module=${module}&part=${part}&rev=${rev}`,
+      transcriptUrl:`${reviewed.url}-transcript.txt?v=${rev}`,
+      durationSeconds:reviewed.duration,
+      chapters:reviewed.scenes.map(scene=>({slide:scene.slide,title:scene.title,startSeconds:scene.start_seconds,durationSeconds:scene.duration_seconds}))
+    });
+  }
   const prefix=config?.prefix ?? (part
     ? `module-${module}/part-${part}/aip-module-${module}-part-${part}`
     : `module-${module}/aip-module-${module}`);

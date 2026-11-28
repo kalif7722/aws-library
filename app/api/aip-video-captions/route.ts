@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 
-const ROOT = "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/aip";
+import { AIP_MEDIA_ROOT as ROOT, AIP_REVIEWED_REVISION, resolveAipReviewedRelease } from "../_shared/aip-reviewed-release";
 const CAPTIONS: Record<string, string> = {
   "00": "module-00/aip-module-00.vtt",
   "01-01": "module-01/part-01/aip-module-01-part-01.vtt",
@@ -135,6 +135,13 @@ export async function GET(request: NextRequest) {
   const key = part ? `${module}-${part}` : module;
   if (!/^[0-9]{2}$/.test(module) || (part !== null && !/^[0-9]{2}$/.test(part)))
     return new Response("Invalid video ID", { status: 400 });
+  const requestedRevision=request.nextUrl.searchParams.get("rev");
+  if(requestedRevision===AIP_REVIEWED_REVISION){
+    const reviewed=await resolveAipReviewedRelease(module,part);
+    return reviewed?new Response(reviewed.captions,{headers:{
+      "Content-Type":"text/vtt; charset=utf-8","Cache-Control":"no-store, max-age=0"
+    }}):new Response("Reviewed captions not ready",{status:404});
+  }
   const captionPath = CAPTIONS[key] ?? (part
     ? `module-${module}/part-${part}/aip-module-${module}-part-${part}.vtt`
     : `module-${module}/aip-module-${module}.vtt`);
