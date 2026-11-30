@@ -5,6 +5,7 @@ import saa from "./aws-solutions-architect-associate/visual-plan.json";
 import dva from "./aws-developer-associate/visual-plan.json";
 import scs from "./aws-security-specialty/visual-plan.json";
 import soa from "./aws-cloudops-engineer-associate/visual-course.json";
+import clf from "./aws-cloud-practitioner/visual-course.json";
 import dea from "./aws-data-engineer-associate/visual-course.json";
 import {publishedModuleLessons} from "../components/SapPublishedLessons";
 
@@ -26,6 +27,7 @@ const visuals:Record<string,CoursePath>={
  "aws-solutions-architect-associate":{key:"saa",modules:modules(saa.modules,(_,i)=>saa.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-developer-associate":{key:"dva",modules:modules(dva.modules,(_,i)=>dva.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-security-specialty":{key:"scs",modules:modules(scs.modules,(id,i)=>scs.modules[i].slides.map(s=>"lessonId" in s&&typeof s.lessonId==="string"?s.lessonId:`scs-${id}-${s.number}`)),sections:allExamSections},
+ "aws-cloud-practitioner":{key:"clf",modules:modules(clf.modules,(_,i)=>clf.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-data-engineer-associate":{key:"dea",modules:modules(dea.modules,(_,i)=>dea.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-cloudops-engineer-associate":{key:"soa",modules:soa.modules.map(m=>({id:m.id,title:m.title,pending:m.pending,kind:"lessons",lessons:m.lessons.map(l=>l.id)})),sections:[]}
 };

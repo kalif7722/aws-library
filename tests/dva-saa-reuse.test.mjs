@@ -2,13 +2,21 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import links from '../app/components/DvaSaaReuseSourceLinks.json' with {type:'json'};
 import lock from '../scripts/dva-saa-derivative-source-lock.json' with {type:'json'};
+import saa from '../app/courses/aws-solutions-architect-associate/visual-plan.json' with {type:'json'};
 import dva from '../app/courses/aws-developer-associate/visual-plan.json' with {type:'json'};
 import {resolveDvaSaaReuseAssets as resolve} from '../app/components/DvaSaaReuseAssets.ts';
 
-test('production catalog resolves exactly the four approved stable source IDs and no DVA-owned derivatives', () => {
+test('production catalog resolves exactly the approved stable source IDs and no DVA-owned derivatives', () => {
  const actual=Object.assign({},...dva.modules.map(m=>resolve(m.id,m.lessons)));
- assert.deepEqual(actual,Object.fromEntries(Object.entries(links).map(([id,l])=>[id,l.fallbackAsset])));
- assert.equal(Object.keys(actual).length,4);
+ const exact = Object.fromEntries(Object.entries(links).map(([id,l])=>{
+  const source=saa.modules.find(m=>m.id===l.sourceModule)?.lessons.find(lesson=>lesson.id===l.sourceId);
+  assert.equal(source?.status,'reviewed',id);
+  return [id,source.asset];
+ }));
+ assert.deepEqual(actual,exact);
+ assert.equal(links['dva-08-002'].sourceId,'saa-10-003');
+ assert.equal(links['dva-08-005'].sourceId,'saa-10-002');
+ assert.equal(Object.keys(actual).length,Object.keys(links).length);
  assert.equal(Object.keys(lock.derivatives).length,41);
  assert.ok(Object.keys(lock.derivatives).every(id=>!Object.hasOwn(actual,id)));
 });
