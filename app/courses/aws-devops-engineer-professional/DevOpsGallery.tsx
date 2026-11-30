@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useStudyProgress, StudyStatus } from "../../components/StudyProgress";
 type Lesson = { id:string; number:number; title:string; src:string; width:number; height:number };
-export function DevOpsGallery({module,lessons}:{module:string;lessons:Lesson[]}) {
+export function DevOpsGallery({module,lessons,caseIds=[]}:{module:string;lessons:Lesson[];caseIds?:string[]}) {
   const dialog=useRef<HTMLDialogElement>(null);
   const openButton=useRef<HTMLButtonElement|null>(null);
   const [query,setQuery]=useState("");
@@ -32,7 +32,16 @@ export function DevOpsGallery({module,lessons}:{module:string;lessons:Lesson[]})
     }}>
       {selection&&<><header><div><small>MODULE {module} · LESSON {(active??0)+1} OF {lessons.length}</small><h2 id="dop-viewer-title">{selection.title}</h2></div>
         <nav aria-label="Slide controls"><button type="button" onClick={()=>navigate(-1)} disabled={active===0} aria-label="Previous slide">←</button><button type="button" onClick={()=>navigate(1)} disabled={active===lessons.length-1} aria-label="Next slide">→</button><button type="button" aria-label="Close slide" onClick={close}>✕</button></nav>
-      </header><img src={selection.src} alt={selection.title} width={selection.width} height={selection.height}/></>}
+      </header>{caseIds.includes(selection.id)&&<p><a href={`#case-${selection.id}`} onClick={event=>{
+        const target=document.getElementById(`case-${selection.id}`);
+        if(!target)return;
+        event.preventDefault();
+        openButton.current=null;
+        close();
+        window.history.replaceState(null,"",`#case-${selection.id}`);
+        target.focus({preventScroll:true});
+        target.scrollIntoView();
+      }}>Work through the scenario</a></p>}<img src={selection.src} alt={selection.title} width={selection.width} height={selection.height}/></>}
     </dialog>
   </>;
 }

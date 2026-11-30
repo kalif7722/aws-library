@@ -1,0 +1,103 @@
+{
+  "cases": [
+    {
+      "id": "dop-02-003c",
+      "module": "02",
+      "title": "The artifact exists. Why did deploy fail?",
+      "setup": "A cross-account deployment passes build and approval, then fails retrieving the artifact. The target action has assumed its intended role. Object access is confirmed, but CloudTrail shows a denied KMS Decrypt on the exact artifact key for that consumer role.",
+      "evidence": [
+        "The build is green and artifact digest H1 exists.",
+        "The target action role can read the intended S3 object.",
+        "The denied decrypt event identifies the artifact key and consumer."
+      ],
+      "question": "Do you rerun the build, broaden S3 access, or repair the specific key authorization?",
+      "answer": "Repair the specific authorization for the actual consumer and key. Check both sides of the cross-account KMS authorization; don't grant broader bucket or account-wide access or rebuild an unchanged artifact.",
+      "verify": "Retry the same approved artifact. Confirm the digest is still H1, the passed deploy and successful decrypt are recorded, and a different artifact or identity is still denied.",
+      "src": "/course-visuals/dop-c02/module-02/dop-02-003c-1ea860cacc45.webp"
+    },
+    {
+      "id": "dop-08-011c",
+      "module": "08",
+      "title": "Will this stack update undo the hotfix?",
+      "setup": "During a documented incident, the team tightened an application security rule outside CloudFormation. The next approved feature deployment was built from an older template. On this supported resource, a drift-aware preview shows that the update would reverse the hotfix.",
+      "evidence": [
+        "Previous deployment: original rule.",
+        "Live resource: emergency rule narrowed.",
+        "Proposed update: stale template would restore the old rule."
+      ],
+      "question": "Run the change set, permanently hide the drift, or update the source and preview again?",
+      "answer": "Confirm the emergency change with its owner. If it is the desired state, record it in the template and preview again; if temporary, get explicit approval for a planned restoration. Do not blindly make live and source match by weakening the rule.",
+      "verify": "Confirm the new preview preserves the intended rule. Deploy an approved change, then verify both the expected security configuration and normal workload access.",
+      "src": "/course-visuals/dop-c02/module-08/dop-08-011c-0fdea58f94c9.webp"
+    },
+    {
+      "id": "dop-13-018c",
+      "module": "13",
+      "title": "The ECS canary is failing. Promote or roll back?",
+      "setup": "A checkout canary routes 10% to green and 90% to blue. In this illustrative evaluation window, green's 5xx rate is 4.8%, blue's is 0.3%, and the configured green alarm threshold is 2%. This is an alarm-backed rollback configuration.",
+      "evidence": [
+        "90% blue / 10% green traffic.",
+        "Blue 0.3% errors; green 4.8% errors.",
+        "Green crossed the configured 2% threshold; alarm is in ALARM."
+      ],
+      "question": "Promote, increase the fleet size, or let the configured rollback restore blue traffic?",
+      "answer": "Roll back rather than promote. An alarm on the green revision caught a regression that an aggregate metric could obscure. Preserve deployment events and logs for diagnosis.",
+      "verify": "Verify blue serves traffic again, synthetic checkout succeeds, and the user-facing error rate returns toward its pre-release baseline. A rollback status alone is not proof.",
+      "src": "/course-visuals/dop-c02/module-13/dop-13-018c-d882cd89dd42.webp"
+    },
+    {
+      "id": "dop-13-012c",
+      "module": "13",
+      "title": "The queue is aging but CPU is low",
+      "setup": "An SQS-backed checkout worker has a growing queue and older messages. CPU is 38% and application deadlines are slipping. Most job families complete normally, but one class of messages repeatedly fails and appears in the configured dead-letter queue.",
+      "evidence": [
+        "Oldest-message age rises through consecutive windows.",
+        "CPU stays at 38%; queue depth alone does not identify the cause.",
+        "The DLQ shows repeated failures for the same message class."
+      ],
+      "question": "Scale on CPU, redrive everything, or separate bad messages from normal backlog first?",
+      "answer": "Investigate the failure class and isolate it. If healthy jobs still fall behind, adjust worker capacity against backlog per worker within limits. Fix the failure before a controlled redrive rather than recycling bad messages.",
+      "verify": "Healthy backlog and age fall, the repaired test messages succeed, and the DLQ remains stable after a small controlled replay.",
+      "src": "/course-visuals/dop-c02/module-13/dop-13-012c-0adf92f46de8.webp"
+    },
+    {
+      "id": "dop-17-010c",
+      "module": "17",
+      "title": "Did the recovery drill meet both objectives?",
+      "setup": "The business allows 10 minutes of outage and 5 minutes of data loss. The simulated incident starts at 10:00. The restored data is current through 09:56, and the first successful authenticated checkout arrives at 10:09 after an isolated restore.",
+      "evidence": [
+        "The restored recovery point is 09:56.",
+        "The disruption started at 10:00.",
+        "The agreed functional checkout test passes at 10:09."
+      ],
+      "question": "Work out both observed times. Does the drill meet both objectives?",
+      "answer": "The observed data-loss window is 4 minutes and the recovery time is 9 minutes. Both meet this exercise's thresholds. The backup finishing or the instance starting does not establish the end of user impact.",
+      "verify": "Record the recovery-point timestamp, the end-to-end checkout result, and the elapsed time. Capture the recovered application state and confirm key records before signing off.",
+      "src": "/course-visuals/dop-c02/module-17/dop-17-010c-12e2596efeb1.webp"
+    },
+    {
+      "id": "dop-20-004c",
+      "module": "20",
+      "title": "A compliance finding arrives. What should automation change?",
+      "setup": "A central EventBridge rule sees an AWS Config finding for a training bucket. An approved workflow can remediate that scoped training resource, while production and exception-tagged resources require a different review route.",
+      "evidence": [
+        "A duplicated event arrives with the same resource and finding context.",
+        "The training bucket is in the approved account and scope.",
+        "The production example is explicitly outside automatic remediation."
+      ],
+      "question": "Run automation on every finding, or confirm current state and scope before remediating?",
+      "answer": "Check the current state because a finding can be stale, then confirm scope and lack of an exception. Run only the approved document with a scoped role, handle duplicates idempotently, and route the production example for review.",
+      "verify": "Re-evaluate compliance, check the expected app access still works, and retain the automation and audit records. Confirm the production example was untouched.",
+      "src": "/course-visuals/dop-c02/module-20/dop-20-004c-a2268b4ecdcc.webp"
+    }
+  ],
+  "revisionModule": "24",
+  "targetIds": [
+    "dop-02-003c",
+    "dop-08-011c",
+    "dop-13-012c",
+    "dop-13-018c",
+    "dop-17-010c",
+    "dop-20-004c"
+  ]
+}
