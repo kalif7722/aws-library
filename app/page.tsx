@@ -29,6 +29,7 @@ export default function LearningHome(){
           <PortalResume className="portal-button portal-resume"/>
           <a className="portal-button portal-primary" href="/courses">Browse courses <ArrowRight size={17} aria-hidden="true"/></a>
           <a className="portal-button" href="/services">Explore services</a>
+          <a className="portal-button" href="/troubleshooting/simulators/aws/sap">Open SAP-C02 architecture lab</a>
           <a className="portal-button" href="/troubleshooting/simulators/aws/practice?lab=s3-bucket">Try the Amazon S3 lab</a>
         </div>
       </div>
