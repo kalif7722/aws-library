@@ -10,6 +10,30 @@ export function Az305Gallery({module,lessons}:{module:string;lessons:Lesson[]}) 
   const [active,setActive]=useState<number|null>(null);
   const selection=active===null?null:lessons[active];
   const study=useStudyProgress("az305",selection?.id??null);
+  useEffect(()=>{
+    const url=new URL(window.location.href);
+    const requested=url.searchParams.get("lesson");
+    if(requested){
+      const index=lessons.findIndex(lesson=>lesson.id===requested);
+      if(index>=0)setActive(index);
+    }
+  },[lessons]);
+  useEffect(()=>{
+    if(!selection)return;
+    const url=new URL(window.location.href);
+    url.searchParams.set("lesson",selection.id);
+    window.history.replaceState(window.history.state,"",url);
+    window.dispatchEvent(new Event("course-lesson-change"));
+  },[selection]);
+  function clearSelection(){
+    setActive(null);
+    const url=new URL(window.location.href);
+    url.searchParams.delete("lesson");
+    window.history.replaceState(window.history.state,"",url);
+    (openButton.current??document.querySelector<HTMLButtonElement>(
+      `#visual-lessons [data-lesson-id="${selection?.id??""}"]`
+    ))?.focus();
+  }
   function close(){dialog.current?.close();}
   function navigate(delta:number){setActive(i=>i===null?i:Math.max(0,Math.min(lessons.length-1,i+delta)));}
   useEffect(()=>{
@@ -26,11 +50,11 @@ export function Az305Gallery({module,lessons}:{module:string;lessons:Lesson[]}) 
         <div><small>LESSON {String(index+1).padStart(2,"0")}</small><strong>{l.title}</strong><StudyStatus completed={study.completed.includes(l.id)}/></div>
       </button>)}</div>
     {term&&!matches.length&&<p>No lessons match your search.</p>}
-    <dialog ref={dialog} className="cloudops-dialog" aria-labelledby="cloudops-viewer-title" onClose={()=>{setActive(null);openButton.current?.focus();}} onKeyDown={e=>{
+    <dialog ref={dialog} className="cloudops-dialog az305-dialog" aria-labelledby="cloudops-viewer-title" onClose={clearSelection} onKeyDown={e=>{
       if(e.key==="ArrowLeft"){e.preventDefault();navigate(-1);}
       if(e.key==="ArrowRight"){e.preventDefault();navigate(1);}
     }}>
-      {selection&&<><header><div><small>MODULE {module} · LESSON {(active??0)+1} OF {lessons.length}</small><h2 id="cloudops-viewer-title">{selection.title}</h2></div>
+      {selection&&<><header><div><small>MODULE {module} · LESSON {(active??0)+1} OF {lessons.length}</small><h2 id="cloudops-viewer-title">{selection.title}</h2><StudyStatus completed={study.completed.includes(selection.id)}/></div>
         <nav aria-label="Slide controls"><button type="button" onClick={()=>navigate(-1)} disabled={active===0} aria-label="Previous slide">←</button><button type="button" onClick={()=>navigate(1)} disabled={active===lessons.length-1} aria-label="Next slide">→</button><button type="button" aria-label="Close slide" onClick={close}>✕</button></nav>
       </header><img src={selection.src} alt={selection.title} width={selection.width} height={selection.height}/></>}
     </dialog>

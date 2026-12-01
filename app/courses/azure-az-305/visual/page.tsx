@@ -1,30 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import curriculum from "../visual-course.json";
 import "../az305-visual.css";
 
-const base = "/courses/azure-az-305";
-const total = curriculum.modules.reduce((sum, module) => sum + module.lessons.length, 0);
-export const metadata: Metadata = {
-  title: "AZ-305 Visual Lessons",
-  description: "Design infrastructure solutions on Microsoft Azure through worked visual lessons.",
+const base="/courses/azure-az-305";
+export const metadata:Metadata={
+ title:"AZ-305 Visual Lessons",
+ description:"Design infrastructure solutions on Microsoft Azure through worked visual lessons.",
 };
-export default function Az305VisualCourse() {
-  return <main className="cloudops-visual cloudops-module">
-    <nav className="cloudops-path" aria-label="Course navigation"><Link href={base}>← AZ-305 course overview</Link></nav>
-    <header className="cloudops-header">
-      <p className="cloudops-eyebrow">MICROSOFT AZURE · AZ-305</p>
-      <h1>Azure Solutions Architect: Visual Lessons</h1>
-      <p>{total} reviewed visual lessons available. More modules and lessons are in preparation.</p>
-    </header>
-    <ol className="az305-module-list" aria-label="AZ-305 modules">
-      {curriculum.modules.map(module => <li key={module.id}>
-        <span>MODULE {module.id}</span>
-        {module.lessons.length
-          ? <Link href={base + "/visual/module-" + module.id}>{module.title}</Link>
-          : <strong>{module.title}</strong>}
-        <small>{module.lessons.length ? module.lessons.length + " of " + module.planned + " lessons available" : "In preparation"}</small>
-      </li>)}
-    </ol>
-  </main>;
+
+// The shared course shell supplies the exact same module tiles on this legacy index and the overview.
+export default function Az305VisualCourse(){
+ return <section className="az305-index-resources" aria-labelledby="az305-resources">
+  <h2 id="az305-resources">AZ-305 study resources</h2>
+  <Link href={base+"#course-materials"}>Exam objectives and course resources</Link>
+  <Link href="/azure-services">Azure service library</Link>
+ </section>;
 }

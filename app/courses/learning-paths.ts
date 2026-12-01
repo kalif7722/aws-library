@@ -7,18 +7,23 @@ import scs from "./aws-security-specialty/visual-plan.json";
 import soa from "./aws-cloudops-engineer-associate/visual-course.json";
 import clf from "./aws-cloud-practitioner/visual-course.json";
 import dea from "./aws-data-engineer-associate/visual-course.json";
+import az305 from "./azure-az-305/visual-course.json";
 import dop from "./aws-devops-engineer-professional/visual-course.json";
 import {publishedModuleLessons} from "../components/SapPublishedLessons";
 
 export type LearningModule = {id:string;title:string;lessons:string[];kind:"lessons"|"practice"|"labs";pending?:number};
-export type CoursePath = { key:string; modules:LearningModule[]; sections:{route:string;label:string}[] };
+export type CoursePath = { key:string; moduleIndex?:boolean; modules:LearningModule[]; sections:{route:string;label:string}[] };
 type ModuleName = {id:string;title:string};
 function modules(list:ModuleName[], ids:(id:string,index:number)=>string[],special:Record<string,{title:string;kind:"practice"|"labs"}>={}):LearningModule[]{
- return list.map((m,i)=>{const extra=special[m.id];return {id:m.id,title:extra?.title??m.title,lessons:ids(m.id,i),kind:extra?.kind??"lessons" as const};})
+ return list.map<LearningModule>((m,i)=>{const extra=special[m.id];return {id:m.id,title:extra?.title??m.title,lessons:ids(m.id,i),kind:extra?.kind??"lessons" as const};})
   .filter(m=>m.lessons.length>0||m.kind!=="lessons");
 }
 const allExamSections=[{route:"exam-objectives",label:"Exam objectives"},{route:"services",label:"Course services"}];
 const visuals:Record<string,CoursePath>={
+ "azure-az-305":{key:"az305",moduleIndex:true,modules:az305.modules.map(m=>({
+   id:m.id,title:m.title,kind:"lessons",lessons:m.lessons.map(l=>l.id),
+   pending:Math.max(0,m.planned-m.lessons.length),
+ })),sections:[]},
  "aws-ai-practitioner":{key:"aif",modules:modules(aif.modules,id=>aif.lessons.filter(l=>l.moduleId===id&&l.asset).map(l=>l.id),{"14":{title:"Practice exam",kind:"practice"}}),sections:allExamSections},
  "aws-generative-ai-developer-professional":{key:"aip",
    modules:modules(aip.modules.filter(m=>m.id!=="18").concat(aip.modules.filter(m=>m.id==="18")),
