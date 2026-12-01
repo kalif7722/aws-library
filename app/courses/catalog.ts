@@ -57,6 +57,7 @@ export const providers = [
 ];
 // Explicitly featured study experiences with reviewed visual modules; not a completion claim.
 export const featuredVisualPaths = [
+  "/courses/azure-az-305",
   "/courses/aws-ai-practitioner",
   "/courses/aws-solutions-architect-associate",
   "/courses/aws-developer-associate",
