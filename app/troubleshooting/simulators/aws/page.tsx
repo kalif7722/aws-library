@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ConsoleDirectory } from "./console-directory";
 import { addNetworkAclRule, updateNetworkAclRule, deleteNetworkAclRule, addSecurityGroupIngressRule, updateSecurityGroupIngressRule, deleteSecurityGroupIngressRule, addSecurityGroupEgressRule, updateSecurityGroupEgressRule, deleteSecurityGroupEgressRule, createInitialAwsLabState, getAwsInstances, getAwsVpcs, getAwsSubnets, getAwsRouteTables, associateSubnetWithRouteTable, addAwsRoute, updateAwsRoute, deleteAwsRoute, createAwsSubnet, deleteAwsSubnet, migrateAwsLabState, launchAwsInstance, terminateAwsInstance, setAwsInstanceState, rebootAwsInstance, evaluateAwsSshReachability, updateS3BucketSetting, toggleIamRolePolicy, updateAwsInstanceTag, deleteAwsInstanceTag, getAwsLoadBalancers, getAwsTargetGroups, getAwsDatabases, getAwsDnsRecords, getAwsLambdaFunctions, getAwsDynamoTables, getAwsCloudWatchAlarms, evaluateAwsTargetGroupHealth, setAwsDatabaseStatus, updateAwsDnsRecordTarget, invokeAwsLambdaFunction, getAwsS3Objects, getAwsGlueJobs, getAwsCloudTrailEvents, getAwsCostUsage, evaluateAwsGlueJob, putAwsS3Object, runAwsGlueJob, type AwsLabState } from "./engine";
 import "./simulator.css";
 import { AWS_SERVICE_DIRECTORY, type AwsServiceDirectoryEntry } from "./service-directory";
@@ -34,7 +35,9 @@ export default function AwsSimulatorPage() {
   const [selectedResource, setSelectedResource] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [showServices, setShowServices] = useState(false);
-  const [pinnedServices, setPinnedServices] = useState<string[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [recent, setRecent] = useState<string[]>([]);
+  const searchInput = useRef<HTMLInputElement>(null);
   const [showRuleEditor, setShowRuleEditor] = useState(false);
   const [sgRuleProtocol, setSgRuleProtocol] = useState<"TCP" | "UDP" | "ALL">("TCP");
   const [sgRuleFromPort, setSgRuleFromPort] = useState("22");
@@ -102,11 +105,14 @@ export default function AwsSimulatorPage() {
     try {
       const saved = window.localStorage.getItem("aws-console-simulator-state-v2");
       if (saved) {
-        const parsed = JSON.parse(saved) as { state?: AwsLabState; screen?: Screen; pinnedServices?: string[] };
+        const parsed = JSON.parse(saved) as { state?: AwsLabState; screen?: Screen; pinnedServices?: string[]; favorites?: string[]; recent?: string[] };
         const savedState = parsed.state;
         if (savedState) setState(migrateAwsLabState(savedState));
         if (parsed.screen && parsed.screen !== "Instance details") setScreen(parsed.screen);
-        if (Array.isArray(parsed.pinnedServices)) setPinnedServices(parsed.pinnedServices.filter(name => services.some(service => service.name === name && !service.implemented)));
+        const isService = (name: string) => services.some(service => service.name === name && service.kind !== "console-page");
+        const savedFavorites = parsed.favorites ?? parsed.pinnedServices;
+        if (Array.isArray(savedFavorites)) setFavorites(savedFavorites.filter(isService));
+        if (Array.isArray(parsed.recent)) setRecent(parsed.recent.filter(isService).slice(0, 8));
       }
     } catch { /* Start with the seeded training account if storage is unavailable. */ }
     const requestedScreen = new URLSearchParams(window.location.search).get("screen");
@@ -118,18 +124,24 @@ export default function AwsSimulatorPage() {
   }, []);
   useEffect(() => {
     if (!hydrated) return;
-    try { window.localStorage.setItem("aws-console-simulator-state-v2", JSON.stringify({ state, screen, pinnedServices })); } catch { /* Storage is optional. */ }
-  }, [hydrated, state, screen, pinnedServices]);
+    try { window.localStorage.setItem("aws-console-simulator-state-v2", JSON.stringify({ state, screen, favorites, recent })); } catch { /* Storage is optional. */ }
+  }, [hydrated, state, screen, favorites, recent]);
 
-  const filteredServices = useMemo(() => services.filter(service => service.implemented && (service.name + " " + service.category + " " + service.description).toLowerCase().includes(search.toLowerCase())), [search]);
-  const serviceCategories = useMemo(() => {
-    const order = ["Analytics", "Application Integration", "Artificial Intelligence", "Cloud Financial Management", "Compute", "Containers", "Database", "Front-End Web & Mobile", "Internet of Things", "Management & Governance", "Media Services", "Migration & Transfer", "Networking & Content Delivery", "Security, Identity & Compliance", "Storage"];
-    const normalized = (category: string) => category === "Networking & Security" || category === "Network & Security" ? "Networking & Content Delivery" : category;
-    return order.map(category => ({
-      category,
-      entries: services.filter(service => service.implemented && service.kind !== "console-page" && normalized(service.category) === category)
-    })).filter(section => section.entries.length > 0);
+  useEffect(() => {
+    function handleKeys(event: KeyboardEvent) {
+      if (event.altKey && event.key.toLowerCase() === "s") {
+        event.preventDefault();
+        searchInput.current?.focus();
+      }
+      if (event.key === "Escape") {
+        setShowServices(false);
+        setSearch("");
+      }
+    }
+    window.addEventListener("keydown", handleKeys);
+    return () => window.removeEventListener("keydown", handleKeys);
   }, []);
+
   const group = state.securityGroups.find(item => item.id === selectedResource || item.name === selectedResource) ?? state.securityGroups[0];
   const instances = getAwsInstances(state);
   const vpcs = getAwsVpcs(state);
@@ -154,6 +166,9 @@ export default function AwsSimulatorPage() {
   const visibleInstances = instances.filter(item => (item.name + " " + item.id + " " + item.privateIp).toLowerCase().includes(instanceSearch.toLowerCase()) && (instanceStateFilter === "all" || instanceStateFilter === item.state));
   const instanceSelected = selectedInstanceIds.length > 0;
   const go = (next: Screen, resource?: string) => {
+    const service = services.find(item => item.implemented && item.kind !== "console-page" && item.screen === next);
+    const name = service?.name ?? (next === "Instances" || next === "Instance details" ? "EC2" : undefined);
+    if (name) setRecent(current => [name, ...current.filter(item => item !== name)].slice(0, 8));
     setScreen(next);
     setSelectedResource(resource ?? null);
     setTab(next === "Security Groups" ? "Inbound rules" : next === "Route Tables" ? "Routes" : next === "Network ACLs" ? "Inbound rules" : next === "IAM" ? "Roles" : next === "CloudWatch" ? "Alarms" : next === "CloudTrail" ? "All events" : next === "Glue" ? "Jobs" : next === "Bedrock" ? "Model catalog" : next === "SageMaker AI" ? "Models" : "Details");
@@ -284,12 +299,13 @@ const linkedPolicyForRole = (roleName: string) => roleName === "Lambda-Payments-
     go(map[name] ?? "Console Home");
   }
   function selectService(service: AwsServiceDirectoryEntry) {
-    if (service.implemented) { openService(service.name); return; }
-    setPinnedServices(current => current.includes(service.name) ? current : [...current, service.name]);
-    setSearch("");
-    setShowServices(false);
-    notify(`${service.name} added to pinned services. Its detailed console screen will be built in a later service review.`);
+    if (!service.implemented) return;
+    openService(service.name);
   }
+  function toggleFavorite(name: string) {
+    setFavorites(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]);
+  }
+  const directoryProps = { favorites, recent, openService: selectService, toggleFavorite };
   useEffect(() => {
     function handleLabNavigation(event: MessageEvent) {
       if (event.origin !== window.location.origin || event.data?.type !== "aws-sim-navigate") return;
@@ -338,22 +354,22 @@ const linkedPolicyForRole = (roleName: string) => roleName === "Lambda-Payments-
     <GenAILabLauncher />
     <div className="aws-sim-sandbox-toolbar"><span><b>Simulator sandbox</b> · Resource data is seeded; changes stay in this browser and are not sent to AWS.</span><button onClick={resetAccount}>Reset sandbox</button></div>
     <header className="aws-sim-global">
-      <button className="aws-sim-menu" aria-label="Open services menu" onClick={() => setShowServices(value => !value)}>☰</button>
-      <button className="aws-sim-logo" onClick={() => go("Console Home")} aria-label="AWS Console Home">aws<span>›</span></button>
-      <div className="aws-sim-search"><span>⌕</span><input aria-label="Search services and features" placeholder="Search services and features (Alt+S)" value={search} onChange={event => { setSearch(event.target.value); setShowServices(true); }} /><kbd>Alt+S</kbd></div>
-      <div className="aws-sim-region">Europe (Ireland) <b>⌄</b></div>
-      <div className="aws-sim-account"><span>training</span><b>1234-5678-9012</b></div>
+      <button className="aws-sim-menu" aria-expanded={showServices} aria-controls={showServices ? "console-services" : undefined} onClick={() => { setShowServices(value => !value); setSearch(""); }}>Services</button>
+      <button className="aws-sim-logo" onClick={() => go("Console Home")} aria-label="Console Home">Home</button>
+      <div className="aws-sim-search"><span>⌕</span><input ref={searchInput} aria-label="Search services and features" placeholder="Search services and features (Alt+S)" value={search} onChange={event => { setSearch(event.target.value); setShowServices(true); }} /><kbd>Alt+S</kbd></div>
+      <details className="aws-sim-region"><summary>Europe (Ireland)</summary><div className="console-header-popover"><strong>AWS Region</strong><p>Europe (Ireland) · eu-west-1</p><p>The training account has resources in this Region.</p></div></details>
+      <details className="aws-sim-account"><summary>Training account</summary><div className="console-header-popover"><strong>Account ID</strong><p>1234-5678-9012</p><a href="/">Visual Cloud Learning</a></div></details>
     </header>
-    {(showServices || search) && <div className="aws-sim-service-search">
-      <div className="aws-sim-service-search-head"><b>{search ? "Search results" : "Services"}</b><button onClick={() => { setShowServices(false); setSearch(""); }}>Close ×</button></div>
-      {search ? (filteredServices.length ? <div className="aws-sim-service-grid">{filteredServices.map(service => <button key={service.name} onClick={() => selectService(service)}><span>{service.icon}</span><div><b>{service.name}</b><small>{service.description}</small></div><i>›</i></button>)}</div> : <p className="aws-sim-no-results">No matching services.</p>) : <div className="aws-sim-menu-categories">{serviceCategories.map(section => <details key={section.category}><summary>{section.category} <span>{section.entries.length}</span></summary><div>{section.entries.map(service => <button key={service.name} onClick={() => selectService(service)}><span>{service.icon}</span><b>{service.name}</b></button>)}</div></details>)}</div>}
+    {(showServices || search) && <div className="aws-sim-service-search" id="console-services">
+      <div className="aws-sim-service-search-head"><b>{search.trim() ? "Search results" : "Services"}</b><button onClick={() => { setShowServices(false); setSearch(""); searchInput.current?.focus(); }}>Close ×</button></div>
+      <ConsoleDirectory {...directoryProps} query={search} />
     </div>}
     <div className="aws-sim-layout">
       <aside className="aws-sim-sidebar">
         <button className="aws-sim-home-link" onClick={() => go("Console Home")}>⌂ <span>Console Home</span></button>
         {<section className="aws-sim-recent"><h2>RECENTLY VISITED</h2>{(["Instances", "Security Groups", "Subnets", "Route Tables"] as Screen[]).map(navButton)}</section>}
         {screen !== "Console Home" && <section className="aws-sim-current-service-nav"><h2>{serviceFor[screen]}</h2>{(serviceFor[screen] === "VPC" ? (["VPCs", "Subnets", "Security Groups", "Route Tables", "Network ACLs", "Reachability Analyzer"] as Screen[]) : serviceFor[screen] === "EC2" ? (["EC2 Dashboard", "Instances", "Load Balancers", "Target Groups"] as Screen[]) : [screen]).map(navButton)}</section>}
-        {pinnedServices.length > 0 && <section className="aws-sim-pinned-services"><h2>PINNED SERVICES</h2>{pinnedServices.map(name => { const service = services.find(item => item.name === name); return <button key={name} onClick={() => notify(`${name} is in the service backlog. Its full console workflow is not implemented yet.`)}><span className="aws-sim-nav-icon">{service?.icon ?? "◇"}</span><span>{name}</span><i>+</i></button>; })}</section>}
+
       </aside>
       <section className="aws-sim-content">
         <div className="aws-sim-breadcrumb"><button onClick={() => go("Console Home")}>Console Home</button>{screen !== "Console Home" && <><span>›</span><button onClick={() => go(screen === "Instance details" ? "Instances" : screen)}>{serviceFor[screen]}</button><span>›</span>{titleFor[screen]}</>}</div>
@@ -365,10 +381,10 @@ const linkedPolicyForRole = (roleName: string) => roleName === "Lambda-Payments-
         {screen === "Console Home" && <>
           <div className="aws-sim-home-welcome"><div><span className="aws-sim-eyebrow">AWS MANAGEMENT CONSOLE</span><h2>Welcome to your training account</h2><p>Browse resources, follow relationships between services, and inspect the current configuration. Nothing is preselected as an incident.</p></div><div className="aws-sim-home-account"><small>Account ID</small><b>1234-5678-9012</b><small>Default Region</small><b>eu-west-1</b></div></div>
           <div className="aws-sim-panel"><div className="aws-sim-panel-title"><div><h2>SAP-C02 architecture lab</h2><p>Practice operating a preloaded payments API across two Availability Zones.</p></div><a href="/troubleshooting/simulators/aws/sap">Open architecture lab</a></div></div>
-          <div className="aws-sim-section-heading"><h2>Recently visited</h2><span>Training account resources</span></div>
-          <div className="aws-sim-recent-grid">{[{name:"Instances",icon:"▣",meta:"EC2 · eu-west-1"},{name:"Security Groups",icon:"⬡",meta:"VPC · eu-west-1"},{name:"Route Tables",icon:"⇄",meta:"VPC · eu-west-1"},{name:"CloudWatch",icon:"◷",meta:"Monitoring"}].map(item=><button key={item.name} onClick={() => go(item.name as Screen)}><span>{item.icon}</span><div><b>{item.name}</b><small>{item.meta}</small></div><i>›</i></button>)}</div>
-          <div className="aws-sim-section-heading"><h2>All services</h2><span>{services.filter(service => service.kind !== "console-page" && service.implemented).length} simulated · {services.filter(service => service.kind !== "console-page" && !service.implemented).length} catalog services to add</span></div>
-          <div className="aws-sim-service-grid aws-sim-home-services">{services.filter(service => service.kind !== "console-page" && service.implemented).map(service=><button key={service.name} onClick={() => selectService(service)}><span>{service.icon}</span><div><b>{service.name}</b><small>{service.description}</small></div><i>›</i></button>)}</div>
+          <section className="aws-sim-panel" aria-label="Find a service">
+            <div className="aws-sim-panel-title"><div><h2>Explore AWS services</h2><p>Open a service, review your history, or save a favorite.</p></div></div>
+            <ConsoleDirectory {...directoryProps} />
+          </section>
           <div className="aws-sim-panel aws-sim-resource-panel"><div className="aws-sim-panel-title"><div><h2>Resources in this account</h2><p>Example inventory across the selected Region · counts follow the shared simulated state</p></div></div><div className="aws-sim-resource-summary"><button onClick={() => go("Instances")}><b>{instances.length}</b><span>EC2 instances</span></button><button onClick={() => go("VPCs")}><b>{vpcs.length}</b><span>VPCs</span></button><button onClick={() => go("Security Groups")}><b>{state.securityGroups.length}</b><span>Security groups</span></button><button onClick={() => go("Route Tables")}><b>{routeTables.length}</b><span>Route tables</span></button><button onClick={() => go("Load Balancers")}><b>{loadBalancers.length}</b><span>Load balancers</span></button><button onClick={() => go("Target Groups")}><b>{targetGroups.length}</b><span>Target groups</span></button><button onClick={() => go("S3")}><b>{state.s3Buckets.length}</b><span>S3 buckets</span></button><button onClick={() => go("RDS")}><b>{databases.length}</b><span>Databases</span></button><button onClick={() => go("Lambda")}><b>{lambdaFunctions.length}</b><span>Lambda functions</span></button><button onClick={() => go("DynamoDB")}><b>{dynamoTables.length}</b><span>DynamoDB tables</span></button><button onClick={() => go("Route 53")}><b>{dnsRecords.length}</b><span>DNS records</span></button><button onClick={() => go("CloudWatch")}><b>{cloudWatchAlarms.filter(alarm=>alarm.state==="ALARM").length}</b><span>Active alarms</span></button><button onClick={() => go("Glue")}><b>{glueJobs.length}</b><span>Glue jobs</span></button><button onClick={() => go("CloudTrail")}><b>{cloudTrailEvents.length}</b><span>CloudTrail events</span></button></div></div>
         </>}
 
