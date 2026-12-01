@@ -33,7 +33,12 @@ export function initialResources(labId:string):LabResource[]{return (resourcePla
 export function advanceResources(labId:string,step:number,current:LabResource[],values:Record<string,string>):LabResource[]{
  let next=current.map(item=>({...item}));
  for(const item of resourcePlans[labId]??[]){if(item.at!==step||next.some(resource=>resource.id===item.id&&resource.status!=='deleted'))continue;
-  const name=labId==='s3-bucket'&&item.id==='bucket'?values['0:Bucket name']||item.name:labId==='rds-private-db'&&item.id==='database'?values['2:DB instance identifier']||item.name:item.name;
+  let name=item.name;
+  if(labId==='s3-bucket'){
+   const field=item.id==='bucket'?'0:Bucket name':'4:File';
+   name=values[field]||name;
+  }
+  if(labId==='rds-private-db'&&item.id==='database')name=values['2:DB instance identifier']||name;
   next=[...next.filter(resource=>resource.id!==item.id),{...item,name,dependsOn:item.dependsOn??[],protected:!!item.protected,readOnly:!!item.readOnly,status:item.status??'available'}]
  }
  if(labId==='ebs-volume'&&step===2)next=next.map(item=>item.id==='volume'?{...item,status:'attached'}:item);
@@ -57,4 +62,16 @@ export function resourceAction(current:LabResource[],id:string,action:'delete'|'
  if(action==='delete'&&current.some(resource=>resource.status!=='deleted'&&resource.dependsOn.includes(id)))return {resources:current,error:'Remove dependent resources or attachments first.'};
  if(confirmation!==item.name)return {resources:current,error:`Type ${item.name} to confirm.`};
  return {resources:current.map(resource=>resource.id===id?{...resource,status:action==='detach'&&item.kind==='EBS volume'?'available':'deleted'}:resource)}
+}
+
+export function isValidS3BucketName(name:string):boolean{
+ return /^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(name)
+  && !name.includes('..')
+  && !/^\d+(\.\d+){3}$/.test(name)
+  && !['xn--','sthree-','amzn-s3-demo-'].some(prefix=>name.startsWith(prefix))
+  && !['-s3alias','--ol-s3','.mrap','--x-s3','--table-s3','-an'].some(suffix=>name.endsWith(suffix));
+}
+
+export function isS3CleanupComplete(resources:LabResource[]):boolean{
+ return ['bucket','object'].every(id=>resources.some(resource=>resource.id===id&&resource.status==='deleted'));
 }
