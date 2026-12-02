@@ -1,3 +1,4 @@
+import aib from "./aws-ai-business-strategist/visual-course.json";
 import aif from "./aws-ai-practitioner/visual-lesson-map.json";
 import aip from "./aws-generative-ai-developer-professional/visual-lesson-map.json";
 import sap from "./aws-solutions-architect-professional/visual-lesson-map.json";
@@ -20,6 +21,7 @@ function modules(list:ModuleName[], ids:(id:string,index:number)=>string[],speci
 }
 const allExamSections=[{route:"exam-objectives",label:"Exam objectives"},{route:"services",label:"Course services"}];
 const visuals:Record<string,CoursePath>={
+ "aws-ai-business-strategist":{key:"aib",moduleIndex:true,modules:modules(aib.modules,(_,i)=>aib.modules[i].lessons.map(l=>l.id)),sections:[]},
  "azure-az-305":{key:"az305",moduleIndex:true,modules:az305.modules.map(m=>({
    id:m.id,title:m.title,kind:"lessons",lessons:m.lessons.map(l=>l.id),
    pending:Math.max(0,m.planned-m.lessons.length),

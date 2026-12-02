@@ -13,6 +13,7 @@ const publicPaths = [
   "/cloud-comparison",
   "/courses/aws-cloud-practitioner",
   "/courses/aws-ai-practitioner",
+  "/courses/aws-ai-business-strategist",
   "/courses/aws-solutions-architect-associate",
   "/courses/aws-developer-associate",
   "/courses/aws-cloudops-engineer-associate",

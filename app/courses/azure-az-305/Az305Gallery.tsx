@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useStudyProgress, StudyStatus } from "../../components/StudyProgress";
 type Lesson = { id:string; number:number; title:string; src:string; width:number; height:number };
-export function Az305Gallery({module,lessons}:{module:string;lessons:Lesson[]}) {
+export function Az305Gallery({courseKey = "az305",module,lessons}:{courseKey?:string;module:string;lessons:Lesson[]}) {
   const dialog=useRef<HTMLDialogElement>(null);
   const openButton=useRef<HTMLButtonElement|null>(null);
   const [query,setQuery]=useState("");
   const [active,setActive]=useState<number|null>(null);
   const selection=active===null?null:lessons[active];
-  const study=useStudyProgress("az305",selection?.id??null);
+  const study=useStudyProgress(courseKey,selection?.id??null);
   useEffect(()=>{
     const url=new URL(window.location.href);
     const requested=url.searchParams.get("lesson");

@@ -4,6 +4,7 @@ export const providers = [
     description: "Explore the complete AWS service library or study by official certification scope.",
     links: [
       ["FOUNDATIONAL · Cloud Practitioner (CLF-C02)", "/courses/aws-cloud-practitioner"],
+      ["BUSINESS · AI Business Strategist (AIB-C01)", "/courses/aws-ai-business-strategist"],
       ["FOUNDATIONAL · AI Practitioner (AIF-C01)", "/courses/aws-ai-practitioner"],
       ["ASSOCIATE · Solutions Architect (SAA-C03)", "/courses/aws-solutions-architect-associate"],
       ["ASSOCIATE · Developer (DVA-C03)", "/courses/aws-developer-associate"],
@@ -57,6 +58,7 @@ export const providers = [
 ];
 // Explicitly featured study experiences with reviewed visual modules; not a completion claim.
 export const featuredVisualPaths = [
+  "/courses/aws-ai-business-strategist",
   "/courses/azure-az-305",
   "/courses/aws-ai-practitioner",
   "/courses/aws-solutions-architect-associate",
