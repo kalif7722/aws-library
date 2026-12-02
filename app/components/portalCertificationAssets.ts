@@ -28,6 +28,7 @@ const gcp: Readonly<Record<string,string>>={
 };
 const files: Readonly<Record<string,Readonly<Record<string,string>>>>={aws,azure,gcp};
 
+export const aiBusinessStrategistBadge="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/images/certification-badges/certification-ai-bizstra.012623bba109eed8a287eb48dedeae5e7b98defb.png";
 // The course's older SysOps filename is not the CloudOps credential. AWS
 // publishes a separate exact badge for the renamed SOA-C03 certification.
 const cloudOps="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/certification/approved/images/certification-badges/cloudops-resized.80c61c986c771120eafdce35b00aca0c8525c2d1.png";
@@ -36,13 +37,14 @@ const cloudOps="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/e
 const associateWorkspace="https://images.credly.com/images/2a0b01fd-ef7b-4b82-b4d3-395df951f389/blob";
 export function portalExamCode(title:string){return title.match(/\(([A-Z0-9]+(?:-[A-Z0-9]+)*)\)\s*$/)?.[1]??"";}
 export function portalCertificationAsset(cloud:string,code:string){
+  if(cloud==="aws"&&code==="AIB-C01")return aiBusinessStrategistBadge;
   if(cloud==="aws"&&code==="SOA-C03")return cloudOps;
   if(cloud==="gcp"&&code==="AGWA")return associateWorkspace;
   if(!Object.hasOwn(files,cloud)||!Object.hasOwn(files[cloud],code))return undefined;
   return `${R2}/${cloud}-certification-badges/${encodeURIComponent(files[cloud][code])}`;
 }
 const hues: Readonly<Record<string,number>>={
-  "CLF-C02":32,"AIF-C01":267,"SAA-C03":186,"DVA-C03":342,"SOA-C03":218,"DEA-C01":153,"MLA-C01":293,"SAP-C03":39,"DOP-C02":200,"AIP-C01":231,"ANS-C01":161,"SCS-C03":8,
+  "AIB-C01":331,"CLF-C02":32,"AIF-C01":267,"SAA-C03":186,"DVA-C03":342,"SOA-C03":218,"DEA-C01":153,"MLA-C01":293,"SAP-C03":39,"DOP-C02":200,"AIP-C01":231,"ANS-C01":161,"SCS-C03":8,
   "AZ-900":205,"AZ-104":254,"AZ-305":184,"AZ-700":153,"AZ-400":226,"AI-901":277,"AI-103":317,"DP-900":192,"DP-300":34,"DP-600":160,"AZ-140":211,"AZ-120":18,"SC-900":340,"SC-300":244,"SC-200":194,
   CDL:156,GAL:285,ACE:211,ADP:43,AGWA:329,PCA:190,PCD:249,PDE:170,PCDE:216,PMLE:306,PCSE:12,PCDOE:263,PCNE:143,PAA:230,PSOE:341,
 };

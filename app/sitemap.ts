@@ -14,6 +14,8 @@ const publicPaths = [
   "/courses/aws-cloud-practitioner",
   "/courses/aws-ai-practitioner",
   "/courses/aws-ai-business-strategist",
+  "/courses/aws-ai-business-strategist/exam-objectives",
+  "/courses/aws-ai-business-strategist/services",
   "/courses/aws-solutions-architect-associate",
   "/courses/aws-developer-associate",
   "/courses/aws-cloudops-engineer-associate",
