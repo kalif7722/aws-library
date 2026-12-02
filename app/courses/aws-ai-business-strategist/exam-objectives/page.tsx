@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { base, domains, guide, offerings, tasks } from "../study-map";
+import { base, domains, guide, offeringAnchor, offerings, tasks } from "../study-map";
 import curriculum from "../visual-course.json";
 import "../aib-study.css";
 
@@ -23,7 +23,7 @@ export default function ExamObjectives() {
             <h4>{task.id} {task.title}</h4>
             <p><Link href={`${base}/visual/module-${task.module}`}>Module {task.module} · {curriculum.modules.find(module => module.id === task.module)?.title}</Link></p>
             <div className="aib-links" aria-label="Related AWS offerings">
-              {task.services.map(key => <Link key={key} href={`${base}/services#${key}`}>{offerings[key].name}</Link>)}
+              {task.services.map(key => <Link key={key} href={`${base}/services#${offeringAnchor(key)}`}>{offerings[key].name}</Link>)}
             </div>
             <div className="aib-walks">{(["primary", "secondary"] as const).map(kind => {
               const [title, scenario, steps, evidence] = task[kind];

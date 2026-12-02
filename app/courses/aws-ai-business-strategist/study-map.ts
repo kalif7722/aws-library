@@ -15,6 +15,11 @@ export const offerings = {
 } as const;
 
 type Offering = keyof typeof offerings;
+
+export function offeringAnchor(key: Offering) {
+  const { lookup } = offerings[key];
+  return lookup ? `service-${lookup.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : key;
+}
 type Walkthrough = [title: string, scenario: string, steps: [string, string, string], evidence: string];
 type Task = {
   id: string; module: string; title: string; services: Offering[];
