@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CloudOpsGallery } from "../../CloudOpsGallery";
+import { CloudOpsVideoLibrary } from "../../CloudOpsVideoLibrary";
 import curriculum from "../../visual-course.json";
 import "../../cloudops-visual.css";
 
@@ -18,6 +19,7 @@ export default async function CloudOpsModule({params}:{params:Promise<{moduleId:
       <h1>{m.title}</h1>
       <p>{m.lessons.length} visual lessons available{m.pending ? ` · ${m.pending} further lessons planned` : ""}</p>
     </header>
+    <CloudOpsVideoLibrary key={m.id} moduleId={m.id}/>
     <CloudOpsGallery module={m.id} lessons={m.lessons}/>
     <nav aria-label="Adjacent modules" className="cloudops-adjacent">{previous&&<Link href={`${base}/visual/module-${previous.id}`}>← Module {previous.id}: {previous.title}</Link>}{next&&<Link href={`${base}/visual/module-${next.id}`}>Module {next.id}: {next.title} →</Link>}</nav>
   </main>;
