@@ -1,14 +1,14 @@
 import index from "./video-release-index.json";
 const origin = "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-03-reviewed-v1";
-const records: Record<string, Record<string, number[]>> = index;
+const records: Record<string, Record<string, (number | string)[]>> = index;
 const partNumber = /^\d{2}$/;
 export function cloudOpsPart(moduleId: string, part: string) {
   if (!partNumber.test(moduleId) || !partNumber.test(part)) return;
   const sizes = records[moduleId]?.[part];
-  if (!sizes) return;
+  if (!sizes || typeof sizes[0] !== "number" || typeof sizes[1] !== "number" || typeof sizes[2] !== "string") return;
   const stem = `${origin}/m${moduleId}-p${part}`;
   return { part, video: stem+".mp4", videoBytes: sizes[0], captionOrigin: stem+".en.vtt",
-    captionBytes: sizes[1], caption: `/api/cloudops-video?module=${moduleId}&part=${part}` };
+    captionBytes: sizes[1], captionHash: sizes[2], caption: `/api/cloudops-video?module=${moduleId}&part=${part}` };
 }
 export function cloudOpsParts(moduleId: string) {
   if (!partNumber.test(moduleId)) return [];

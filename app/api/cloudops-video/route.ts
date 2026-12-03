@@ -7,13 +7,30 @@ export async function GET(request: Request) {
     const row = cloudOpsPart(moduleId, params.get("part") ?? "");
     if (!row) return new Response("Not found", { status: 404 });
     try {
-      const response = await fetch(row.captionOrigin, { redirect: "error", signal: AbortSignal.timeout(9000) });
-      if (response.status === 200 && response.headers.get("content-type")?.split(";")[0].trim().toLowerCase() === "text/vtt"
-        && response.headers.get("content-length") === String(row.captionBytes) && row.captionBytes <= 16384) {
-        const bytes = await response.arrayBuffer();
-        if (bytes.byteLength === row.captionBytes && new TextDecoder().decode(bytes).startsWith("WEBVTT")) {
-          return new Response(bytes, { headers: { "Content-Type": "text/vtt; charset=utf-8",
-            "Cache-Control": "public,max-age=3600", "X-Content-Type-Options": "nosniff" } });
+      const response = await fetch(row.captionOrigin, { cache: "no-store", signal: AbortSignal.timeout(9000) });
+      if (response.ok && row.captionBytes <= 16384
+        && (!response.headers.get("content-length") || Number(response.headers.get("content-length")) <= 16384)) {
+        const reader = response.body?.getReader();
+        if (!reader) throw new Error("Missing caption body");
+        const body = new Uint8Array(row.captionBytes);
+        let pos = 0;
+        for (;;) {
+          const chunk = await reader.read();
+          if (chunk.done) break;
+          if (pos + chunk.value.byteLength > body.length) {
+            await reader.cancel();
+            throw new Error("Unexpected caption size");
+          }
+          body.set(chunk.value, pos);
+          pos += chunk.value.byteLength;
+        }
+        if (pos === body.length && new TextDecoder().decode(body).startsWith("WEBVTT")) {
+          const digest = await crypto.subtle.digest("SHA-256", body);
+          const hash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+          if (hash === row.captionHash) return new Response(body, { headers: {
+            "Content-Type": "text/vtt; charset=utf-8", "Cache-Control": "public,max-age=3600",
+            "X-Content-Type-Options": "nosniff",
+          } });
         }
       }
     } catch { /* Temporary upstream failures must not block video playback. */ }
