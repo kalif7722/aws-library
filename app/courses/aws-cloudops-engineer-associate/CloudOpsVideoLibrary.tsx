@@ -15,7 +15,7 @@ export function CloudOpsVideoIndex({modules}:{modules:{id:string;title:string;co
       <h2 id="cloudops-video-index-title">Video lessons</h2>
       <p>{total} video lessons across {modules.length} modules. Choose a module to watch its videos.</p>
     </header>
-    <nav className="cloudops-modules" aria-label="CloudOps video modules">
+    <nav className="cloudops-video-modules" aria-label="CloudOps video modules">
       {modules.map(m=><Link key={m.id} href={cloudOpsVideoHref(m.id)} prefetch={false} data-cloudops-video-module={m.id}>
         <small>MODULE {m.id}</small><strong>{m.title}</strong><span>{m.count} video lessons <span aria-hidden="true">→</span></span>
       </Link>)}

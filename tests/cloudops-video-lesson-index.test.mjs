@@ -28,3 +28,10 @@ test("Verified CloudOps lesson links never target missing parts or other modules
     }
   }
 });
+
+test("Video module grid does not reuse the class hidden by the shared course shell",()=>{
+  const view=readFileSync(new URL("../app/courses/aws-cloudops-engineer-associate/CloudOpsVideoLibrary.tsx",import.meta.url),"utf8");
+  const style=readFileSync(new URL("../app/courses/aws-cloudops-engineer-associate/cloudops-visual.css",import.meta.url),"utf8");
+  assert.match(view, /className="cloudops-video-modules" aria-label="CloudOps video modules"/);
+  assert.match(style, /\.cloudops-video-modules\{display:grid/);
+});
