@@ -118,7 +118,8 @@ export default function UnifiedCourseShell({children,paths}:{children:ReactNode;
       <Link href={courseHref+"#course-overview"} aria-current={isRoot?"page":undefined}>Overview</Link>
       <Link href={isIndex?"#course-learning":courseHref+"#course-learning"}>Learn</Link>
       {current?.kind==="lessons"&&!((sections.route===pathname)&&sections.items.some(s=>s.id==="visual-lessons"))&&<a href="#course-lessons">Visual lessons</a>}
-      {sections.route===pathname&&sections.items.map(s=><a href={`#${s.id}`} key={s.id}>{s.label}</a>)}
+      {isRoot&&p?.key==="soa"&&<a href="#video-lectures">Video lessons</a>}
+      {sections.route===pathname&&sections.items.filter(s=>!(isRoot&&p?.key==="soa"&&s.id==="video-lectures")).map(s=><a href={`#${s.id}`} key={s.id}>{s.label}</a>)}
       {special.map(m=><Link href={modulePath(courseHref,m)} key={m.id}>{m.kind==="labs"?"Labs":"Practice"}</Link>)}
       {(p?.sections??[]).map(x=><Link key={x.route} href={courseHref+"/"+x.route} aria-current={pathname===courseHref+"/"+x.route?"page":undefined}>{x.label}</Link>)}
       <Link href={courseHref+"#course-materials"}>{p?"Resources":"Study guide"}</Link>
