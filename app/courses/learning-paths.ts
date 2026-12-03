@@ -10,6 +10,7 @@ import clf from "./aws-cloud-practitioner/visual-course.json";
 import dea from "./aws-data-engineer-associate/visual-course.json";
 import az104 from "./azure-az-104/visual-course.json";
 import az305 from "./azure-az-305/visual-course.json";
+import sc900 from "./azure-sc-900/visual-course.json";
 import dop from "./aws-devops-engineer-professional/visual-course.json";
 import {publishedModuleLessons} from "../components/SapPublishedLessons";
 
@@ -22,6 +23,7 @@ function modules(list:ModuleName[], ids:(id:string,index:number)=>string[],speci
 }
 const allExamSections=[{route:"exam-objectives",label:"Exam objectives"},{route:"services",label:"Course services"}];
 const visuals:Record<string,CoursePath>={
+ "azure-sc-900":{key:"sc900",moduleIndex:true,modules:modules(sc900.modules,(_,i)=>sc900.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-ai-business-strategist":{key:"aib",moduleIndex:true,modules:modules(aib.modules,(_,i)=>aib.modules[i].lessons.map(l=>l.id)),sections:allExamSections},
  "azure-az-104":{key:"az104",moduleIndex:true,modules:modules(az104.modules,(_,i)=>az104.modules[i].lessons.map(l=>l.id)),sections:[]},
  "azure-az-305":{key:"az305",moduleIndex:true,modules:az305.modules.map(m=>({
