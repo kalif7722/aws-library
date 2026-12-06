@@ -5,11 +5,12 @@ import { useStudyProgress, StudyStatus } from "../../components/StudyProgress";
 import { CourseSlideViewer } from "../../components/CourseSlideViewer";
 
 type Lesson = { id:string; number:number; title:string; src:string; width:number; height:number };
-export function CloudOpsGallery({module,lessons,videoByLesson}:{module:string;lessons:Lesson[];videoByLesson:Record<string,string>}) {
+export function CloudOpsGallery({module,lessons,videoByLesson}:{module:string;lessons:Lesson[];videoByLesson:Record<string,string | {part:string;title:string}[]>}) {
   const openButton=useRef<HTMLButtonElement|null>(null);
   const [query,setQuery]=useState("");
   const [active,setActive]=useState<number|null>(null);
   const selection=active===null?null:lessons[active];
+  const videoMatches=selection ? videoByLesson[selection.id] : undefined;
   const study=useStudyProgress("soa",selection?.id??null);
   function navigate(delta:number){setActive(i=>i===null?i:Math.max(0,Math.min(lessons.length-1,i+delta)));}
   const term=query.trim().toLowerCase();
@@ -29,7 +30,7 @@ export function CloudOpsGallery({module,lessons,videoByLesson}:{module:string;le
       onNavigate={navigate} canPrevious={active > 0} canNext={active < lessons.length - 1}
       status={<StudyStatus completed={study.completed.includes(selection.id)} />}
       onClose={() => { setActive(null); openButton.current?.focus(); }}
-      action={videoByLesson[selection.id] && <a href={`/courses/aws-cloudops-engineer-associate/visual/module-${module}?video=${videoByLesson[selection.id]}#video-lectures`}>Watch the matching video →</a>}
+      action={typeof videoMatches === "string" ? <a href={`/courses/aws-cloudops-engineer-associate/visual/module-${module}?video=${videoMatches}#video-lectures`}>Watch the matching video →</a> : videoMatches?.map(v=><a key={v.part} href={`/courses/aws-cloudops-engineer-associate/visual/module-${module}?video=${v.part}#video-lectures`}>{v.title} →</a>)}
     />}
   </>;
 }

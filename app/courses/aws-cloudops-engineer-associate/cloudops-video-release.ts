@@ -1,3 +1,6 @@
+import { createM09Resolver } from "./cloudops-m09-wiring";
+import candidate from "./cloudops-m09-candidate-disabled.json";
+import curriculum from "./visual-course.json";
 import index from "./video-release-index.json";
 import earlyIndex from "./video-release-early-index.json";
 import lessonIndex from "./video-lesson-index.json";
@@ -7,7 +10,7 @@ const early: Record<string, Record<string, (number | string)[]>> = earlyIndex;
 const earlyOrigin = origin.replace(/2026-12-03-reviewed-v1$/, "2026-12-03-m01-m06-v1");
 const records: Record<string, Record<string, (number | string)[]>> = { ...index, ...early };
 const partNumber = /^\d{2}$/;
-export function cloudOpsPart(moduleId: string, part: string) {
+function legacyPart(moduleId: string, part: string) {
   if (!partNumber.test(moduleId) || !partNumber.test(part)) return;
   const sizes = records[moduleId]?.[part];
   if (!sizes || typeof sizes[0] !== "number" || typeof sizes[1] !== "number" || typeof sizes[2] !== "string") return;
@@ -31,12 +34,26 @@ export function cloudOpsPart(moduleId: string, part: string) {
   return { part, title: matched?.title ?? (typeof sizes[3] === "string" ? sizes[3] : `Video Part ${part}`), lessonIds:matched?.lessonIds??[], video: stem+".mp4", videoBytes: sizes[0], captionOrigin: stem+".en.vtt",
     captionBytes: sizes[1], captionHash: sizes[2], caption: `/api/cloudops-video?module=${moduleId}&part=${part}` };
 }
-export function cloudOpsParts(moduleId: string) {
+function legacyParts(moduleId: string) {
   if (!partNumber.test(moduleId)) return [];
   return Object.keys(records[moduleId] || {}).sort().flatMap(part => {
-    const row = cloudOpsPart(moduleId, part);
+    const row = legacyPart(moduleId, part);
     return row ? [row] : [];
   });
 }
 
-export type CloudOpsVideo = NonNullable<ReturnType<typeof cloudOpsPart>>;
+export type CloudOpsVideo = NonNullable<ReturnType<typeof legacyPart>> & { position?: number };
+const resolver = createM09Resolver(candidate,
+  legacyParts("09"),
+  (curriculum.modules.find(m => m.id === "09")?.lessons ?? []).map(l => l.id),
+);
+export function cloudOpsPart(moduleId: string, part: string): CloudOpsVideo | undefined {
+  return moduleId === "09" && resolver ? resolver.resolve(part) : legacyPart(moduleId, part);
+}
+export function cloudOpsParts(moduleId: string): CloudOpsVideo[] {
+  return moduleId === "09" && resolver ? resolver.rows : legacyParts(moduleId);
+}
+export function cloudOpsPartAlternates(moduleId: string, part: string): CloudOpsVideo[] {
+  return moduleId === "09" && resolver ? resolver.alternates(part) : [];
+}
+

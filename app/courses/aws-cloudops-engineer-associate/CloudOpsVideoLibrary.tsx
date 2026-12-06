@@ -23,10 +23,11 @@ export function CloudOpsVideoIndex({modules}:{modules:{id:string;title:string;co
   </section>;
 }
 
-export function CloudOpsVideoLibrary({moduleId,videos,requestedPart}:{moduleId:string;videos:CloudOpsVideo[];requestedPart?:string}) {
+export function CloudOpsVideoLibrary({moduleId,videos,requestedPart,alternateParts=[]}:{moduleId:string;videos:CloudOpsVideo[];requestedPart?:string;alternateParts?:CloudOpsVideo[]}) {
   if (!videos.length) return null;
   const active=videos.find(item=>item.part===requestedPart)??videos[0];
   const n=videos.indexOf(active);
+  const label=(v:CloudOpsVideo)=>v.position ? `LESSON ${v.position}` : `PART ${v.part}`;
   return <section id="video-lectures" className="cloudops-video-library" aria-labelledby="cloudops-videos-title">
     <header className="cloudops-header">
       <p className="cloudops-eyebrow">MODULE {moduleId} · WATCH</p>
@@ -35,12 +36,18 @@ export function CloudOpsVideoLibrary({moduleId,videos,requestedPart}:{moduleId:s
     </header>
     <div className="cloudops-video-layout">
       <div className="cloudops-watch">
-        <p className="cloudops-eyebrow">PART {active.part}</p>
+        <p className="cloudops-eyebrow">{label(active)}</p>
         <h3>{active.title}</h3>
         <video key={active.part} controls playsInline preload="none" src={active.video} data-active-part={active.part}
-          aria-label={`Module ${moduleId}, Part ${active.part}: ${active.title}`}>
+          aria-label={`Module ${moduleId}, ${active.position ? label(active) : "Part " + active.part}: ${active.title}`}>
           <track kind="captions" label="English" srcLang="en" src={active.caption}/>
         </video>
+        {alternateParts.length > 1 && <nav aria-label="Updated lessons for this bookmark">
+          <p>This topic now spans {alternateParts.length} lessons:</p>
+          <ol>{alternateParts.map(v=><li key={v.part}>
+            <Link href={cloudOpsVideoHref(moduleId,v.part)} prefetch={false}>{v.title}</Link>
+          </li>)}</ol>
+        </nav>}
         <nav aria-label="Adjacent video lessons" className="cloudops-video-prevnext">
           {n>0&&<Link href={cloudOpsVideoHref(moduleId,videos[n-1].part)} prefetch={false}>← Previous video</Link>}
           {n<videos.length-1&&<Link href={cloudOpsVideoHref(moduleId,videos[n+1].part)} prefetch={false}>Next video →</Link>}
@@ -50,7 +57,7 @@ export function CloudOpsVideoLibrary({moduleId,videos,requestedPart}:{moduleId:s
         <ol aria-label="Video parts">{videos.map(v=><li key={v.part}>
           <Link href={cloudOpsVideoHref(moduleId,v.part)} prefetch={false} data-video-part={v.part}
             aria-current={v.part===active.part?"true":undefined}>
-            <span aria-hidden="true">▶</span><div><small>PART {v.part}</small><strong>{v.title}</strong></div>
+            <span aria-hidden="true">▶</span><div><small>{label(v)}</small><strong>{v.title}</strong></div>
           </Link>
         </li>)}</ol>
       </nav>
