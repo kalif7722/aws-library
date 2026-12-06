@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function Sc900VisualCourse() {
   return <section className="az305-index-resources" aria-labelledby="sc900-resources">
     <h2 id="sc900-resources">SC-900 study resources</h2>
-    <p>181 rebuilt visual lessons are available across completed modules 00–04. Later modules retain their earlier lessons while the rebuild continues.</p>
+    <p>191 rebuilt visual lessons are available: modules 00–04 are complete and module 05 has its first 10 lessons. Modules 06–17 retain their earlier lessons while the rebuild continues.</p>
     <Link href="/courses/azure-sc-900#course-materials">Exam objectives and course resources</Link>
     <Link href="/azure-services">Azure service library</Link>
   </section>;
