@@ -5,6 +5,7 @@ import visualMap from "../courses/aws-generative-ai-developer-professional/visua
 import { examTasksForLesson } from "./aipLessonTasks";
 import {StudyStatus,useStudyProgress} from "./StudyProgress";
 import "./CourseStudyTools.css";
+import { CourseSlideViewer } from "./CourseSlideViewer";
 
 type ModuleLesson = {
   sourcePage: number;
@@ -80,6 +81,7 @@ export default function ModuleVisualGallery({ moduleNumber, imageBase }: { modul
   const [taskSearch, setTaskSearch] = useState("");
   const [topicSearch,setTopicSearch]=useState("");
   const deepLinked=useRef(false);
+  const opener=useRef<HTMLButtonElement>(null);
   const taskOptions = useMemo(() => [...new Set(visuals.flatMap((visual) => visual.examTasks))].sort((a,b) => a.localeCompare(b, undefined, { numeric: true })), [visuals]);
   const taskFilter = taskSearch.trim() ? (taskSearch.match(/(\d+)\s*[.\-]\s*(\d+)/)?.slice(1).join("-") ?? "none") : "all";
 
@@ -154,7 +156,7 @@ export default function ModuleVisualGallery({ moduleNumber, imageBase }: { modul
   );
 
   useEffect(()=>{const slide=Number(new URLSearchParams(window.location.search).get("slide"));if(!deepLinked.current&&slide>0&&availableSlides.includes(slide)){deepLinked.current=true;setActiveIndex(slide-1)}},[moduleNumber,availableSlides]);
-  const close = useCallback(() => setActiveIndex(null), []);
+  const close = useCallback(() => { setActiveIndex(null); opener.current?.focus(); }, []);
   const moveLightbox = useCallback((direction: -1 | 1) => {
     setActiveIndex((current) => {
       if (current === null || navigableIndices.length === 0) return null;
@@ -163,25 +165,6 @@ export default function ModuleVisualGallery({ moduleNumber, imageBase }: { modul
       return navigableIndices[(currentPosition + direction + navigableIndices.length) % navigableIndices.length];
     });
   }, [navigableIndices]);
-  const previous = useCallback(() => moveLightbox(-1), [moveLightbox]);
-  const next = useCallback(() => moveLightbox(1), [moveLightbox]);
-
-  useEffect(() => {
-    if (activeIndex === null) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
-      if (event.key === "ArrowLeft") previous();
-      if (event.key === "ArrowRight") next();
-    };
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = oldOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [activeIndex, close, next, previous]);
-
   const active = activeIndex === null ? null : visuals[activeIndex];
   const study=useStudyProgress("aip",active?`aip-${moduleNumber}-${active.index}`:null);
   const visibleVisuals = visuals
@@ -194,7 +177,7 @@ export default function ModuleVisualGallery({ moduleNumber, imageBase }: { modul
       '.module-visual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}',
       '.module-visual-card{border:1px solid #436389;border-radius:17px;overflow:hidden;background:#132642;color:#f1f7ff;padding:7px;text-align:left;cursor:zoom-in;display:block;width:100%;min-width:0;box-shadow:0 10px 26px #020b1b66;transition:transform .18s,border-color .18s,box-shadow .18s}',
       '.module-visual-card:hover{transform:translateY(-4px);border-color:#77cffa;box-shadow:0 0 0 1px #56c8f880,0 14px 34px #105f9d66}',
-      '.module-visual-card:focus-visible,.module-viewer button:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}',
+      '.module-visual-card:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}',
       '.module-visual-image-protected{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}',
       '.module-visual-thumb{width:100%;aspect-ratio:16/9;object-fit:contain;background:#101e34;border-radius:11px;display:block}',
       '.module-visual-fallback{display:grid;place-items:center;text-align:center;padding:22px;background:#f3f7fc;color:#66758b;font-size:13px;line-height:1.5;border:1px dashed #cbd5e1;border-radius:12px}',
@@ -211,16 +194,8 @@ export default function ModuleVisualGallery({ moduleNumber, imageBase }: { modul
       '.module-map-refresh:disabled{opacity:.6;cursor:wait}',
       '.module-map-note{margin-top:8px;color:#b5c9df;font-size:12px;line-height:1.5}',
       '.module-task-search{margin-top:12px;color:#a9d7f4;font-size:12px}.module-task-search summary{width:max-content;cursor:pointer;font-weight:800}.module-task-search label{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}.module-task-search input{width:160px;border:1px solid #6384a5;border-radius:9px;padding:9px 11px;background:#0e2037;color:#fff;font:inherit}.module-task-search input::placeholder{color:#9db1c8}',
-      '.module-viewer{position:fixed;inset:0;z-index:99999;background:rgba(3,7,18,.97);color:#fff;display:flex;flex-direction:column}',
-      '.module-viewer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;flex-wrap:wrap}',
-      '.module-viewer-controls{display:flex;gap:8px;align-items:center}',
-      '.module-viewer button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:999px;min-width:42px;min-height:42px;padding:8px 14px;cursor:pointer;font-size:16px}',
-      '.module-viewer button:hover{background:rgba(255,255,255,.2)}',
-      '.module-viewer-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,24px);padding:8px 12px 18px}',
-      '.module-viewer-image-wrap{flex:1;min-width:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}',
-      '.module-viewer-image{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;image-rendering:auto}',
       '@media(max-width:850px){.module-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
-      '@media(max-width:560px){.module-visual-grid{grid-template-columns:1fr}.module-viewer-top{padding:10px}.module-viewer-stage{gap:4px;padding:4px}.module-viewer-controls button{min-width:38px;padding:6px 10px}}'
+      '@media(max-width:560px){.module-visual-grid{grid-template-columns:1fr}}'
     ].join("\n")}</style>
 
     <div className="module-map-summary">
@@ -247,23 +222,18 @@ export default function ModuleVisualGallery({ moduleNumber, imageBase }: { modul
     </div> : null}
 
     {!loadingAssets && !discoveryError && visibleVisuals.length > 0 ? <div className="module-visual-grid">
-      {visibleVisuals.map(({ visual, index }) => <button type="button" className="module-visual-card" key={"Module " + moduleNumber + "-" + visual.index} onClick={() => setActiveIndex(index)} aria-label={"Open " + visual.alt + " full screen"}>
+      {visibleVisuals.map(({ visual, index }) => <button type="button" className="module-visual-card" key={"Module " + moduleNumber + "-" + visual.index} onClick={event => { opener.current = event.currentTarget; setActiveIndex(index); }} aria-label={"Open " + visual.alt + " full screen"}>
         <img className="module-visual-thumb module-visual-image-protected" src={resolvedSrc(visual)} alt={visual.alt} draggable={false} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()} loading="lazy" onError={() => setFailed((old) => old.includes(index) ? old : [...old, index])} />
         <div className="module-visual-meta">SLIDE {String(visual.index).padStart(2,"0")} · {visual.title} {study.completed.includes(`aip-${moduleNumber}-${visual.index}`)?"✓":""}</div>
       </button>)}
     </div> : null}
 
-    {active && activeIndex !== null && availableSlides.includes(active.index) && !failed.includes(activeIndex) && <div className="module-viewer" role="dialog" aria-modal="true" aria-label={active.alt} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()} onClick={(event) => { if (event.target === event.currentTarget) close(); }}>
-      <div className="module-viewer-top">
-        <div><strong>Slide {String(active.index).padStart(2,"0")}</strong></div>
-        <div className="module-viewer-controls"><button type="button" onClick={previous} aria-label="Previous visual" title="Previous (←)">←</button><button type="button" onClick={next} aria-label="Next visual" title="Next (→)">→</button><button type="button" onClick={close} aria-label="Close full-screen viewer" title="Close (Esc)">✕</button></div>
-      </div>
-      <div className="module-viewer-stage">
-        <button type="button" onClick={previous} aria-label="Previous visual" title="Previous visual" style={{fontSize:30,flexShrink:0}}>‹</button>
-        <div className="module-viewer-image-wrap"><img className="module-viewer-image module-visual-image-protected" src={resolvedSrc(active)} alt={active.alt} draggable={false} onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()} onError={() => setFailed((old) => old.includes(activeIndex) ? old : [...old, activeIndex])} /></div>
-        <button type="button" onClick={next} aria-label="Next visual" title="Next visual" style={{fontSize:30,flexShrink:0}}>›</button>
-      </div>
-      <StudyStatus completed={study.completed.includes(`aip-${moduleNumber}-${active.index}`)} seconds={study.seconds} onAcknowledge={study.acknowledge}/>
-    </div>}
+    {active && activeIndex !== null && availableSlides.includes(active.index) && !failed.includes(activeIndex) && <CourseSlideViewer
+      src={resolvedSrc(active)} title={active.title}
+      position={`Slide ${String(active.index).padStart(2, "0")}`}
+      onClose={close} onNavigate={navigableIndices.length > 1 ? moveLightbox : undefined} protectImage
+      onImageError={() => { setFailed(old => old.includes(activeIndex) ? old : [...old, activeIndex]); close(); }}
+      status={<StudyStatus completed={study.completed.includes(`aip-${moduleNumber}-${active.index}`)} seconds={study.seconds} onAcknowledge={study.acknowledge} />}
+    />}
   </>;
 }

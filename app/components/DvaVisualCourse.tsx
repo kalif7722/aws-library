@@ -10,6 +10,7 @@ import './AifVisualCourse.css';
 import './ArchitectureModuleTiles.css';
 import './SaaVisualCourse.css';
 import './CourseStudyTools.css';
+import { CourseSlideViewer } from './CourseSlideViewer';
 import CourseSearch from './CourseSearch';
 import DvaModuleReference from './DvaModuleReference';
 import {CourseProgress,StudyStatus,useStudyProgress} from './StudyProgress';
@@ -34,7 +35,6 @@ export function DvaOverview(){
 export function DvaModule({id,sapReuse={},saaReuse={}}:{id:string;sapReuse?:SapReuseAssets;saaReuse?:DvaSaaReuseAssets}){
  const m=modules.find(x=>x.id===id),index=modules.findIndex(x=>x.id===id);const lessons=m?.lessons||[];const stages=m?.learningStages||[];
  const [active,setActive]=useState<number|null>(null);const study=useStudyProgress('dva',active===null?null:lessons[active]?.id||null);const opener=useRef<HTMLElement|null>(null);
- useEffect(()=>{if(active===null)return;const old=document.body.style.overflow;document.body.style.overflow='hidden';const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setActive(null);opener.current?.focus()}if(e.key==='ArrowLeft')setActive(n=>n===null?n:Math.max(0,n-1));if(e.key==='ArrowRight')setActive(n=>n===null?n:Math.min(lessons.length-1,n+1))};window.addEventListener('keydown',onKey);return()=>{document.body.style.overflow=old;window.removeEventListener('keydown',onKey)}},[active,lessons.length]);
  useEffect(()=>{const id=new URLSearchParams(window.location.search).get('lesson');const found=lessons.findIndex(l=>l.id===id);if(found>=0)setActive(found)},[id]);
  if(!m)return null;
  return <main className="aif-course saa-module"><section className="aif-hero aif-module-hero"><div><nav className="aif-breadcrumb"><a href="/courses/aws-developer-associate">Developer course</a> / Module {id}</nav><p className="aif-eyebrow">MODULE {id} · DVA-C03 VISUAL LEARNING</p><h1>{m.title}</h1><p className="aif-hero-copy">{m.scope}</p><div className="aif-module-facts"><span>{lessons.length} available visuals</span></div></div></section>
@@ -43,5 +43,13 @@ export function DvaModule({id,sapReuse={},saaReuse={}}:{id:string;sapReuse?:SapR
 
  <DvaModuleReference moduleId={id}/><CourseProgress course="dva" lessons={progressItems.filter(l=>l.href.includes(`/module-${id}`))}/>
  <nav className="saa-pager"><span>{index>0&&<a href={`${base}${modules[index-1].id}`}>← {modules[index-1].title}</a>}</span><span>{index<modules.length-1&&<a href={modules[index+1].lessons.length?`${base}${modules[index+1].id}`:"/courses/aws-developer-associate"}>{modules[index+1].title} →</a>}</span></nav>
- {active!==null&&lessons[active]&&<div className="saa-overlay" role="dialog" aria-modal="true" aria-label="Developer visual lesson fullscreen"><div className="saa-overlay-bar"><span>{lessons[active].title} · {active+1}/{lessons.length}{sapReuse[lessons[active].id]?' · Reused from SAP':saaReuse[lessons[active].id]?' · Reused from SAA':''}</span><button autoFocus onClick={()=>{setActive(null);opener.current?.focus()}}>Close ✕</button></div><button disabled={active===0} onClick={()=>setActive(active-1)} aria-label="Previous slide">❮</button><img src={sapReuse[lessons[active].id]??saaReuse[lessons[active].id]??lessons[active].asset} alt={lessons[active].title}/><button disabled={active===lessons.length-1} onClick={()=>setActive(active+1)} aria-label="Next slide">❯</button><StudyStatus completed={study.completed.includes(lessons[active].id)} seconds={study.seconds} onAcknowledge={study.acknowledge}/></div>}</main>;
+ {active !== null && lessons[active] && <CourseSlideViewer
+   title={lessons[active].title} src={sapReuse[lessons[active].id]??saaReuse[lessons[active].id]??lessons[active].asset}
+   position={`Slide ${String(active + 1).padStart(2, '0')} / ${lessons.length}${sapReuse[lessons[active].id]?' · SAP reuse':saaReuse[lessons[active].id]?' · SAA reuse':''}`}
+   onNavigate={delta => setActive(index => index === null ? index : Math.max(0, Math.min(lessons.length - 1, index + delta)))}
+   canPrevious={active > 0} canNext={active < lessons.length - 1}
+   onClose={() => { setActive(null); opener.current?.focus(); }}
+   status={<StudyStatus completed={study.completed.includes(lessons[active].id)} seconds={study.seconds} onAcknowledge={study.acknowledge} />}
+
+ />}</main>;
 }

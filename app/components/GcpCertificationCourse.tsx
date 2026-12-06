@@ -9,29 +9,27 @@ import { gcpAssetUrl, gcpContent, gcpIcons, type GcpService } from "../gcp-data"
 import GcpProfessionalCourseGuide from "./GcpProfessionalCourseGuide";
 import GcpSharedServiceSections from "./GcpSharedServiceSections";
 import "./GcpLibrary.css";
+import { CourseSlideViewer } from "./CourseSlideViewer";
 import "./GcpProfessionalCourseGuide.css";
 
 function CourseStudyImage({ path, title, compact = false }: { path?: string; title: string; compact?: boolean }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => { setFailed(false); setLoaded(false); }, [path]);
-  const close = () => { dialog.current?.close(); trigger.current?.focus(); };
+  useEffect(() => { setFailed(false); setLoaded(false); setOpen(false); }, [path]);
+  const close = () => { setOpen(false); trigger.current?.focus(); };
 
   if (!path || failed) return <div className={`gcp-course-service-pending ${compact ? "compact" : ""}`}><strong>{title} pending</strong><span>No reviewed image is currently available at the mapped GCP asset path.</span></div>;
 
   return <section className={`gcp-course-study-image ${compact ? "compact" : ""}`}>
     {!loaded && <div className="gcp-course-image-loading">Loading visual…</div>}
-    <button ref={trigger} type="button" disabled={!loaded} onClick={() => dialog.current?.showModal()} aria-label={`Open ${title} full screen`}>
+    <button ref={trigger} type="button" disabled={!loaded} onClick={() => setOpen(true)} aria-label={`Open ${title} full screen`}>
       <img src={gcpAssetUrl(path)} alt={title} loading="lazy" onLoad={() => setLoaded(true)} onError={() => setFailed(true)} />
       {loaded && <span>Open full screen ↗</span>}
     </button>
-    <dialog ref={dialog} className="gcp-image-dialog" aria-label={`${title} full screen`} onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
-      <button type="button" className="gcp-modal-close" onClick={close} autoFocus aria-label="Close full screen">×</button>
-      <img src={gcpAssetUrl(path)} alt={title} onClick={event => event.stopPropagation()} />
-    </dialog>
+    {open && <CourseSlideViewer src={gcpAssetUrl(path)} title={title} position="Course visual" onClose={close} />}
   </section>;
 }
 
