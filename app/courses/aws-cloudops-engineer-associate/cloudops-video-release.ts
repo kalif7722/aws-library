@@ -1,3 +1,5 @@
+import { createVerifiedRollout } from "./cloudops-rollout-wiring";
+import verifiedRolloutManifest from "./cloudops-rollout-verified.json";
 import { createM09Resolver } from "./cloudops-m09-wiring";
 import candidate from "./cloudops-m09-candidate-disabled.json";
 import curriculum from "./visual-course.json";
@@ -75,7 +77,12 @@ const m12Part24: CloudOpsVideo[] = [
     "caption": "/api/cloudops-video?module=12&part=24b"
   }
 ];
+const verifiedRollout = new Map(Object.entries(verifiedRolloutManifest).map(([moduleId,cuts]) =>
+  [moduleId, createVerifiedRollout(moduleId, cuts, legacyParts(moduleId), curriculum.modules.find(m => m.id === moduleId)?.lessons.map(l => l.id) ?? [])] as const
+));
 export function cloudOpsPart(moduleId: string, part: string): CloudOpsVideo | undefined {
+  const checked = verifiedRollout.get(moduleId);
+  if (checked && (moduleId !== "12" || checked.alternates("24").length > 0)) return checked.resolve(part);
   if (moduleId === "12") {
     if (part === "24") return m12Part24[0];
     const cut = m12Part24.find(v => v.part === part);
@@ -84,10 +91,14 @@ export function cloudOpsPart(moduleId: string, part: string): CloudOpsVideo | un
   return moduleId === "09" && resolver ? resolver.resolve(part) : legacyPart(moduleId, part);
 }
 export function cloudOpsParts(moduleId: string): CloudOpsVideo[] {
+  const checked = verifiedRollout.get(moduleId);
+  if (checked && (moduleId !== "12" || checked.alternates("24").length > 0)) return checked.rows;
   if (moduleId === "12") return legacyParts(moduleId).flatMap(v => v.part === "24" ? m12Part24 : [v]);
   return moduleId === "09" && resolver ? resolver.rows : legacyParts(moduleId);
 }
 export function cloudOpsPartAlternates(moduleId: string, part: string): CloudOpsVideo[] {
+  const checked = verifiedRollout.get(moduleId);
+  if (checked && (moduleId !== "12" || checked.alternates("24").length > 0)) return checked.alternates(part);
   if (moduleId === "12" && part === "24") return m12Part24;
   return moduleId === "09" && resolver ? resolver.alternates(part) : [];
 }

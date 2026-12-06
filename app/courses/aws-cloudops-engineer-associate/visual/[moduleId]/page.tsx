@@ -18,7 +18,7 @@ export default async function CloudOpsModule({params,searchParams}:{params:Promi
   const alternateParts=typeof token==="string" ? cloudOpsPartAlternates(m.id, token) : [];
   const videoByLesson: Record<string,string | {part:string;title:string}[]> =
     Object.fromEntries(videos.flatMap(v=>v.lessonIds.map(id=>[id,v.part])));
-  if (m.id === "09" && videos[0]?.position) {
+  if (videos[0]?.position) {
     for(const id of Object.keys(videoByLesson)) {
       videoByLesson[id] = videos.filter(v=>v.lessonIds.includes(id)).map(({part,title})=>({part,title}));
     }
