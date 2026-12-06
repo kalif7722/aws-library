@@ -80,7 +80,43 @@ const m12Part24: CloudOpsVideo[] = [
 const verifiedRollout = new Map(Object.entries(verifiedRolloutManifest).map(([moduleId,cuts]) =>
   [moduleId, createVerifiedRollout(moduleId, cuts, legacyParts(moduleId), curriculum.modules.find(m => m.id === moduleId)?.lessons.map(l => l.id) ?? [])] as const
 ));
+const verifiedIntroVideos: CloudOpsVideo[] = [
+  {
+    "part": "01",
+    "title": "CloudOps Course Introduction",
+    "lessonIds": [
+      "soa03-00-001",
+      "soa03-00-002",
+      "soa03-00-003"
+    ],
+    "video": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M00-P01-Course-Introduction-Andrew.mp4",
+    "videoBytes": 12876448,
+    "captionOrigin": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M00-P01-Course-Introduction-Andrew.en.vtt",
+    "captionBytes": 4996,
+    "captionHash": "0028dd7f1f96dea8452708a77b1b6c00ee330b4f660466c1b827eadb24b1babe",
+    "caption": "/api/cloudops-video?module=00&part=01",
+    "position": 1
+  },
+  {
+    "part": "02",
+    "title": "Set Up and Use a Safe AWS Sandbox",
+    "lessonIds": [
+      "soa03-00-004",
+      "soa03-00-005",
+      "soa03-00-006",
+      "soa03-00-007"
+    ],
+    "video": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M00-P02-Safe-Sandbox-Andrew.mp4",
+    "videoBytes": 10267941,
+    "captionOrigin": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M00-P02-Safe-Sandbox-Andrew.en.vtt",
+    "captionBytes": 4228,
+    "captionHash": "402fdccd5bc52d3de4aefca9a396b37b08b85cad5e2200172871eb4248bfd236",
+    "caption": "/api/cloudops-video?module=00&part=02",
+    "position": 2
+  }
+];
 export function cloudOpsPart(moduleId: string, part: string): CloudOpsVideo | undefined {
+  if (moduleId === "00") return verifiedIntroVideos.find(row => row.part === part);
   const checked = verifiedRollout.get(moduleId);
   if (checked && (moduleId !== "12" || checked.alternates("24").length > 0)) return checked.resolve(part);
   if (moduleId === "12") {
@@ -91,12 +127,14 @@ export function cloudOpsPart(moduleId: string, part: string): CloudOpsVideo | un
   return moduleId === "09" && resolver ? resolver.resolve(part) : legacyPart(moduleId, part);
 }
 export function cloudOpsParts(moduleId: string): CloudOpsVideo[] {
+  if (moduleId === "00") return verifiedIntroVideos;
   const checked = verifiedRollout.get(moduleId);
   if (checked && (moduleId !== "12" || checked.alternates("24").length > 0)) return checked.rows;
   if (moduleId === "12") return legacyParts(moduleId).flatMap(v => v.part === "24" ? m12Part24 : [v]);
   return moduleId === "09" && resolver ? resolver.rows : legacyParts(moduleId);
 }
 export function cloudOpsPartAlternates(moduleId: string, part: string): CloudOpsVideo[] {
+  if (moduleId === "00") return verifiedIntroVideos.filter(row => row.part === part);
   const checked = verifiedRollout.get(moduleId);
   if (checked && (moduleId !== "12" || checked.alternates("24").length > 0)) return checked.alternates(part);
   if (moduleId === "12" && part === "24") return m12Part24;
