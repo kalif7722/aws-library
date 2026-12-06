@@ -1,4 +1,5 @@
 import { createVerifiedRollout } from "./cloudops-rollout-wiring";
+import verifiedM06 from "./cloudops-m06-verified.json";
 import verifiedRolloutManifest from "./cloudops-rollout-verified.json";
 import { createM09Resolver } from "./cloudops-m09-wiring";
 import candidate from "./cloudops-m09-candidate-disabled.json";
@@ -77,7 +78,7 @@ const m12Part24: CloudOpsVideo[] = [
     "caption": "/api/cloudops-video?module=12&part=24b"
   }
 ];
-const verifiedRollout = new Map(Object.entries(verifiedRolloutManifest).map(([moduleId,cuts]) =>
+const verifiedRollout = new Map(Object.entries({ ...verifiedRolloutManifest, "06": verifiedM06 }).map(([moduleId,cuts]) =>
   [moduleId, createVerifiedRollout(moduleId, cuts, legacyParts(moduleId), curriculum.modules.find(m => m.id === moduleId)?.lessons.map(l => l.id) ?? [])] as const
 ));
 const verifiedIntroVideos: CloudOpsVideo[] = [

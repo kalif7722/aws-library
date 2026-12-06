@@ -10,7 +10,7 @@ const name = /^[A-Za-z0-9][A-Za-z0-9_-]*\.(?:mp4|vtt)$/;
 const vtt = /^(?:[A-Za-z0-9][A-Za-z0-9_-]*)\.en\.vtt$/;
 const hash = /^[0-9a-f]{64}$/;
 const token = /^(?:r\d{2}|24a|24b)$/;
-const parts = new Set(["07","08","10","11","12","13"]);
+const parts = new Set(["06","07","08","10","11","12","13"]);
 
 export function createVerifiedRollout(moduleId: string, cuts: Cut[] | undefined, old: CloudOpsVideo[], legalIds: string[]) {
   if (!parts.has(moduleId) || !cuts?.length || !old.length) return;
@@ -45,9 +45,15 @@ export function createVerifiedRollout(moduleId: string, cuts: Cut[] | undefined,
   }
   const emitted = new Set<string>();
   const rows: CloudOpsVideo[] = [];
-  if (Array.from(prior).some(alias => !byLegacy.has(alias))) return;
+  const preserve = (alias: string) => moduleId === "06" && /^(?:01|02|03|04|05|06)$/.test(alias);
+  if (moduleId === "06" && [...byLegacy.keys()].some(preserve)) return;
+  if (Array.from(prior).some(alias => !byLegacy.has(alias) && !preserve(alias))) return;
   for (const alias of Array.from(prior).sort()) {
     const upgrades = byLegacy.get(alias);
+    if (!upgrades && preserve(alias)) {
+      const retained = oldByPart.get(alias);
+      if (retained) rows.push(retained);
+    }
     if (upgrades) {
       for (const replacement of upgrades) {
         if (!emitted.has(replacement.part)) {
