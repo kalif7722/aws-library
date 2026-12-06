@@ -47,13 +47,48 @@ const resolver = createM09Resolver(candidate,
   legacyParts("09"),
   (curriculum.modules.find(m => m.id === "09")?.lessons ?? []).map(l => l.id),
 );
+const m12Part24: CloudOpsVideo[] = [
+  {
+    "part": "24a",
+    "title": "DNS Firewall Alert and Block",
+    "lessonIds": [
+      "soa03-12-022"
+    ],
+    "video": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M12-P24-DNS-Firewall-Alert-and-Block.mp4",
+    "videoBytes": 4934471,
+    "captionOrigin": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M12-P24-DNS-Firewall-Alert-and-Block.en.vtt",
+    "captionBytes": 884,
+    "captionHash": "2aebe625150e4dc2607a8362a8f32f67d1f465866873bbcb2072c959ddc40477",
+    "caption": "/api/cloudops-video?module=12&part=24a"
+  },
+  {
+    "part": "24b",
+    "title": "WAF Managed Rule Count",
+    "lessonIds": [
+      "soa03-12-023"
+    ],
+    "video": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M12-P24-WAF-Managed-Rule-Count.mp4",
+    "videoBytes": 4978201,
+    "captionOrigin": "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/aws-course-videos/previews/cloudops/2026-12-05-verified-v1/CloudOps-M12-P24-WAF-Managed-Rule-Count.en.vtt",
+    "captionBytes": 793,
+    "captionHash": "6dd7ef537ecdbbe3315591fbb493a29b9e560230806410d9a1d8928d2e35442a",
+    "caption": "/api/cloudops-video?module=12&part=24b"
+  }
+];
 export function cloudOpsPart(moduleId: string, part: string): CloudOpsVideo | undefined {
+  if (moduleId === "12") {
+    if (part === "24") return m12Part24[0];
+    const cut = m12Part24.find(v => v.part === part);
+    if (cut) return cut;
+  }
   return moduleId === "09" && resolver ? resolver.resolve(part) : legacyPart(moduleId, part);
 }
 export function cloudOpsParts(moduleId: string): CloudOpsVideo[] {
+  if (moduleId === "12") return legacyParts(moduleId).flatMap(v => v.part === "24" ? m12Part24 : [v]);
   return moduleId === "09" && resolver ? resolver.rows : legacyParts(moduleId);
 }
 export function cloudOpsPartAlternates(moduleId: string, part: string): CloudOpsVideo[] {
+  if (moduleId === "12" && part === "24") return m12Part24;
   return moduleId === "09" && resolver ? resolver.alternates(part) : [];
 }
 
