@@ -10,7 +10,7 @@ export const providers = [
       ["ASSOCIATE · Developer (DVA-C03)", "/courses/aws-developer-associate"],
       ["ASSOCIATE · CloudOps Engineer (SOA-C03)", "/courses/aws-cloudops-engineer-associate"],
       ["ASSOCIATE · Data Engineer (DEA-C01)", "/courses/aws-data-engineer-associate"],
-      ["ASSOCIATE · Machine Learning Engineer (MLA-C01)", "/courses/aws-machine-learning-engineer-associate"],
+      ["ASSOCIATE · Machine Learning Engineer (MLA-C02)", "/courses/aws-machine-learning-engineer-associate"],
       ["PROFESSIONAL · Solutions Architect (SAP-C03)", "/courses/aws-solutions-architect-professional"],
       ["PROFESSIONAL · DevOps Engineer (DOP-C02)", "/courses/aws-devops-engineer-professional"],
       ["PROFESSIONAL · Generative AI Developer (AIP-C01)", "/courses/aws-generative-ai-developer-professional"],

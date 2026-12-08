@@ -8,6 +8,7 @@ import scs from "./aws-security-specialty/visual-plan.json";
 import soa from "./aws-cloudops-engineer-associate/visual-course.json";
 import clf from "./aws-cloud-practitioner/visual-course.json";
 import dea from "./aws-data-engineer-associate/visual-course.json";
+import mla from "./aws-machine-learning-engineer-associate/visual-course.json";
 import az900 from "./azure-az-900/visual-course.json";
 import az104 from "./azure-az-104/visual-course.json";
 import az305 from "./azure-az-305/visual-course.json";
@@ -43,6 +44,10 @@ const visuals:Record<string,CoursePath>={
  "aws-security-specialty":{key:"scs",modules:modules(scs.modules,(id,i)=>scs.modules[i].slides.map(s=>"lessonId" in s&&typeof s.lessonId==="string"?s.lessonId:`scs-${id}-${s.number}`)),sections:allExamSections},
  "aws-cloud-practitioner":{key:"clf",modules:modules(clf.modules,(_,i)=>clf.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-data-engineer-associate":{key:"dea",modules:modules(dea.modules,(_,i)=>dea.modules[i].lessons.map(l=>l.id)),sections:[]},
+ "aws-machine-learning-engineer-associate":{key:"mla-c02",moduleIndex:true,modules:mla.modules.map(m=>({
+   id:m.id,title:m.title,kind:"lessons",lessons:m.lessons.map(l=>l.id),
+   pending:Math.max(0,m.planned-m.lessons.length),
+ })),sections:[]},
  "aws-devops-engineer-professional":{key:"dop",modules:modules(dop.modules,(_,i)=>dop.modules[i].lessons.map(l=>l.id)),sections:[]},
  "aws-cloudops-engineer-associate":{key:"soa",modules:soa.modules.map(m=>({id:m.id,title:m.title,pending:m.pending,kind:"lessons",lessons:m.lessons.map(l=>l.id)})),sections:[]}
 };
