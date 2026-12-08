@@ -89,6 +89,7 @@ function mockOrigin(t, f, tweak = (_, response) => response) {
     const url = new URL(input);
     assert.match(url.origin, /^https:\/\/pub-[a-f0-9]+\.r2\.dev$/);
     const rev = /\/releases\/([^/]+)\//.exec(url.pathname)?.[1];
+    if (rev === NEW) assert.equal(init.redirect, "manual", "Match deployed Workers redirect support and do not follow redirects");
     const key = /aip-module-(\d{2})(?:-part-(\d{2}))?/.exec(url.pathname)?.slice(1).filter(Boolean).join("-");
     const range = new Headers(init.headers).get("range");
     const call = { url, rev, key, range, method: init.method };
@@ -186,6 +187,7 @@ test("valid new default, exact old and new addresses, chapter and caption identi
 test("wrong new identity, hashes, MIME, or ranges fail closed and retain old default", async t => {
   const rejects = {
     "wrong manifest release": { manifest: { release_id: OLD } },
+    "remote manifest redirect not followed": { patch: ["-manifest.json", new Response(null, {status: 302, headers: {location: "https://unopened.invalid/"}})] },
     "wrong manifest SHA": { patch: ["-manifest.json", new Response("{}", { headers: { "content-type": "application/json" } })] },
     "wrong whole-video SHA in manifest": { manifest: { video_sha256: "f".repeat(64) } },
     "unordered manifest chapters": { manifest: { scenes: [

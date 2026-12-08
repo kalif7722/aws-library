@@ -93,7 +93,7 @@ async function hash(bytes: ArrayBuffer) {
 
 async function text(url: string, expectedSha: string, expectedMime: string) {
   const response = await fetch(url, {
-    cache: "no-store", redirect: "error", signal: AbortSignal.timeout(2500),
+    cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(2500),
   });
   if (response.status !== 200 || mime(response) !== expectedMime) {
     await response.body?.cancel();
@@ -107,7 +107,7 @@ async function text(url: string, expectedSha: string, expectedMime: string) {
 async function range(url: string, start: number, end: number, total: number, expectedSha: string) {
   const response = await fetch(url, {
     headers: { Range: `bytes=${start}-${end}`, "Accept-Encoding": "identity" }, cache: "no-store",
-    redirect: "error", signal: AbortSignal.timeout(2500),
+    redirect: "manual", signal: AbortSignal.timeout(2500),
   });
   const encoding = response.headers.get("content-encoding")?.trim().toLowerCase();
   if (response.status !== 206 || mime(response) !== "video/mp4" ||
