@@ -1,6 +1,7 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 
 import { AIP_MEDIA_ROOT as ROOT, AIP_REVIEWED_REVISION, resolveAipReviewedRelease } from "../_shared/aip-reviewed-release";
+import { AIP_ANIMATION_UPGRADE_REVISION, resolveAipAnimationUpgrade } from "../_shared/aip-animation-upgrade-release";
 const CAPTIONS: Record<string, string> = {
   "00": "module-00/aip-module-00.vtt",
   "01-01": "module-01/part-01/aip-module-01-part-01.vtt",
@@ -136,11 +137,12 @@ export async function GET(request: NextRequest) {
   if (!/^[0-9]{2}$/.test(module) || (part !== null && !/^[0-9]{2}$/.test(part)))
     return new Response("Invalid video ID", { status: 400 });
   const requestedRevision=request.nextUrl.searchParams.get("rev");
-  if(requestedRevision===AIP_REVIEWED_REVISION){
-    const reviewed=await resolveAipReviewedRelease(module,part);
+  if(requestedRevision===AIP_REVIEWED_REVISION||requestedRevision===AIP_ANIMATION_UPGRADE_REVISION){
+    const reviewed=requestedRevision===AIP_ANIMATION_UPGRADE_REVISION
+      ?await resolveAipAnimationUpgrade(module,part):await resolveAipReviewedRelease(module,part);
     return reviewed?new Response(reviewed.captions,{headers:{
       "Content-Type":"text/vtt; charset=utf-8","Cache-Control":"no-store, max-age=0"
-    }}):new Response("Reviewed captions not ready",{status:404});
+    }}):new Response("Reviewed captions not ready",{status:404,headers:{"Cache-Control":"no-store, max-age=0"}});
   }
   const captionPath = CAPTIONS[key] ?? (part
     ? `module-${module}/part-${part}/aip-module-${module}-part-${part}.vtt`

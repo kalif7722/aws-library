@@ -1,6 +1,7 @@
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 
 import { AIP_MEDIA_ROOT as ROOT, AIP_REVIEWED_REVISION, resolveAipReviewedRelease } from "../_shared/aip-reviewed-release";
+import { AIP_ANIMATION_UPGRADE_REVISION, resolveAipAnimationUpgrade } from "../_shared/aip-animation-upgrade-release";
 const CONFIG: Record<string, {
   prefix: string;
   revision: string;
@@ -1096,8 +1097,8 @@ type Manifest = {
   scenes?: Scene[]; duration_seconds?: number;
 };
 
-const response = (status: "ready" | "processing", details?: Record<string, unknown>) =>
-  Response.json({status,...details},{headers:{"Cache-Control":"no-store, max-age=0"}});
+const response = (status: "ready" | "processing", details?: Record<string, unknown>, code=200) =>
+  Response.json({status,...details},{status:code,headers:{"Cache-Control":"no-store, max-age=0"}});
 
 // The current R2 manifest, not a duplicated GitHub revision/title, is the source of truth.
 export async function GET(request: NextRequest) {
@@ -1107,18 +1108,29 @@ export async function GET(request: NextRequest) {
     return Response.json({error:"Invalid module or part."},{status:400});
   const key=part ? `${module}-${part}` : module;
   const config=CONFIG[key];
-  const reviewed=await resolveAipReviewedRelease(module,part);
-  if(reviewed) {
-    const rev=encodeURIComponent(AIP_REVIEWED_REVISION);
+  const requestedRevision=request.nextUrl.searchParams.get("rev");
+  const useDefault=requestedRevision===null;
+  const isNew=requestedRevision===AIP_ANIMATION_UPGRADE_REVISION;
+  const isOld=requestedRevision===AIP_REVIEWED_REVISION;
+  let revision=AIP_ANIMATION_UPGRADE_REVISION;
+  let pinned=(useDefault||isNew)?await resolveAipAnimationUpgrade(module,part):null;
+  if(!pinned&&(useDefault||isOld)){
+    revision=AIP_REVIEWED_REVISION;
+    pinned=await resolveAipReviewedRelease(module,part);
+  }
+  if(pinned){
+    const rev=encodeURIComponent(revision);
     return response("ready",{
-      module,part,title:config?.title??reviewed.scenes[0].title,
-      revision:AIP_REVIEWED_REVISION,videoUrl:`${reviewed.url}.mp4?v=${rev}`,
+      module,part,title:config?.title??pinned.scenes[0].title,
+      revision,videoUrl:`${pinned.url}.mp4?v=${rev}`,
       captionsUrl:`/api/aip-video-captions?module=${module}&part=${part}&rev=${rev}`,
-      transcriptUrl:`${reviewed.url}-transcript.txt?v=${rev}`,
-      durationSeconds:reviewed.duration,
-      chapters:reviewed.scenes.map(scene=>({slide:scene.slide,title:scene.title,startSeconds:scene.start_seconds,durationSeconds:scene.duration_seconds}))
+      transcriptUrl:`${pinned.url}-transcript.txt?v=${rev}`,
+      durationSeconds:pinned.duration,
+      chapters:pinned.scenes.map(scene=>({slide:scene.slide,title:scene.title,startSeconds:scene.start_seconds,durationSeconds:scene.duration_seconds}))
     });
   }
+  // An explicit immutable release request cannot silently select a different lesson release.
+  if(isNew||isOld)return response("processing",undefined,404);
   const prefix=config?.prefix ?? (part
     ? `module-${module}/part-${part}/aip-module-${module}-part-${part}`
     : `module-${module}/aip-module-${module}`);
@@ -1127,18 +1139,19 @@ export async function GET(request: NextRequest) {
     const manifestResult=await fetch(`${url}-manifest.json?check=${Date.now()}`,{
       cache:"no-store",signal:AbortSignal.timeout(6500)
     });
-    if(!manifestResult.ok)return response("processing");
+    if(!manifestResult.ok)return response("processing",undefined,useDefault?200:404);
     const manifest=await manifestResult.json() as Manifest;
     const scenes=manifest.scenes??[];
     if(manifest.module!==module ||
        (part!==null && manifest.part!==part) ||
-       !manifest.script_revision || !Number.isFinite(manifest.duration_seconds) ||
+       !manifest.script_revision || (!useDefault&&requestedRevision!==manifest.script_revision) ||
+       !Number.isFinite(manifest.duration_seconds) ||
        (manifest.duration_seconds??0)<=0 || !scenes.length ||
        scenes.some((scene,i)=>!Number.isInteger(scene.slide) || !scene.title ||
          (i>0&&scene.slide!==(scenes[i-1].slide??0)+1) ||
          !Number.isFinite(scene.start_seconds) ||
          !Number.isFinite(scene.duration_seconds) ||
-         (scene.duration_seconds??0)<=0))return response("processing");
+         (scene.duration_seconds??0)<=0))return response("processing",undefined,useDefault?200:404);
     const version=`?v=${encodeURIComponent(manifest.script_revision)}`;
     const mp4Url=`${url}.mp4${version}`;
     const videoCheck=await fetch(mp4Url,{method:"HEAD",cache:"no-store",
@@ -1149,7 +1162,7 @@ export async function GET(request: NextRequest) {
         headers:{Range:"bytes=0-0"},cache:"no-store",
         signal:AbortSignal.timeout(6500)});
       await rangeCheck.body?.cancel();
-      if(!rangeCheck.ok)return response("processing");
+      if(!rangeCheck.ok)return response("processing",undefined,useDefault?200:404);
     }
     return response("ready",{
       module,part,title:config?.title??scenes[0].title,
@@ -1161,5 +1174,5 @@ export async function GET(request: NextRequest) {
       chapters:scenes.map(scene=>({slide:scene.slide,title:scene.title,
         startSeconds:scene.start_seconds,durationSeconds:scene.duration_seconds}))
     });
-  }catch{return response("processing");}
+  }catch{return response("processing",undefined,useDefault?200:404);}
 }
