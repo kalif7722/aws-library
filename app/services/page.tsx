@@ -455,8 +455,9 @@ function OverviewVisual({service, alternate = false}: {service: Service; alterna
   const label = `${service.name} ${alternate ? "alternate visual overview" : "visual overview"}`;
   const original = assetUrl(service.file);
   const upgraded = el10UpgradeAssets[service.file];
-  return <AwsDeepZoomVisual source={assetUrl(upgraded ?? service.file)} fallbackSource={original}
-    fallbackSources={[service.file]} label={label} />;
+  const typographyOnly = upgraded?.endsWith("-typography-v2.webp");
+  return <AwsDeepZoomVisual source={assetUrl(upgraded ?? service.file)} fallbackSource={typographyOnly ? assetUrl(upgraded ?? service.file) : original}
+    fallbackSources={typographyOnly ? [] : [service.file]} label={label} />;
 }
 
 const defaultEntry = serviceBySlug.get("amazon-ec2") ?? serviceBySlug.values().next().value!;
