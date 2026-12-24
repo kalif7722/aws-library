@@ -24,7 +24,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/account-management.webp": "/el10/8k/account-management-original-v1.webp",
   "/el10/ram.webp": "/el10/8k/ram-original-v1.webp",
   "/el10/billing-cost.webp": "/el10/8k/billing-cost-vector-v3.webp",
-  "/el10/budgets.webp": "/el10/8k/budgets-typography-v2.webp",
+  "/el10/budgets.webp": "/el10/8k/budgets-vector-v3.webp",
   "/el10/cost-explorer.webp": "/el10/8k/cost-explorer-typography-v2.webp",
   "/el10/appregistry.webp": "/el10/8k/appregistry-original-v1.webp",
   "/el10/cloudwatch.webp": "/el10/8k/cloudwatch-original-v1.webp",

@@ -45,7 +45,7 @@ test('Cloud Financial Management typography replacements never fall back to reje
   assert.ok(!upgrades.includes("/el10/8k/billing-cost-original-v1.webp"));
   assert.ok(!upgrades.includes("/el10/8k/billing-cost-typography-v2.webp"));
   assert.ok(page.includes('upgraded?.endsWith("-vector-v3.webp")'));
-  assert.ok(upgrades.includes("\"/el10/budgets.webp\": \"/el10/8k/budgets-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/budgets.webp\": \"/el10/8k/budgets-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/budgets-original-v1.webp"));
   assert.ok(upgrades.includes("\"/el10/cost-explorer.webp\": \"/el10/8k/cost-explorer-typography-v2.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/cost-explorer-original-v1.webp"));
