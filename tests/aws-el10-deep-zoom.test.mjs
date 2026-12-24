@@ -37,9 +37,9 @@ test('versioned upgraded images retain original path and native resolution', () 
 test('Cloud Financial Management typography replacements never fall back to rejected artwork', () => {
   assert.match(page, /const typographyOnly = upgraded\?\.endsWith\("-typography-v2\.webp"\)/);
   assert.match(page, /fallbackSources=\{typographyOnly \? \[\] : \[service\.file\]\}/);
-  assert.ok(upgrades.includes("\"/el10/compute-optimizer.webp\": \"/el10/8k/compute-optimizer-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/compute-optimizer.webp\": \"/el10/8k/compute-optimizer-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/compute-optimizer-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/trusted-advisor.webp\": \"/el10/8k/trusted-advisor-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/trusted-advisor.webp\": \"/el10/8k/trusted-advisor-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/trusted-advisor-original-v1.webp"));
   assert.ok(upgrades.includes("\"/el10/billing-cost.webp\": \"/el10/8k/billing-cost-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/billing-cost-original-v1.webp"));
