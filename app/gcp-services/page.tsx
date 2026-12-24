@@ -3,18 +3,21 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ServiceProviderNav from "../components/ServiceProviderNav";
+import AwsDeepZoomVisual from "../services/AwsDeepZoomVisual";
+import { el10UpgradeAssets } from "../lib/el10-upgrades";
 import { gcpAssetReady, gcpAssetUrl, gcpCategories, gcpContent, gcpIcons, gcpServices, gcpSourceUrl, type GcpContent } from "../gcp-data";
 import "../components/GcpLibrary.css";
 import "../components/GcpLibraryOverrides.css";
 import GcpSharedServiceSections from "../components/GcpSharedServiceSections";
 
-function StudyImage({ path, status, title, discover = false }: { path: string; status?: string; title: string; discover?: boolean }) {
+function StudyImage({ path, status, title, discover = false, deepZoom = false }: { path: string; status?: string; title: string; discover?: boolean; deepZoom?: boolean }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const available = Boolean(path) && !failed && (discover || gcpAssetReady(status));
   const close = () => { dialog.current?.close(); trigger.current?.focus(); };
+  if (deepZoom && available) return <section className="gcp-visual-section"><h3>{title}</h3><AwsDeepZoomVisual source={gcpAssetUrl(el10UpgradeAssets[path] ?? path)} fallbackSource={gcpAssetUrl(path)} label={title} /></section>;
   return <section className="gcp-visual-section"><h3>{title}</h3>{available ? <>
     {!loaded && <p role="status">Loading visual…</p>}
     <button ref={trigger} className="gcp-image-button" type="button" disabled={!loaded} onClick={() => dialog.current?.showModal()} aria-label={"Open " + title + " full screen"}>
@@ -90,7 +93,7 @@ export default function GcpServicesPage() {
       </aside>
       {selected && <article className="gcp-main" key={selected.slug}><header className="gcp-service-heading"><p className="course-kicker">{selected.officialCategory}</p><div className="gcp-service-title">{gcpIcons[selected.slug]?.path && <img src={gcpIcons[selected.slug].path || ""} alt={gcpIcons[selected.slug].fallback ? gcpIcons[selected.slug].label + " category icon" : selected.displayName + " icon"} title={gcpIcons[selected.slug].fallback ? gcpIcons[selected.slug].label + " category icon" : selected.displayName} />}<h2>{selected.displayName}</h2></div>{details?.summary || selected.description ? <p>{details?.summary || selected.description}</p> : <p>Explore {selected.displayName} in the official Google Cloud documentation.</p>}{selected.documentationUrl && <a href={selected.documentationUrl} target="_blank" rel="noreferrer">Official documentation ↗</a>}</header>
         <button className="visual-toggle" type="button" aria-expanded={visualVisible} aria-controls="gcp-el10-visual" onClick={() => setVisualVisible(visible => !visible)}>{visualVisible ? "Hide EL10 ↑" : "Show EL10 ↓"}</button>
-        <div id="gcp-el10-visual">{visualVisible && <StudyImage path={selected.el10Path} status={selected.el10Status} title={selected.displayName + " visual guide"} discover />}</div>
+        <div id="gcp-el10-visual">{visualVisible && <StudyImage path={selected.el10Path} status={selected.el10Status} title={selected.displayName + " visual guide"} discover deepZoom />}</div>
         {details ? <GcpSharedServiceSections serviceName={selected.displayName} details={consoleVisible ? details : { ...details, consoleSteps: [] }} consoleWalkthrough={consoleVisual} /> : <section className="gcp-content-card"><h3>Service guide in preparation</h3><p>This catalog entry is available for browsing. The complete service explanation, architecture, operations, and study walkthrough are still being prepared.</p>{consoleVisual}</section>}
         {gcpAssetReady(selected.companionWalkthroughStatus) && <StudyImage path={selected.companionWalkthroughPath} status={selected.companionWalkthroughStatus} title={selected.displayName + " companion walkthrough"} />}
         {details?.relatedServices?.length ? <section className="gcp-content-card"><h3>Related services</h3><div className="gcp-related">{details.relatedServices.map(relatedSlug => { const service = gcpServices.find(item => item.slug === relatedSlug); return service ? <a key={relatedSlug} href={"/gcp-services?service=" + service.slug}>{service.displayName}</a> : null; })}</div></section> : null}

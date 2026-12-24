@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ServiceProviderNav from "../components/ServiceProviderNav";
 import AwsDeepZoomVisual from "./AwsDeepZoomVisual";
+import { el10UpgradeAssets } from "../lib/el10-upgrades";
 import AthenaLearningDetails from "../components/AthenaLearningDetails";
 import AnalyticsLearningDetails, { analyticsDetailServices } from "../components/AnalyticsLearningDetails";
 import AipServiceLearningDetails, { hasAipLearningDetails } from "../components/AipServiceLearningDetails";
@@ -449,38 +450,13 @@ function ServiceLink({ item, current, onOpen }: {item: Service; current?: boolea
   );
 }
 
-// Versioned 4K artwork is rolled out individually; preserve the original as fallback.
-const highResolutionEl10Assets: Record<string, string> = {
-  "/el10/aws-config.webp": "/el10/4k/aws-config-v1.webp",
-};
-
+// All EL10 source artwork uses the common zoom viewer; only reviewed upgrades replace originals.
 function OverviewVisual({service, alternate = false}: {service: Service; alternate?: boolean}) {
-  const viewer = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const [source, setSource] = useState(() => assetUrl(service.file));
-  const fallback = () => setSource(service.file);
   const label = `${service.name} ${alternate ? "alternate visual overview" : "visual overview"}`;
-  if (serviceBySlug.get(normalize(service.name))?.branches.includes(branches[0].title)) {
-    const highResolution = highResolutionEl10Assets[service.file];
-    if (highResolution) return <AwsDeepZoomVisual source={assetUrl(highResolution)} fallbackSource={assetUrl(service.file)} label={label} />;
-    return <AwsDeepZoomVisual source={assetUrl(service.file)} fallbackSource={service.file} label={label} />;
-  }
-  return (
-    <>
-      <button className="aws-directory-image-button" type="button" ref={trigger}
-        aria-haspopup="dialog" aria-label={`Enlarge ${label}`} onClick={() => viewer.current?.showModal()}>
-        <img src={source} onError={fallback} alt={label} loading={alternate ? "lazy" : "eager"} decoding="async" />
-        <span>Enlarge visual</span>
-      </button>
-      <dialog className="aws-directory-dialog" ref={viewer} aria-label={label}
-        onClose={() => trigger.current?.focus()} onClick={(event) => { if (event.target === event.currentTarget) viewer.current?.close(); }}>
-        <div>
-          <button type="button" onClick={() => viewer.current?.close()} aria-label="Close enlarged visual">Close ×</button>
-          <img src={source} onError={fallback} alt={label} loading="lazy" decoding="async" />
-        </div>
-      </dialog>
-    </>
-  );
+  const original = assetUrl(service.file);
+  const upgraded = el10UpgradeAssets[service.file];
+  return <AwsDeepZoomVisual source={assetUrl(upgraded ?? service.file)} fallbackSource={original}
+    fallbackSources={[service.file]} label={label} />;
 }
 
 const defaultEntry = serviceBySlug.get("amazon-ec2") ?? serviceBySlug.values().next().value!;

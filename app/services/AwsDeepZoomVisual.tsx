@@ -2,10 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import type OpenSeadragon from "openseadragon";
+import "./DeepZoomVisual.css";
 
 type Props = {
   source: string;
   fallbackSource: string;
+  /** Additional original candidate paths, tried in order after the canonical source. */
+  fallbackSources?: string[];
   label: string;
   /** Optional published DZI manifest; existing WebP remains a safe fallback. */
   tileSource?: string;
@@ -13,7 +16,7 @@ type Props = {
 
 type ImageInfo = { width: number; height: number; zoom: number; tiled: boolean };
 
-export default function AwsDeepZoomVisual({ source, fallbackSource, label, tileSource }: Props) {
+export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSources = [], label, tileSource }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const instance = useRef<OpenSeadragon.Viewer | null>(null);
@@ -24,13 +27,16 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, label, tileS
   const expandButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
+  const candidateKey = JSON.stringify([...new Set([source, fallbackSource, ...fallbackSources].filter(Boolean))]);
+
   useEffect(() => {
     const element = host.current;
     if (!element) return;
     let disposed = false;
     let viewer: OpenSeadragon.Viewer | null = null;
     let tiled = Boolean(tileSource);
-    let fallbackTried = false;
+    const candidates: string[] = JSON.parse(candidateKey);
+    let candidateIndex = 0;
     setInfo(null);
     setError("");
     const update = () => {
@@ -81,9 +87,9 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, label, tileS
         if (tiled) {
           tiled = false;
           openImage(source);
-        } else if (!fallbackTried && source !== fallbackSource) {
-          fallbackTried = true;
-          openImage(fallbackSource);
+        } else if (candidateIndex + 1 < candidates.length) {
+          candidateIndex += 1;
+          openImage(candidates[candidateIndex]);
         } else {
           setError("This visual could not be loaded. Open the original image or try again later.");
         }
@@ -96,7 +102,7 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, label, tileS
       instance.current = null;
       viewer?.destroy();
     };
-  }, [source, fallbackSource, tileSource, expanded]);
+  }, [source, candidateKey, tileSource, expanded]);
 
   useEffect(() => {
     const change = () => {
@@ -147,7 +153,7 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, label, tileS
     <div className="aws-deepzoom-stage">
       <div className="aws-deepzoom-host" ref={host} role="region" aria-label={label + ", interactive image. Use arrow keys to pan and plus or minus to zoom."} />
       {!info && !error && <div className="aws-deepzoom-message" role="status">Loading full-resolution visual…</div>}
-      {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={source} target="_blank" rel="noreferrer">Open original image</a></div>}
+      {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={fallbackSource || source} target="_blank" rel="noreferrer">Open original image</a></div>}
     </div>
     <div className="aws-deepzoom-footer"><span>Scroll to zoom · Drag to pan · Pinch on touch screens</span><span>Navigator highlights the visible area</span></div>
   </>;
