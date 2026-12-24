@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import ServiceProviderNav from "../components/ServiceProviderNav";
+import AwsDeepZoomVisual from "./AwsDeepZoomVisual";
 import AthenaLearningDetails from "../components/AthenaLearningDetails";
 import AnalyticsLearningDetails, { analyticsDetailServices } from "../components/AnalyticsLearningDetails";
 import AipServiceLearningDetails, { hasAipLearningDetails } from "../components/AipServiceLearningDetails";
@@ -454,6 +455,9 @@ function OverviewVisual({service, alternate = false}: {service: Service; alterna
   const [source, setSource] = useState(() => assetUrl(service.file));
   const fallback = () => setSource(service.file);
   const label = `${service.name} ${alternate ? "alternate visual overview" : "visual overview"}`;
+  if (serviceBySlug.get(normalize(service.name))?.branches.includes(branches[0].title)) {
+    return <AwsDeepZoomVisual source={assetUrl(service.file)} fallbackSource={service.file} label={label} />;
+  }
   return (
     <>
       <button className="aws-directory-image-button" type="button" ref={trigger}
