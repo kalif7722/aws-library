@@ -375,8 +375,6 @@ function SharedAwsServiceDetails({ name, category, summary }: { name: string; ca
 }
 type Service = (typeof services)[number];
 const serviceHref = (name: string) => `/services?service=${encodeURIComponent(name)}`;
-const featuredNames = ["Amazon EC2", "AWS Lambda", "Amazon S3", "Amazon EBS", "Amazon VPC", "AWS IAM"];
-const featured = featuredNames.map((name) => services.find((item) => item.name === name)).filter((item): item is Service => Boolean(item));
 const serviceBySlug = new Map<string, {item: Service; branches: string[]; visuals: Service[]}>();
 const additionalCategories: Record<string, string[]> = {
   "Databases": ["Amazon Aurora Serverless"],
@@ -440,39 +438,13 @@ function findAwsDirectoryServices(query: string) {
   }).sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name, "en"));
 }
 
-function ServiceLink({ item, category, current, onOpen }: {item: Service; category?: string; current?: boolean; onOpen?: () => void}) {
+function ServiceLink({ item, current, onOpen }: {item: Service; current?: boolean; onOpen?: () => void}) {
   return (
     <Link className="aws-directory-link" href={serviceHref(item.name)} prefetch={false} scroll={false}
       aria-current={current ? "page" : undefined}
       onClick={onOpen ? (event) => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0 && !event.defaultPrevented) onOpen(); } : undefined}>
-      <strong>{item.name}</strong><span>{category ? `${category} · ` : ""}{item.summary}</span>
+      <strong>{item.name}</strong><span title={item.summary}>{item.summary}</span>
     </Link>
-  );
-}
-
-function CategoryNavigation({ active }: {active?: Service}) {
-  const activeSlug = active ? normalize(active.name) : "";
-  const owner = activeSlug ? serviceBySlug.get(activeSlug)?.branches[0] : undefined;
-  const options = owner ? [...directoryCatalog.filter((branch) => branch.title === owner), ...directoryCatalog.filter((branch) => branch.title !== owner)] : directoryCatalog;
-  return (
-    <section aria-labelledby="aws-directory-categories" className="aws-directory-categories" key={activeSlug}>
-      <h2 id="aws-directory-categories">{active ? "Browse other AWS services" : "Browse by category"}</h2>
-      <div className="aws-directory-category-list">
-        {options.map((branch) => {
-          const entries = categoryItems(branch);
-          return (
-            <details key={branch.title} open={branch.title === owner}>
-              <summary>
-                <strong>{branch.title}</strong><span>{entries.length}</span>
-              </summary>
-              <ul>{entries.map((item) => (
-                <li key={item.name}><ServiceLink item={item} current={normalize(item.name) === activeSlug} /></li>
-              ))}</ul>
-            </details>
-          );
-        })}
-      </div>
-    </section>
   );
 }
 
@@ -500,91 +472,129 @@ function OverviewVisual({service, alternate = false}: {service: Service; alterna
   );
 }
 
+const defaultEntry = serviceBySlug.get("amazon-ec2") ?? serviceBySlug.values().next().value!;
+const branchTitles = directoryCatalog.map((branch) => branch.title);
+
 function DirectoryContent() {
   const requested = useSearchParams().get("service");
-  const entry = requested?.trim() ? serviceBySlug.get(normalize(requested)) : undefined;
-  const service = entry?.item;
-  const [searchState, setSearchState] = useState({route: requested, query: "", shown: 24});
-  const {query, shown} = searchState.route === requested ? searchState : {query: "", shown: 24};
-  const updateSearch = (value: string) => setSearchState({route: requested, query: value, shown: 24});
+  const requestedEntry = requested?.trim() ? serviceBySlug.get(normalize(requested)) : undefined;
+  const entry = requestedEntry ?? defaultEntry;
+  const service = entry.item;
+  const activeSlug = normalize(service.name);
+  const owner = entry.branches[0];
+  const [query, setQuery] = useState("");
+  const [railCollapsed, setRailCollapsed] = useState(false);
+  const [opened, setOpened] = useState<string[]>(() => owner ? [owner] : []);
+  const [visualHiddenFor, setVisualHiddenFor] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const lastRequest = useRef(requested);
   const search = useRef<HTMLInputElement>(null);
   const searching = Boolean(query.trim());
   const results = useMemo(() => findAwsDirectoryServices(query), [query]);
+  const matching = useMemo(() => new Set(results.map(({item}) => normalize(item.name))), [results]);
+  const showVisual = visualHiddenFor !== activeSlug;
 
   useEffect(() => {
     if (lastRequest.current === requested) return;
     lastRequest.current = requested;
+    if (owner) setOpened(current => entry.branches.some(branch => current.includes(branch)) ? current : [...current, owner]);
+    setQuery("");
+    setVisualHiddenFor(null);
     heading.current?.focus({preventScroll: true});
     heading.current?.scrollIntoView({block: "start"});
-  }, [requested]);
+  }, [requested, owner, entry]);
+
+  const choose = (item: Service, branch: string) => {
+    setOpened(current => current.includes(branch) ? current : [...current, branch]);
+    setQuery("");
+    setVisualHiddenFor(null);
+    if (normalize(item.name) === activeSlug) {
+      heading.current?.focus({preventScroll: true});
+      heading.current?.scrollIntoView({block: "start"});
+    }
+  };
 
   return (
     <main className="workspace aws-services-library">
-      <header className="aws-directory-header">
-        <nav aria-label="Breadcrumb" className="aws-directory-breadcrumb">
-          <Link href="/">Home</Link>
-          <span aria-hidden="true">/</span>
-          {service ? <Link href="/services" scroll={false}>AWS services</Link> : <span aria-current="page">AWS services</span>}
-          {service && <><span aria-hidden="true">/</span><span aria-current="page">{service.name}</span></>}
-        </nav>
-        <div>
-          <p className="aws-directory-kicker">{entry?.branches[0] ?? "Cloud service directory"}</p>
-          <h1 ref={heading} tabIndex={-1}>{service?.name ?? "Explore AWS services"}</h1>
-          {service ? <p className="aws-directory-intro">{service.summary}{/[.!?]$/.test(service.summary) ? "" : "."}</p> :
-            <p className="aws-directory-intro">Start with a familiar service or browse by category. Each guide pairs a visual overview with a closer look at how the service works.</p>}
-        </div>
-        <ServiceProviderNav current="aws"/>
-      </header>
-      <section className="aws-directory-search" role="search" aria-label="AWS service directory">
-        <label htmlFor="aws-directory-search">Search services, tasks, or categories</label>
-        <div className="aws-directory-search-row">
-          <input ref={search} type="search" id="aws-directory-search" value={query}
-            placeholder="Try EBS, object storage, or private networking"
-            onChange={(event) => updateSearch(event.target.value)} />
-          {query && <button type="button" onClick={() => { updateSearch(""); search.current?.focus(); }}>Clear</button>}
-        </div>
-      </section>
-      {searching ? (
-        <section className="aws-directory-results" aria-labelledby="aws-directory-search-title">
-          <h2 id="aws-directory-search-title">Search results</h2>
-          <p className="aws-directory-status" role="status">{results.length > 0
-            ? `${results.length} ${results.length === 1 ? "service" : "services"} found.`
-            : `No AWS services match “${query.trim()}”. Try a shorter term such as EBS or storage.`}</p>
-          <ul className="aws-directory-cards">{results.slice(0, shown).map(({item, branches}) => (
-            <li key={item.name}><ServiceLink item={item} category={branches[0]} onOpen={item.name === service?.name ? () => { updateSearch(""); heading.current?.focus(); } : undefined} /></li>
-          ))}</ul>
-          {shown < results.length && <button type="button" className="aws-directory-more" onClick={() => setSearchState({route: requested, query, shown: shown + 24})}>Show more results</button>}
-        </section>
-      ) : service && entry ? (
-        <div className="aws-directory-detail-layout">
-          <article key={service.name} className="aws-directory-detail" style={{"--service-accent": service.accent} as React.CSSProperties}>
-            <section className="aws-directory-overview" aria-labelledby="aws-directory-overview-title">
-              <h2 id="aws-directory-overview-title">Visual overview</h2>
-              <OverviewVisual key={service.file} service={service} />
-              {entry.visuals.length > 1 && <details className="aws-directory-alternates">
-                <summary>More visual overviews for {service.name}</summary>
-                {entry.visuals.slice(1).map((visual) => <OverviewVisual key={visual.file} service={visual} alternate />)}
-              </details>}
-              {service.name === "Amazon EBS" && <p className="aws-directory-course-link">
-                <Link href="/courses/aws-solutions-architect-professional/visual/module-10">Study EBS in SAP-C03 Module 10 →</Link>
-              </p>}
+      <ServiceProviderNav current="aws"/>
+      <div className={"aws-directory-shell" + (railCollapsed ? " rail-collapsed" : "")}>
+        <aside className="aws-directory-rail" aria-label="AWS service branches">
+          <div className="aws-directory-rail-heading">
+            {!railCollapsed && <strong>AWS branches</strong>}
+            <button type="button" onClick={() => setRailCollapsed(value => !value)} aria-expanded={!railCollapsed}
+              aria-label={railCollapsed ? "Expand branch menu" : "Collapse branch menu"}>{railCollapsed ? "›" : "‹"}</button>
+          </div>
+          {!railCollapsed && <>
+            <section className="aws-directory-search" role="search" aria-label="AWS service directory">
+              <label htmlFor="aws-directory-search">Search AWS services</label>
+              <div className="aws-directory-search-row">
+                <input ref={search} type="search" id="aws-directory-search" value={query}
+                  placeholder="Service, alias or category…" onChange={event => setQuery(event.target.value)} />
+                {query && <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); search.current?.focus(); }}>×</button>}
+              </div>
             </section>
-            <SharedAwsServiceDetails name={service.name} category={learningCategory(entry.branches[0] ?? "")} summary={service.summary} />
-          </article>
-          <CategoryNavigation active={service} />
-        </div>
-      ) : (
-        <>
-          {requested?.trim() && <p role="status" className="aws-directory-status">That service link didn’t match a guide. Search for a service or choose a category.</p>}
-          <section aria-labelledby="aws-directory-featured" className="aws-directory-featured">
-            <h2 id="aws-directory-featured">Start with a core service</h2>
-            <ul className="aws-directory-cards">{featured.map((item) => <li key={item.name}><ServiceLink item={item} /></li>)}</ul>
+            <div className="aws-directory-rail-actions">
+              <button type="button" disabled={searching} onClick={() => setOpened(branchTitles)}>Expand all</button>
+              <button type="button" disabled={searching} onClick={() => setOpened([])}>Collapse all</button>
+            </div>
+            <p className="aws-directory-count" role="status">{searching ? matching.size : serviceBySlug.size} of {serviceBySlug.size} services</p>
+            <div className="aws-directory-category-list">
+              {directoryCatalog.map((branch, index) => {
+                const items = categoryItems(branch).filter(item => !searching || matching.has(normalize(item.name)));
+                if (!items.length) return null;
+                const expanded = searching || opened.includes(branch.title);
+                return (
+                  <section className="aws-directory-branch" key={branch.title}>
+                    <button className="aws-directory-branch-trigger" type="button" aria-expanded={expanded}
+                      aria-controls={"aws-category-" + index} aria-disabled={searching || undefined}
+                      onClick={() => { if (!searching) setOpened(current => current.includes(branch.title) ? current.filter(title => title !== branch.title) : [...current, branch.title]); }}>
+                      <span>{expanded ? "⌄" : "›"} {branch.title}</span><small>{items.length}</small>
+                    </button>
+                    {expanded && <ul id={"aws-category-" + index} className="aws-directory-service-list">
+                      {items.map(item => <li key={item.name}><ServiceLink item={item} current={normalize(item.name) === activeSlug} onOpen={() => choose(item, branch.title)} /></li>)}
+                    </ul>}
+                  </section>
+                );
+              })}
+              {searching && !matching.size && <p className="aws-directory-status">No matching AWS services. Try a shorter name or alias.</p>}
+            </div>
+          </>}
+        </aside>
+
+        <article key={service.name} className="aws-directory-detail" style={{"--service-accent": service.accent} as React.CSSProperties}>
+          <header className="aws-directory-detail-heading">
+            <nav aria-label="Breadcrumb" className="aws-directory-breadcrumb">
+              <Link href="/">Home</Link><span aria-hidden="true">/</span>
+              <Link href="/services" scroll={false}>AWS services</Link><span aria-hidden="true">/</span>
+              <span aria-current="page">{service.name}</span>
+            </nav>
+            {requested?.trim() && !requestedEntry && <p role="status" className="aws-directory-status">That service link didn’t match a guide. Choose a branch or search for a service.</p>}
+            <p className="aws-directory-kicker">{owner ?? "AWS service library"}</p>
+            <h1 ref={heading} tabIndex={-1}>{service.name}</h1>
+            <p className="aws-directory-intro">{service.summary}{/[.!?]$/.test(service.summary) ? "" : "."}</p>
+          </header>
+          <section className="aws-directory-overview" aria-labelledby="aws-directory-overview-title">
+            <div className="aws-directory-overview-heading">
+              <h2 id="aws-directory-overview-title">Visual overview</h2>
+              <button type="button" className="aws-directory-visual-toggle" aria-expanded={showVisual}
+                aria-controls="aws-directory-visuals" onClick={() => setVisualHiddenFor(showVisual ? activeSlug : null)}>{showVisual ? "Hide visual ↑" : "Show visual ↓"}</button>
+            </div>
+            <div id="aws-directory-visuals" hidden={!showVisual}>
+              {showVisual && <>
+                <OverviewVisual key={service.file} service={service} />
+                {entry.visuals.length > 1 && <details className="aws-directory-alternates">
+                  <summary>More visual overviews for {service.name}</summary>
+                  {entry.visuals.slice(1).map(visual => <OverviewVisual key={visual.file} service={visual} alternate />)}
+                </details>}
+              </>}
+            </div>
+            {service.name === "Amazon EBS" && <p className="aws-directory-course-link">
+              <Link href="/courses/aws-solutions-architect-professional/visual/module-10">Study EBS in SAP-C03 Module 10 →</Link>
+            </p>}
           </section>
-          <CategoryNavigation />
-        </>
-      )}
+          <SharedAwsServiceDetails name={service.name} category={learningCategory(owner ?? "")} summary={service.summary} />
+        </article>
+      </div>
     </main>
   );
 }
