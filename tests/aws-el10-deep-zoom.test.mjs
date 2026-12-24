@@ -34,7 +34,7 @@ test('versioned upgraded images retain original path and native resolution', () 
 });
 
 
-test('Cloud Financial Management typography replacements never fall back to rejected artwork', () => {
+test('Cloud Financial Management native vector replacements never fall back to rejected artwork', () => {
   assert.match(page, /const typographyOnly = upgraded\?\.endsWith\("-typography-v2\.webp"\)/);
   assert.match(page, /fallbackSources=\{typographyOnly \? \[\] : \[service\.file\]\}/);
   assert.ok(upgrades.includes("\"/el10/compute-optimizer.webp\": \"/el10/8k/compute-optimizer-vector-v3.webp\""));
@@ -47,14 +47,22 @@ test('Cloud Financial Management typography replacements never fall back to reje
   assert.ok(page.includes('upgraded?.endsWith("-vector-v3.webp")'));
   assert.ok(upgrades.includes("\"/el10/budgets.webp\": \"/el10/8k/budgets-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/budgets-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/cost-explorer.webp\": \"/el10/8k/cost-explorer-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/cost-explorer.webp\": \"/el10/8k/cost-explorer-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/cost-explorer-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/backlog/billing-conductor.webp\": \"/el10/8k/billing-conductor-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/backlog/billing-conductor.webp\": \"/el10/8k/billing-conductor-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/billing-conductor-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp\": \"/el10/8k/aws-cost-and-usage-reports-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp\": \"/el10/8k/aws-cost-and-usage-reports-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/aws-cost-and-usage-reports-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp\": \"/el10/8k/aws-cost-anomaly-detection-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp\": \"/el10/8k/aws-cost-anomaly-detection-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/aws-cost-anomaly-detection-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/savings-plans.webp\": \"/el10/8k/savings-plans-typography-v2.webp\""));
+  assert.ok(upgrades.includes("\"/el10/savings-plans.webp\": \"/el10/8k/savings-plans-vector-v3.webp\""));
   assert.ok(!upgrades.includes("/el10/8k/savings-plans-original-v1.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/compute-optimizer-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/trusted-advisor-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/budgets-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/cost-explorer-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/billing-conductor-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/aws-cost-and-usage-reports-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/aws-cost-anomaly-detection-typography-v2.webp"));
+  assert.ok(!upgrades.includes("/el10/8k/savings-plans-typography-v2.webp"));
 });
