@@ -50,4 +50,6 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/aws-service-control-policies.webp": "/el10/8k/aws-service-control-policies-original-v1.webp",
   "/el10/amazon-cloudwatch-synthetics.webp": "/el10/8k/amazon-cloudwatch-synthetics-original-v1.webp",
   "/el10/aws-cloudtrail-lake.webp": "/el10/8k/aws-cloudtrail-lake-original-v1.webp",
+  "/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp": "/el10/8k/aws-cost-anomaly-detection-original-v1.webp",
+  "/el10/savings-plans.webp": "/el10/8k/savings-plans-original-v1.webp",
 };
