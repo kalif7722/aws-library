@@ -449,6 +449,11 @@ function ServiceLink({ item, current, onOpen }: {item: Service; current?: boolea
   );
 }
 
+// Versioned 4K artwork is rolled out individually; preserve the original as fallback.
+const highResolutionEl10Assets: Record<string, string> = {
+  "/el10/aws-config.webp": "/el10/4k/aws-config-v1.webp",
+};
+
 function OverviewVisual({service, alternate = false}: {service: Service; alternate?: boolean}) {
   const viewer = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -456,6 +461,8 @@ function OverviewVisual({service, alternate = false}: {service: Service; alterna
   const fallback = () => setSource(service.file);
   const label = `${service.name} ${alternate ? "alternate visual overview" : "visual overview"}`;
   if (serviceBySlug.get(normalize(service.name))?.branches.includes(branches[0].title)) {
+    const highResolution = highResolutionEl10Assets[service.file];
+    if (highResolution) return <AwsDeepZoomVisual source={assetUrl(highResolution)} fallbackSource={assetUrl(service.file)} label={label} />;
     return <AwsDeepZoomVisual source={assetUrl(service.file)} fallbackSource={service.file} label={label} />;
   }
   return (
