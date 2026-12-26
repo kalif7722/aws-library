@@ -22,7 +22,7 @@ test('EL10 zoom viewer is shared across AWS, Azure, and Google Cloud', () => {
 });
 
 test('versioned upgraded images retain original path and native resolution', () => {
-  assert.match(upgrades, /"\/el10\/aws-config\.webp": "\/el10\/8k\/aws-config-original-v1\.webp"/);
+  assert.match(upgrades, /"\/el10\/aws-config\.webp": "\/el10\/8k\/aws-config-vector-v3\.webp"/);
   assert.match(page, /fallbackSource=\{typographyOnly \? assetUrl\(upgraded \?\? service\.file\) : original\}/);
   assert.match(viewer, /maxZoomPixelRatio: 1/);
   assert.match(viewer, /getContentSize\(\)/);
@@ -65,4 +65,13 @@ test('Cloud Financial Management native vector replacements never fall back to r
   assert.ok(!upgrades.includes("/el10/8k/aws-cost-and-usage-reports-typography-v2.webp"));
   assert.ok(!upgrades.includes("/el10/8k/aws-cost-anomaly-detection-typography-v2.webp"));
   assert.ok(!upgrades.includes("/el10/8k/savings-plans-typography-v2.webp"));
+});
+
+
+test('Management and Governance first five native vector assets replace older versions', () => {
+  for (const name of ["aws-config","systems-manager","audit-manager","organizations","control-tower"]) {
+    assert.ok(upgrades.includes(`"/el10/${name}.webp": "/el10/8k/${name}-vector-v3.webp"`));
+    assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v1.webp`));
+    assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v2.webp`));
+  }
 });
