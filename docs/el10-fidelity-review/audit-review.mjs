@@ -70,6 +70,27 @@ const sourceAudit = await pool(sources, 8, async source => {
     return {source,status:r.status,available:true,...parseWebp(await headBytes(r))};
   } catch (e) {return {source,available:false,error:String(e)};}
 });
+// Recheck any failed range probe with an ordinary GET. Read only the header;
+// report HTTP status or invalid format rather than assuming a missing source.
+for (const [i, first] of sourceAudit.entries()) {
+  if (first.available) continue;
+  try {
+    const r = await fetchWithRetry(publicBase + encoded(first.source));
+    if (!r.ok) {
+      const status = r.status; await r.body?.cancel();
+      sourceAudit[i] = {...first,recheckStatus:status};
+    } else {
+      const b = await headBytes(r);
+      try { sourceAudit[i] = {source:first.source,status:r.status,available:true,rechecked:true,...parseWebp(b)}; }
+      catch(e) {
+        let type = b[0]===137 && b.toString('ascii',1,4)==='PNG' ? 'PNG' : b[0]===255 && b[1]===216 ? 'JPEG' : null;
+        if(type) sourceAudit[i]={source:first.source,status:r.status,available:true,rechecked:true,format:type,warning:'Non-WebP original at mapped .webp path'};
+        else sourceAudit[i]={...first,recheckStatus:r.status,recheckError:String(e),first16:b.subarray(0,16).toString('hex')};
+      }
+    }
+  } catch(e) { sourceAudit[i]={...first,recheckError:String(e)}; }
+  console.log('SOURCE RECHECK '+JSON.stringify(sourceAudit[i]));
+}
 const sourceMap = new Map(sourceAudit.map(x=>[x.source,x]));
 const entries=ledger.firstBranch.filter(e=>e.publicAsset || e.reviewAsset);
 const reviewed = await pool(entries, 3, async e => {
