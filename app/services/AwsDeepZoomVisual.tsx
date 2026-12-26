@@ -153,7 +153,7 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSour
     <div className="aws-deepzoom-stage">
       <div className="aws-deepzoom-host" ref={host} role="region" aria-label={label + ", interactive image. Use arrow keys to pan and plus or minus to zoom."} />
       {!info && !error && <div className="aws-deepzoom-message" role="status">Loading full-resolution visual…</div>}
-      {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={fallbackSource || source} target="_blank" rel="noreferrer">Open original image</a></div>}
+      {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={fallbackSource || source} target="_blank" rel="noreferrer">{fallbackSource && fallbackSource !== source ? "Open original image" : "Open image"}</a></div>}
     </div>
     <div className="aws-deepzoom-footer"><span>Scroll to zoom · Drag to pan · Pinch on touch screens</span><span>Navigator highlights the visible area</span></div>
   </>;
