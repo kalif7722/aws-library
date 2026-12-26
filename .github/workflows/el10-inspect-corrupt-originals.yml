@@ -1,0 +1,73 @@
+name: Inspect EL10 corrupted historical bytes for intact originals
+on:
+  push:
+    branches: [el10-fidelity-review]
+    paths:
+      - ".github/workflows/el10-inspect-corrupt-originals.yml"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect historical revisions and intact embedded WebP payloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto';
+          import {writeFileSync,mkdirSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const base='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY;
+          const token=process.env.GH_TOKEN;
+          const ref='02ac22f785f246aa11e24f8514d477781753de9d';
+          const get=async(path,raw=false)=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status+' '+path);return raw?Buffer.from(await r.arrayBuffer()):r.json();};
+          const results=[];
+          mkdirSync('el10-recovery-diagnostic',{recursive:true});
+          for(const name of ['aws-cdk','aws-schema-conversion-tool','aws-sts','aws-tools-sdk']){
+            const path='assets/el10/'+name+'.webp';
+            const history=await get('/commits?path='+encodeURIComponent(path)+'&sha='+ref+'&per_page=30');
+            const revisions=[];
+            for(const c of history){
+              try{
+                const b=await get('/contents/'+path+'?ref='+c.sha,true);
+                const result={ref:c.sha,bytes:b.length,sha256:createHash('sha256').update(b).digest('hex'),rawWebp:b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP',embedded:[]};
+                if(result.rawWebp && b.readUInt32LE(4)+8===b.length){
+                  const filename='el10-recovery-diagnostic/'+name+'-'+c.sha.slice(0,8)+'.webp';
+                  writeFileSync(filename,b);
+                  try{result.decode=execFileSync('identify',['-format','%w x %h %m',filename],{encoding:'utf8',timeout:30000}).trim();result.recoveryCandidate=filename;}catch(e){result.decodeError=String(e);}
+                }else{
+                  // The corrupted header looks like a base64-decoded truncation warning.
+                  // Re-encode the bytes and inspect only self-contained, complete RIFF streams.
+                  // Never synthesize missing bytes or splice truncated streams.
+                  const encoded=b.toString('base64');
+                  for(let i=encoded.indexOf('UklGR');i>=0;i=encoded.indexOf('UklGR',i+1)){
+                    const candidate=Buffer.from(encoded.slice(i),'base64');
+                    if(candidate.length<30||candidate.toString('ascii',0,4)!=='RIFF'||candidate.toString('ascii',8,12)!=='WEBP')continue;
+                    const declared=candidate.readUInt32LE(4)+8;
+                    const info={base64Offset:i,declaredBytes:declared,availableBytes:candidate.length,complete:declared<=candidate.length&&declared>30};
+                    if(info.complete){
+                      const image=candidate.subarray(0,declared),filename='el10-recovery-diagnostic/'+name+'-'+c.sha.slice(0,8)+'-candidate.webp';
+                      writeFileSync(filename,image);
+                      try{info.decode=execFileSync('identify',['-format','%w x %h %m',filename],{encoding:'utf8',timeout:30000}).trim();info.sha256=createHash('sha256').update(image).digest('hex');info.recoveryCandidate=filename;}catch(e){info.decodeError=String(e);}
+                    }
+                    result.embedded.push(info);
+                  }
+                }
+                revisions.push(result);
+              }catch(e){revisions.push({ref:c.sha,error:String(e)});}
+            }
+            const result={name,path,revisions};results.push(result);console.log('RECOVERY DIAGNOSTIC '+JSON.stringify(result));
+          }
+          writeFileSync('el10-recovery-diagnostic/report.json',JSON.stringify(results,null,2));
+          JS
+      - name: Preserve only recovery diagnostics and candidate bytes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: el10-recovery-diagnostic
+          path: el10-recovery-diagnostic/
+          if-no-files-found: warn
+          retention-days: 30
