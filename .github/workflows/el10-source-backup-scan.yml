@@ -1,0 +1,43 @@
+name: Find EL10 original backup candidates (read only)
+on:
+  push:
+    branches: [el10-fidelity-review]
+    paths:
+      - ".github/workflows/el10-source-backup-scan.yml"
+permissions:
+  contents: read
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: List only EL10 object keys and sizes
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ENDPOINT" && test -n "$R2_BUCKET"
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix "el10/" --endpoint-url "$R2_ENDPOINT" --query 'Contents[].{key:Key,size:Size}' --output json > /tmp/el10-keys.json
+          node --input-type=module <<'JS'
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          const rows=JSON.parse(readFileSync('/tmp/el10-keys.json','utf8'))||[];
+          const rules=/(?:^|[\/_. -])(?:sts|security[-_ ]?token|schema[-_ ]?conversion|sct|cdk|tools[-_ ]?(?:and[-_ ]?)?sdks?|chatbot|q[-_ ]?developer[-_ ]?chat|iot[-_ ]?events|auto[-_ ]?scaling)(?:[\/_. -]|$)/i;
+          const result=rows.filter(r=>rules.test(r.key)).sort((a,b)=>a.key.localeCompare(b.key));
+          console.log('EL10 key count: '+rows.length);
+          for (const e of result) console.log('SOURCE CANDIDATE '+JSON.stringify(e));
+          writeFileSync('el10-backup-candidates.json',JSON.stringify({totalKeys:rows.length,candidates:result,warning:'Names only. No mapping or content identity confirmed.'},null,2));
+          if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,'# EL10 backup key scan\n\n'+result.length+' potentially relevant keys. Only EL10 object keys and sizes were listed; no objects modified.\n');
+          JS
+      - name: Preserve matching key inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: el10-backup-candidates
+          path: el10-backup-candidates.json
+          if-no-files-found: warn
+          retention-days: 30
