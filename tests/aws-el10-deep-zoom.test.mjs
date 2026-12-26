@@ -75,3 +75,11 @@ test('Management and Governance first five native vector assets replace older ve
     assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v2.webp`));
   }
 });
+
+
+test('Management and Governance second five native vector assets replace older versions', () => {
+  for (const name of ["cloudformation","cloudformation-stacksets","cloudtrail","service-catalog","eventbridge-final"]) {
+    assert.ok(upgrades.includes(`"/el10/${name}.webp": "/el10/8k/${name}-vector-v3.webp"`));
+    assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v1.webp`));
+  }
+});
