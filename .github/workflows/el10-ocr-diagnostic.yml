@@ -1,0 +1,44 @@
+name: Diagnose EL10 source and restored text differences
+on:
+  push:
+    branches: [el10-fidelity-review]
+    paths:
+      - ".github/workflows/el10-ocr-diagnostic.yml"
+      - "docs/el10-fidelity-review/ocr-diagnostic.mjs"
+permissions:
+  contents: read
+concurrency:
+  group: el10-ocr-diagnostic
+  cancel-in-progress: true
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Install OCR and image tools if needed
+        run: |
+          set -euo pipefail
+          if ! command -v tesseract >/dev/null || ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq tesseract-ocr imagemagick
+          fi
+          tesseract --version | head -1
+          convert --version | head -1
+      - name: Fetch pinned diagnostic script
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/docs/el10-fidelity-review/ocr-diagnostic.mjs?ref=$GITHUB_SHA" > ocr-diagnostic.mjs
+      - name: Compare source and review OCR in diagnostic mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node ocr-diagnostic.mjs
+      - name: Preserve source and reviewed OCR diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: el10-ocr-diagnostic
+          path: el10-ocr-diagnostic/
+          retention-days: 30
+          if-no-files-found: warn
