@@ -1,0 +1,36 @@
+name: Audit EL10 review binaries and source inventory
+on:
+  push:
+    branches: [el10-fidelity-review]
+    paths:
+      - ".github/workflows/el10-audit-review.yml"
+      - "docs/el10-fidelity-review/audit-review.mjs"
+      - "docs/el10-fidelity-review/rollout-ledger.json"
+permissions:
+  contents: read
+concurrency:
+  group: el10-review-binary-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Fetch pinned audit script
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/docs/el10-fidelity-review/audit-review.mjs?ref=$GITHUB_SHA" > audit-review.mjs
+      - name: Check originals and review asset binaries (read only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node audit-review.mjs
+      - name: Preserve audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: el10-binary-audit
+          path: el10-binary-audit.json
+          if-no-files-found: warn
+          retention-days: 30
