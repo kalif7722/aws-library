@@ -1,0 +1,59 @@
+name: Verify pre-migration EL10 originals in Git history
+on:
+  push:
+    branches: [el10-fidelity-review]
+    paths:
+      - ".github/workflows/el10-recover-historical-sources.yml"
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Inspect exact historical source blobs and validate header
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'JS'
+          import {createHash} from 'node:crypto';
+          import {writeFileSync,mkdirSync} from 'node:fs';
+          const base='https://api.github.com/repos/'+process.env.GITHUB_REPOSITORY;
+          const token=process.env.GH_TOKEN;
+          const get=async(path,raw=false)=>{const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status+' '+path);return raw?Buffer.from(await r.arrayBuffer()):r.json();};
+          const deletion='b86b9282104ee40af6630ac7b39f465239d6871e';
+          const commit=await get('/commits/'+deletion);
+          const originalRef=commit.parents[0].sha;
+          console.log('PRE-DELETION COMMIT '+originalRef);
+          const names=['aws-cdk','aws-schema-conversion-tool','aws-sts','aws-tools-sdk','aws-cost-anomaly-detection'];
+          const results=[];
+          mkdirSync('el10-historical-originals',{recursive:true});
+          for(const name of names){
+            const path='assets/el10/'+name+'.webp';
+            const url='/contents/'+path+'?ref='+originalRef;
+            try{
+              const info=await get(url),b=await get(url,true);let format,width,height;
+              if(b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP'){
+                format=b.toString('ascii',12,16).trim();
+                if(format==='VP8L'){let k=b.readUInt32LE(21);width=(k&16383)+1;height=((k>>>14)&16383)+1;}
+                else if(format==='VP8X'){width=b.readUIntLE(24,3)+1;height=b.readUIntLE(27,3)+1;}
+                else if(format==='VP8'&&b[23]===0x9d&&b[24]===1&&b[25]===0x2a){width=b.readUInt16LE(26)&16383;height=b.readUInt16LE(28)&16383;}
+              }else if(b[0]===137&&b.toString('ascii',1,4)==='PNG'){format='PNG';width=b.readUInt32BE(16);height=b.readUInt32BE(20);}
+              else if(b[0]===255&&b[1]===216){format='JPEG';}
+              const gitBlob=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+              const result={name,path,originalRef,blobSha:info.sha,calculatedGitBlob:gitBlob,sha256:createHash('sha256').update(b).digest('hex'),bytes:b.length,format,width,height,valid:gitBlob===info.sha&&Boolean(format)};
+              if(result.valid)writeFileSync('el10-historical-originals/'+name+'.'+(format==='PNG'?'png':format==='JPEG'?'jpg':'webp'),b);
+              results.push(result);console.log('HISTORICAL SOURCE '+JSON.stringify(result));
+            }catch(e){results.push({name,path,originalRef,error:String(e),valid:false});console.log('HISTORICAL ERROR '+name+' '+String(e));}
+          }
+          writeFileSync('el10-historical-originals/provenance.json',JSON.stringify(results,null,2));
+          JS
+      - name: Preserve verified historical bytes and provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: el10-historical-originals
+          path: el10-historical-originals/
+          if-no-files-found: warn
+          retention-days: 30
