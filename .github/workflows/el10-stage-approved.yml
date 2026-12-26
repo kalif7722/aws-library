@@ -1,0 +1,65 @@
+name: Stage approved EL10 assets to R2
+on:
+  push:
+    branches: [el10-fidelity-review]
+    paths:
+      - ".github/workflows/el10-stage-approved.yml"
+      - "docs/el10-fidelity-review/approved-upload.sha256"
+permissions:
+  contents: read
+concurrency:
+  group: el10-approved-stage
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify approved lossless WebP assets
+        run: |
+          set -euo pipefail
+          node <<'JS'
+          const fs = require('fs'), crypto = require('crypto');
+          const root = 'docs/el10-fidelity-review/';
+          for (const line of fs.readFileSync(root+'approved-upload.sha256','utf8').trim().split('\n')) {
+            const [hash,name] = line.trim().split(/\s+/);
+            if (!/^[a-f0-9]{64}$/.test(hash) || !/^[a-z0-9-]+$/.test(name)) throw Error('Unexpected manifest entry');
+            const f = fs.readFileSync(root+'benchmark/'+name+'-8k-lossless.webp');
+            if (crypto.createHash('sha256').update(f).digest('hex') !== hash) throw Error(name+' SHA256 mismatch');
+            if (f.toString('ascii',0,4)!=='RIFF'||f.toString('ascii',12,16)!=='VP8L'||f[20]!==0x2f) throw Error(name+' not lossless WebP');
+            let b=f.readUInt32LE(21);
+            if((b&0x3fff)+1!==7680||((b>>>14)&0x3fff)+1!==4320) throw Error(name+' dimensions mismatch');
+            console.log('Verified '+name+' 7680x4320 VP8L');
+          }
+          JS
+      - name: Stage versioned approved assets and check public SHA256
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ENDPOINT" && test -n "$R2_BUCKET"
+          root="docs/el10-fidelity-review"
+          while read -r hash name; do
+            key="el10/8k/$name-fidelity-v4.webp"
+            url="https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/$key"
+            file="$root/benchmark/$name-8k-lossless.webp"
+            status=$(curl -sS --retry 2 -w '%{http_code}' -o /tmp/el10-public.webp "$url")
+            if [ "$status" = 200 ]; then
+              echo "$hash  /tmp/el10-public.webp" | sha256sum -c -
+              echo "Already staged: $key"
+            elif [ "$status" = 404 ]; then
+              aws s3 cp "$file" "s3://$R2_BUCKET/$key" --endpoint-url "$R2_ENDPOINT" --content-type image/webp --cache-control "public,max-age=31536000,immutable" --no-progress
+              curl -fSs --retry 4 --retry-all-errors -o /tmp/el10-public.webp "$url"
+              echo "$hash  /tmp/el10-public.webp" | sha256sum -c -
+              echo "Staged and verified: $key"
+            else
+              echo "Unexpected public response: $status for $key"
+              exit 1
+            fi
+          done < "$root/approved-upload.sha256"
