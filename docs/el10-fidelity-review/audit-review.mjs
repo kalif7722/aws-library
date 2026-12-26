@@ -92,6 +92,38 @@ for (const [i, first] of sourceAudit.entries()) {
   console.log('SOURCE RECHECK '+JSON.stringify(sourceAudit[i]));
 }
 const sourceMap = new Map(sourceAudit.map(x=>[x.source,x]));
+// Check likely path variations without changing the catalog or treating a
+// similar service as a verified source. Human source comparison is required.
+const alternatePaths = {
+  '/el10/aws-chatbot.webp': ['/el10/q-developer-chat.webp','/el10/ai/aws-chatbot.webp','/el10/developer-tools/aws-chatbot.webp'],
+  '/el10/aws-sts.webp': ['/el10/sts.webp','/el10/security/aws-sts.webp','/el10/security/sts.webp','/el10/security-identity-compliance/aws-sts.webp'],
+  '/el10/compute/amazon-ec2-auto-scaling.webp': ['/el10/compute/ec2-auto-scaling.webp','/el10/amazon-ec2-auto-scaling.webp','/el10/compute/auto-scaling.webp','/el10/auto-scaling.webp'],
+  '/el10/aws-schema-conversion-tool.webp': ['/el10/migration/aws-schema-conversion-tool.webp','/el10/migration/schema-conversion-tool.webp','/el10/database/aws-schema-conversion-tool.webp','/el10/schema-conversion-tool.webp'],
+  '/el10/aws-cdk.webp': ['/el10/developer-tools/aws-cdk.webp','/el10/developer-tools/cdk.webp','/el10/cdk.webp'],
+  '/el10/aws-tools-sdk.webp': ['/el10/developer-tools/aws-tools-sdk.webp','/el10/developer-tools/aws-tools-and-sdks.webp','/el10/aws-tools-and-sdks.webp','/el10/developer-tools/tools-sdk.webp'],
+  '/el10/IoT/iot-events.webp': ['/el10/iot/iot-events.webp','/el10/iot/aws-iot-events.webp','/el10/aws-iot-events.webp']
+};
+const alternateAudit = await pool(Object.entries(alternatePaths).flatMap(([mapped,paths])=>paths.map(candidate=>({mapped,candidate}))),6,async e=>{
+  try {
+    const r=await fetchWithRetry(publicBase+encoded(e.candidate),{headers:{Range:'bytes=0-31'}});
+    if(!r.ok){const status=r.status;await r.body?.cancel();return {...e,status,available:false};}
+    const b=await headBytes(r);let info;
+    try {info=parseWebp(b);} catch(error) {
+      if(b[0]===137&&b.toString('ascii',1,4)==='PNG')info={format:'PNG',width:b.readUInt32BE(16),height:b.readUInt32BE(20)};
+      else if(b[0]===255&&b[1]===216)info={format:'JPEG'};
+      else throw error;
+    }
+    return {...e,status:r.status,available:true,...info};
+  } catch(error){return {...e,available:false,error:String(error)};}
+});
+for(const x of alternateAudit.filter(x=>x.available)) console.log('POSSIBLE ALTERNATE '+JSON.stringify(x));
+const unknownAudit=await pool(sourceAudit.filter(x=>!x.available&&x.recheckStatus===200),2,async e=>{
+  try {
+    const r=await fetchWithRetry(publicBase+encoded(e.source));const b=Buffer.from(await r.arrayBuffer());
+    return {source:e.source,status:r.status,contentType:r.headers.get('content-type'),bytes:b.length,sha256:sha(b),prefix:b.subarray(0,16).toString('hex')};
+  } catch(error){return {source:e.source,error:String(error)};}
+});
+for(const x of unknownAudit)console.log('UNKNOWN SOURCE '+JSON.stringify(x));
 const entries=ledger.firstBranch.filter(e=>e.publicAsset || e.reviewAsset);
 const reviewed = await pool(entries, 3, async e => {
   const {name,source,reviewAsset,publicAsset,sha256} = e;
@@ -115,7 +147,7 @@ const branchCoverage = ledger.branchOrder.map(b=>({
   available:b.paths.filter(e=>sourceMap.get(e.path)?.available).length,
   unavailable:b.paths.filter(e=>!sourceMap.get(e.path)?.available).map(e=>e.path)
 }));
-const result={auditCommit:GITHUB_SHA,uniqueSources:sources.length,sourceAudit,branchCoverage,reviewed,warning:'Binary checks only. No visual QA approval, no production mapping or uploads.'};
+const result={auditCommit:GITHUB_SHA,uniqueSources:sources.length,sourceAudit,branchCoverage,reviewed,alternateAudit,unknownAudit,warning:'Binary checks only. No visual QA approval, no production mapping or uploads.'};
 writeFileSync('el10-binary-audit.json',JSON.stringify(result,null,2)+'\n');
 const summary = [
   '# EL10 read-only binary audit',
