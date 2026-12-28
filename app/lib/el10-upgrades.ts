@@ -56,3 +56,5 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp": "/el10/8k/aws-cost-anomaly-detection-vector-v3.webp",
   "/el10/savings-plans.webp": "/el10/8k/savings-plans-vector-v3.webp",
 };
+
+// EL10 release verification: Auto Scaling fidelity v10.
