@@ -1,4 +1,4 @@
-name: Verify published EL10 assets
+name: Verify EL10 fallback policy
 on:
   push:
     branches: [el10-release-verification]
@@ -6,61 +6,24 @@ on:
 permissions:
   contents: read
 jobs:
-  verify:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Verify exact public WebPs and current production mapping
-        run: |
-          python - <<'PY'
-          import hashlib, re, struct, urllib.request
-          base = 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev'
-          assets = {
-              'budgets-fidelity-v7.webp': '7399d98eb7eee4821f07dfa60e2151790f55bc99a0f8200ac1a9941ce69fed04',
-              'aws-cost-and-usage-reports-fidelity-v6.webp': '2180745c12d59b0dc4d86a5c9929e01d1b079511e436c734749a4ad3a73e19b4',
-          }
-          for name, expected in assets.items():
-              req = urllib.request.Request(base+'/el10/8k/'+name, headers={'User-Agent':'EL10-Release-QA/1.0'})
-              with urllib.request.urlopen(req, timeout=45) as response:
-                  data = response.read()
-                  assert response.status == 200
-              actual = hashlib.sha256(data).hexdigest()
-              assert actual == expected, (name, actual, expected)
-              assert data[:4] == b'RIFF' and data[8:16] == b'WEBPVP8L' and data[20] == 0x2f
-              bits = struct.unpack_from('<I',data,21)[0]
-              width = (bits & 0x3fff)+1
-              height = ((bits >> 14) & 0x3fff)+1
-              assert (width,height)==(7680,4320)
-              print('R2 VERIFIED',name,len(data),actual,'VP8L',width,height,flush=True)
-          site = 'https://aws-library.kalifs.workers.dev'
-          with urllib.request.urlopen(site+'/services?service=AWS%20Budgets',timeout=40) as response:
-              html=response.read().decode()
-          modules=set(re.findall(r'/assets/el10-upgrades-[A-Za-z0-9_-]+\.js',html))
-          print('DEPLOYED MODULES', sorted(modules), flush=True)
-          for module in sorted(modules):
-              with urllib.request.urlopen(site+module,timeout=40) as response:
-                  js=response.read().decode()
-              for source, upgrade in [
-                  ('/el10/aws-config.webp','/el10/8k/aws-config-fidelity-v4.webp'),
-                  ('/el10/budgets.webp','/el10/8k/budgets-fidelity-v7.webp'),
-                  ('/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp','/el10/8k/aws-cost-and-usage-reports-fidelity-v6.webp'),
-              ]:
-                  matched=bool(re.search(r'["\x27\x60]'+re.escape(source)+r'["\x27\x60]\s*:\s*["\x27\x60]'+re.escape(upgrade)+r'["\x27\x60]',js))
-                  print('MAPPING',source,upgrade,'LIVE' if matched else 'NOT YET LIVE',flush=True)
-          PY
-
-  recover-source-keys:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-      AWS_DEFAULT_REGION: auto
-      AWS_EC2_METADATA_DISABLED: "true"
-      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
-      R2_BUCKET: ${{ secrets.R2_BUCKET }}
-    steps:
-      - name: Search only EL10 source keys for STS and Chatbot
-        run: |
-          set -euo pipefail
-          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --endpoint-url "$R2_ENDPOINT" --prefix el10/ --query 'Contents[].{Key:Key,Size:Size}' --output json | python -c 'import json,re,sys; rows=json.load(sys.stdin); print("\n".join(str(r["Size"])+" "+r["Key"] for r in rows if re.search(r"(?:sts|security.token|chatbot|chat.applications)",r["Key"],re.I)))'
+      - name: Checkout candidate exact commit
+        uses: actions/checkout@v4
+        with:
+          ref: bb63129d44c09cdc1db825adcb82a9e80b62c0cc
+          fetch-depth: 1
+          sparse-checkout: |
+            app/services/page.tsx
+            app/services/AwsDeepZoomVisual.tsx
+            app/azure-services/page.tsx
+            app/gcp-services/page.tsx
+            app/lib/el10-upgrades.ts
+            tests/aws-el10-deep-zoom.test.mjs
+            package.json
+            package-lock.json
+          sparse-checkout-cone-mode: false
+      - name: Test viewer fallback and current EL10 service mappings
+        run: node --test tests/aws-el10-deep-zoom.test.mjs
