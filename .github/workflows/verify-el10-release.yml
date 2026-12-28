@@ -1,4 +1,4 @@
-name: Management Governance three-image native 8K QA render
+name: Management Governance corrected three-image native 8K QA render
 on:
   push:
     branches: [el10-release-verification]
@@ -27,7 +27,7 @@ jobs:
           set -euo pipefail
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           D=docs/el10-qa-remote
-          for item in 'well-architected:v3' 'artifact:v2' 'license-manager:v1'; do
+          for item in 'well-architected:v4' 'artifact:v3' 'license-manager:v2'; do
             slug=${item%:*}
             ver=${item#*:}
             base="$D/$slug-review-$ver"
@@ -65,7 +65,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/well-architected-review-v3* docs/el10-qa-remote/artifact-review-v2* docs/el10-qa-remote/license-manager-review-v1*
+          git add docs/el10-qa-remote/well-architected-review-v4* docs/el10-qa-remote/artifact-review-v3* docs/el10-qa-remote/license-manager-review-v2*
           git diff --cached --quiet && exit 0
           git commit -m "Stage three native 8K candidates for visual source fidelity QA"
           git push origin HEAD:el10-release-verification
