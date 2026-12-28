@@ -1,4 +1,4 @@
-name: Verify Savings Plans release and retrieve next Management Governance sources
+name: Render Well-Architected Tool source-fidelity review candidate
 on:
   push:
     branches: [el10-release-verification]
@@ -6,9 +6,9 @@ on:
 permissions:
   contents: write
 jobs:
-  verify:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,41 +16,37 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Verify exact public R2 Savings Plans binary
+      - name: Syntax check
+        run: node --check docs/el10-qa-remote/well-architected-render.mjs
+      - name: Install rendering tools
+        run: |
+          if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core; fi
+      - name: Native lossless render and zoom inspection
         run: |
           set -euo pipefail
-          for i in $(seq 1 18); do
-            if curl -fsSL --max-time 20 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/savings-plans-fidelity-v4.webp' -o /tmp/savings-live.webp && echo '873400f6a590e0cace91cef8677c8627f7240deba2daaa6040854be9bcc14db0  /tmp/savings-live.webp' | sha256sum -c -; then break; fi
-            sleep 10
-          done
-          echo '873400f6a590e0cace91cef8677c8627f7240deba2daaa6040854be9bcc14db0  /tmp/savings-live.webp' | sha256sum -c -
-          python - <<'PY'
-          from pathlib import Path
-          b=Path('/tmp/savings-live.webp').read_bytes()
-          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
-          n=int.from_bytes(b[21:25],'little')
-          w=(n&16383)+1
-          h=((n>>14)&16383)+1
-          assert (w,h)==(7680,4320)
-          print(f'R2 verified: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
-          PY
-      - name: Prepare source crops of next Management and Governance services
-        run: |
-          set -euo pipefail
-          if ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/well-architected.webp' -o /tmp/source.webp
+          "$IM" /tmp/source.webp -resize 3200x1800! -depth 8 RGB:/tmp/source-3200.rgb
           D=docs/el10-qa-remote
-          for slug in well-architected artifact license-manager resource-groups aws-service-quotas; do
-            curl -fsSL --max-time 50 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$slug.webp" -o "/tmp/$slug.webp"
-            "$IM" "/tmp/$slug.webp" -resize 1600x900! -sampling-factor 4:4:4 -quality 95 "$D/$slug-source-fit.jpg"
-            "$IM" "/tmp/$slug.webp" -resize 1600x900! -crop 800x450+0+0 +repage -resize 1200x -quality 95 "$D/$slug-source-ul.jpg"
-            "$IM" "/tmp/$slug.webp" -resize 1600x900! -crop 800x450+800+0 +repage -resize 1200x -quality 95 "$D/$slug-source-ur.jpg"
-            "$IM" "/tmp/$slug.webp" -resize 1600x900! -crop 800x450+0+450 +repage -resize 1200x -quality 95 "$D/$slug-source-ll.jpg"
-            "$IM" "/tmp/$slug.webp" -resize 1600x900! -crop 800x450+800+450 +repage -resize 1200x -quality 95 "$D/$slug-source-lr.jpg"
-          done
+          node "$D/well-architected-render.mjs" /tmp/source-3200.rgb "$D/well-architected-review-v1.svg"
+          inkscape "$D/well-architected-review-v1.svg" --export-filename=/tmp/wa-8k.png
+          "$IM" /tmp/wa-8k.png -define webp:lossless=true -quality 100 "$D/well-architected-review-v1.webp"
+          "$IM" "$D/well-architected-review-v1.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$D/well-architected-review-v1-fit.jpg"
+          "$IM" "$D/well-architected-review-v1.webp" -crop 2960x1040+3330+553 +repage -resize 1600x -quality 95 "$D/well-architected-review-v1-architecture.jpg"
+          "$IM" "$D/well-architected-review-v1.webp" -crop 3760x895+970+1593 +repage -resize 1800x -quality 95 "$D/well-architected-review-v1-flow.jpg"
+          "$IM" "$D/well-architected-review-v1.webp" -crop 4215x926+15+2515 +repage -resize 1800x -quality 95 "$D/well-architected-review-v1-dashboard.jpg"
+          "$IM" "$D/well-architected-review-v1.webp" -crop 1325x587+1030+3468 +repage -quality 95 "$D/well-architected-review-v1-config.jpg"
+          "$IM" "$D/well-architected-review-v1.webp" -crop 2400x1560+5269+2515 +repage -resize 1500x -quality 95 "$D/well-architected-review-v1-integrations.jpg"
+          "$IM" "$D/well-architected-review-v1.webp" -crop 3400x325+4260+3995 +repage -resize 1600x -quality 95 "$D/well-architected-review-v1-footer.jpg"
+          file "$D"/well-architected-review-v1.webp
+          sha256sum "$D"/well-architected-review-v1.webp
+          du -b "$D"/well-architected-review-v1.webp
+      - name: Save review-only artifacts
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$D"/*-source-*.jpg
+          git add docs/el10-qa-remote/well-architected-review-v1*
           git diff --cached --quiet && exit 0
-          git commit -m "Store next five Management and Governance original review references"
+          git commit -m "Stage Well-Architected Tool native lossless review candidate"
           git push origin HEAD:el10-release-verification
