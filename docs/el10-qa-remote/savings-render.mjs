@@ -5,8 +5,9 @@ let p='';let left=0,right=1600,localMax=Infinity;const navy='#0a2048',white='#ff
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;');
 const font='Liberation Sans';
 function rect(x,y,w,h,c,r=0,stroke='none',sw=1){p+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';}
-function tx(x,y,t,s=11,c=navy,w=500,a='start',f=font){const charWidth=q=>/[MW@%]/.test(q)?.9:/[ilI1.,'!|:;]/.test(q)?.3:/[mw]/.test(q)?.79:/[A-Z0-9]/.test(q)?.66:/[ -]/.test(q)?.32:.55;const est=[...String(t)].reduce((sum,q)=>sum+(f==='DejaVu Sans Mono'?.61:charWidth(q)),0)*s*(w>=700?1.04:1);const avail=Math.min(localMax,a==='middle'?2*Math.min(x-left-3,right-x-3):a==='end'?x-left-3:right-x-3);if(avail>0&&est>avail)s*=avail/est;p+='<text x="'+x+'" y="'+y+'" font-family="'+f+'" font-size="'+s.toFixed(2)+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(t)+'</text>';}
-function lines(x,y,ls,s=11,c=navy,w=500,a='start',lh=14){ls.forEach((t,i)=>tx(x,y+i*lh,t,s,c,w,a));}
+function sizeFit(x,t,s,w,a,f){const cw=q=>/[MW@%]/.test(q)?.9:/[ilI1.,'!|:;]/.test(q)?.3:/[mw]/.test(q)?.79:/[A-Z0-9]/.test(q)?.66:/[ -]/.test(q)?.32:.55;const est=[...String(t)].reduce((sum,q)=>sum+(f==='DejaVu Sans Mono'?.61:cw(q)),0)*s*(w>=550?1.07:1);const avail=Math.min(localMax,a==='middle'?2*Math.min(x-left-5,right-x-5):a==='end'?x-left-5:right-x-5);return avail>0&&est>avail?s*avail/est:s;}
+function tx(x,y,t,s=11,c=navy,w=500,a='start',f=font){s=sizeFit(x,t,s,w,a,f);p+='<text x="'+x+'" y="'+y+'" font-family="'+f+'" font-size="'+s.toFixed(2)+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+esc(t)+'</text>';}
+function lines(x,y,ls,s=11,c=navy,w=500,a='start',lh=14){s=Math.min(s,...ls.map(t=>sizeFit(x,t,s,w,a,font)));ls.forEach((t,i)=>tx(x,y+i*lh,t,s,c,w,a));}
 function path(d,c=navy,w=1.6,f='none'){p+='<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';}
 function circ(x,y,r,c,stroke='none',sw=1){p+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';}
 function icon(b,fg,bg,wh=false){p+=traceIcon(raw,3200,1800,b,fg,bg,wh);}
@@ -19,7 +20,7 @@ function arrow(x1,y,x2,c=blue){path('M'+x1+' '+y+'H'+x2+'m-5 -5 5 5 -5 5',c,1.9)
 function callout(x,y,w,h,bg,ls,s=10.8){rect(x,y,w,h,bg,5);lines(x+w/2,y+(h-ls.length*13)/2+10,ls,s,navy,650,'middle',13);}
 
 const B='#064cce', C='#0078d4', G='#008b48', P='#8115e9', O='#ec6600', R='#e50c50', pale='#f8fbff', border='#b1def6';
-function panel2(x,y,w,h,c,n,t,s=14){left=x;right=x+w;localMax=Infinity;rect(x,y,w,h,pale,5,border,1);rect(x,y,w,22,c,5);rect(x,y+6,w,16,c);rect(x,y,33,22,c,8);tx(x+17,y+16,n+'.',15,white,700,'middle');tx(x+40,y+16,t,s,white,700);}
+function panel2(x,y,w,h,c,n,t,s=14){left=x;right=x+w;localMax=Infinity;rect(x,y,w,h,pale,5,border,1);const grad=c===C?'gb':c===G?'gg':c===P?'gp':c===O?'go':'gr';rect(x,y,w,22,'url(#'+grad+')',5);rect(x,y+6,w,16,'url(#'+grad+')');rect(x,y,33,22,c,8);tx(x+17,y+16,n+'.',15,white,700,'middle');tx(x+40,y+16,t,s,white,700);}
 function ic(b,c,bg='#ffffff',wh=false){let hex=s=>s.slice(1).match(/../g).map(z=>parseInt(z,16));icon(b,hex(c),hex(bg),wh);}
 function tile(x,y,w,h,ls,fg=B,sz=10.5){rect(x,y,w,h,'#fbfdff',5,border,.9);lines(x+w/2,y+h-ls.length*12-1,ls,sz,navy,600,'middle',12);}
 function square(x,y,w,h,c,b){rect(x,y,w,h,c,5);const bx=b[0],by=b[1];let kind='cube';if(bx===16)kind='db';else if([282,338].includes(bx)&&by>245&&by<300)kind='chip';else if((bx===282&&by>300)||(bx===820&&by>310)||(bx===339)||(bx===216)||(bx===936))kind='brain';else if((bx===820&&by>280)||(bx===1407)||(bx===1090))kind='lambda';else if((bx===820&&by>250)||(bx===1014&&by<800))kind='fargate';else if((bx===899&&by<430)||(bx===225)||(bx===1088))kind='chart';else if((bx===899&&by>450)||(bx===900&&by<560)||(bx===159)||(bx===291)||(bx===1014&&by>800))kind='file';else if(bx===30)kind='org';else if(bx===95)kind='tower';else if(bx===735)kind='money';glyph(x+3,y+3,w-6,h-6,kind);}
@@ -37,9 +38,9 @@ else if(k==='tower'){for(let i=0;i<8;i++){let a=i*Math.PI/4;circ(16+10*Math.cos(
 else if(k==='money'){q('M8 3h16l-4 6c7 5 10 19-4 20C2 28 5 14 12 9Z');q('M22 12c-5-4-12-1-12 3 0 5 12 1 12 6 0 4-7 6-12 2 M16 7v21',1.6);}
 p+='</g>';}
 function tick(x,y,ls,s=11.2,lh=13,c=G,r=6){check(x,y-4,c,r);lines(x+12,y,Array.isArray(ls)?ls:[ls],s,navy,550,'start',lh)}
-function ticks(x,y,arr,s=11,lh=16,c=G){let yy=y;for(const a of arr){tick(x,yy,a,s,13,c,5.5);yy+=(Array.isArray(a)?a.length-1:0)*13+lh;}}
+function ticks(x,y,arr,s=11,lh=16,c=G){let yy=y;s=Math.min(s,...arr.flat().map(t=>sizeFit(x+12,t,s,550,'start',font)));for(const a of arr){tick(x,yy,a,s,13,c,5.5);yy+=(Array.isArray(a)?a.length-1:0)*13+lh;}}
 function vert(x,y,y2,c=B){path('M'+x+' '+y+'V'+y2+'m-4 -6 4 6 4 -6',c,2.3)}
-rect(0,0,1600,900,'#ffffff');
+p+='<defs><linearGradient id="gb"><stop stop-color="#0056c5"/><stop offset=".55" stop-color="#0058a9"/><stop offset="1" stop-color="#009fe5"/></linearGradient><linearGradient id="gg"><stop stop-color="#03954e"/><stop offset=".55" stop-color="#006b3d"/><stop offset="1" stop-color="#01b180"/></linearGradient><linearGradient id="gp"><stop stop-color="#9514f3"/><stop offset=".55" stop-color="#6414ca"/><stop offset="1" stop-color="#b652ec"/></linearGradient><linearGradient id="go"><stop stop-color="#ff6f00"/><stop offset=".55" stop-color="#b74600"/><stop offset="1" stop-color="#ff8b12"/></linearGradient><linearGradient id="gr"><stop stop-color="#fa0054"/><stop offset=".55" stop-color="#c00045"/><stop offset="1" stop-color="#f53677"/></linearGradient></defs>';rect(0,0,1600,900,'#ffffff');
 tx(64,40,'aws',55,'#101820',600,'middle');path('M19 51Q64 84 109 52M98 49L111 49L106 58','#ff9700',4);
 tx(154,38,'AWS Savings Plans',42,'#071d55',800);
 tx(154,65,'Lower your AWS costs with flexible, long-term pricing',18,navy,700);
@@ -75,11 +76,11 @@ glance.forEach(([b,ls,c],i)=>{localMax=86;const x=517+(i%3)*95,y=i<3?159:254;rec
 panel2(807,134,306,228,G,4,'How It Works (Flow)');
 localMax=90;rect(811,164,95,186,'#f9fdff',5,border);lines(858,180,['Your Applications','(EC2, Fargate, Lambda,','SageMaker)'],10,navy,700,'middle',11.6);
 const apps=[[O,[820,221,20,21],'Amazon EC2'],[O,[820,252,20,23],'AWS Fargate'],[O,[820,284,20,24],'AWS Lambda'],[G,[820,316,20,23],'Amazon','SageMaker']];
-apps.forEach(([c,b,t,u],i)=>{localMax=53;square(818,219+i*32,26,26,c,b);lines(850,233+i*32,u?[t,u]:[t],9.7,navy,600,'start',10.5);});
-localMax=74;arrow(906,245,917,B);rect(921,188,78,90,P,8);circ(960,218,20,'none','#ffffff',1.5);glyph(947,205,26,26,'cube');lines(960,254,['AWS','Savings Plans'],12.2,white,700,'middle',15);lines(960,290,['Automatically','applies to eligible','usage based on','your commitment'],10.2,navy,600,'middle',12.5);
+apps.forEach(([c,b,t,u],i)=>{localMax=49;square(818,219+i*32,26,26,c,b);lines(850,233+i*32,u?[t,u]:[t],9.7,navy,600,'start',10.5);});
+localMax=72;arrow(906,245,917,B);rect(921,188,78,90,P,8);circ(960,218,20,'none','#ffffff',1.5);glyph(947,205,26,23,'cube');path('M951 220v13l9-5 9 5v-13','#ffffff',1.4);lines(960,254,['AWS','Savings Plans'],12.2,white,700,'middle',15);lines(960,290,['Automatically','applies to eligible','usage based on','your commitment'],10.2,navy,600,'middle',12.5);
 localMax=91;arrow(1000,245,1010,B);rect(1011,165,96,39,'#f9fdff',5,border);lines(1059,180,['Usage is matched','to your commitment'],10,navy,700,'middle',12);
 rect(1011,205,96,145,'#f9fdff',5,border);
-localMax=71;ticks(1023,228,['Instance type flexibility','Size flexibility',['Region flexibility','(Compute Plans)'],['No manual changes','required']],9.3,23,G);
+localMax=65;ticks(1023,228,['Instance type flexibility','Size flexibility',['Region flexibility','(Compute Plans)'],['No manual changes','required']],9.3,23,G);
 //5
 panel2(1117,134,230,228,O,5,'Eligibility & Coverage');
 ticks(1137,177,[['EC2 instance usage',"(on-demand, RIs aren't required)"],'AWS Fargate (ECS/EKS)','AWS Lambda (Compute Plans only)','Amazon SageMaker (SageMaker Plans)','Applies to on-demand usage',['Across instance families, sizes and OS','(depending on plan type)'],['Global coverage (Compute Plans) or','single Region (EC2/SageMaker Plans)']],10.8,21.5,G);
@@ -115,7 +116,7 @@ monitors.forEach(([y,c,b,t,ls])=>{square(898,y,29,30,c,b);tx(940,y+10,t,11.6,nav
 panel2(1119,367,231,247,C,11,'CLI / API Example');
 rect(1123,390,223,222,'#071c42',4);
 const code=[['# List your Savings Plans',1],['aws savingsplans describe-savings-plans \\',0],['  --region ap-south-1',0],['',0],['# View utilization',1],['aws savingsplans describe-savings-plans-',0],['  utilization --time-period Start=2025-09-01,',0],['  End=2025-09-30 --region ap-south-1',0],['',0],['# Purchase a Savings Plan (example)',1],['aws savingsplans create-savings-plan \\',0],['  --savings-plan-type compute \\',0],['  --commitment ("Amount":10,"Unit":"USD") \\',0],['  --term 3yr --payment-option AllUpfront',0],['  --region ap-south-1',0]];
-code.forEach(([t,c],i)=>tx(1130,408+i*13.55,t,8.3,c?'#c9e66c':'#f4f8ff',500,'start','DejaVu Sans Mono'));
+const codeSize=Math.min(8.3,...code.map(([t])=>sizeFit(1130,t,8.3,500,'start','DejaVu Sans Mono')));code.forEach(([t,c],i)=>tx(1130,408+i*13.55,t,codeSize,c?'#c9e66c':'#f4f8ff',500,'start','DejaVu Sans Mono'));
 //12
 panel2(1353,367,242,247,O,12,'Example: Lambda Usage (Compute Plan)',11.9);
 square(1405,399,39,37,O,[1407,401,34,34]);lines(1452,414,['Your Lambda functions','(in multiple Regions)'],10.5,navy,550,'start',13);vert(1475,442,463);
