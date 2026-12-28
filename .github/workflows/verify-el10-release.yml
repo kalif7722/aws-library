@@ -1,4 +1,4 @@
-name: Verify Resource Groups R2 release and render AWS Resource Groups
+name: Refine Resource Groups and stage four original source comparison sets
 on:
   push:
     branches: [el10-release-verification]
@@ -16,30 +16,6 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Verify exact Service Quotas public R2 binary and native dimensions
-        run: |
-          set -euo pipefail
-          cat > /tmp/expected.tsv <<'EOF'
-          aws-service-quotas-fidelity-v2.webp 8bb348a69fa4e110e1a2f7f276ceedba0f38a39026f6ecedfa13af7ced8ad329 1573078
-          EOF
-          while read -r slug hash bytes; do
-            for i in $(seq 1 30); do
-              if curl -fsSL --max-time 20 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/$slug" -o "/tmp/$slug" && echo "$hash  /tmp/$slug" | sha256sum -c -; then break; fi
-              sleep 10
-            done
-            echo "$hash  /tmp/$slug" | sha256sum -c -
-            python - "$slug" "$bytes" <<'PY'
-          import sys
-          from pathlib import Path
-          b=Path('/tmp/'+sys.argv[1]).read_bytes()
-          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
-          n=int.from_bytes(b[21:25],'little')
-          w=(n&16383)+1
-          h=((n>>14)&16383)+1
-          assert (w,h)==(7680,4320) and len(b)==int(sys.argv[2])
-          print(f'R2 verified {sys.argv[1]}: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
-          PY
-          done < /tmp/expected.tsv
       - name: Validate and render Resource Groups draft for visual quality review
         run: |
           set -euo pipefail
@@ -49,7 +25,7 @@ jobs:
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/resource-groups.webp' -o /tmp/groups.webp
           "$IM" /tmp/groups.webp -resize 3200x1800! -depth 8 RGB:/tmp/groups.rgb
-          base="$D/resource-groups-review-v1"
+          base="$D/resource-groups-review-v2"
           node "$D/resource-groups-render.mjs" /tmp/groups.rgb "$base.svg"
           inkscape "$base.svg" --export-filename=/tmp/groups-8k.png
           "$IM" /tmp/groups-8k.png -define webp:lossless=true -quality 100 "$base.webp"
@@ -67,7 +43,31 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/resource-groups-review-v1*
+          git add docs/el10-qa-remote/resource-groups-review-v2*
           git diff --cached --quiet && exit 0
           git commit -m "Stage refined native 8K Resource Groups draft for source comparison"
+          git push origin HEAD:el10-release-verification
+      - name: Download and prepare original source comparison crops
+        run: |
+          set -euo pipefail
+          D=docs/el10-qa-remote
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          for slug in health-dashboard user-notifications account-management ram; do
+            curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$slug.webp" -o "/tmp/$slug.webp"
+            "$IM" "/tmp/$slug.webp" -resize 1600x900! -sampling-factor 4:4:4 -quality 96 "$D/$slug-source-fit.jpg"
+            for pair in 'ul +0+0' 'ur +1200+0' 'll +0+675' 'lr +1200+675'; do
+              read -r name offset <<< "$pair"
+              "$IM" "/tmp/$slug.webp" -resize 2400x1350! -crop "1200x675$offset" +repage -sampling-factor 4:4:4 -quality 97 "$D/$slug-source-$name.jpg"
+            done
+          done
+      - name: Save source comparison sets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for slug in health-dashboard user-notifications account-management ram; do
+            git add docs/el10-qa-remote/$slug-source-*.jpg
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "Cache original comparison sets for next four EL10 services"
           git push origin HEAD:el10-release-verification
