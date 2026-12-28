@@ -57,4 +57,4 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/savings-plans.webp": "/el10/8k/savings-plans-vector-v3.webp",
 };
 
-// EL10 release verification: Trusted Advisor fidelity v7.
+// EL10 release verification: Cost Explorer fidelity v8.
