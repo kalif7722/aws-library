@@ -1,4 +1,4 @@
-name: Final Resource Groups icon-fidelity review
+name: Verify Resource Groups R2 release and render Health Dashboard
 on:
   push:
     branches: [el10-release-verification]
@@ -16,34 +16,58 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Validate and render Resource Groups draft for visual quality review
+      - name: Verify exact Resource Groups public R2 binary and native dimensions
+        run: |
+          set -euo pipefail
+          cat > /tmp/expected.tsv <<'EOF'
+          resource-groups-fidelity-v3.webp 66b3862f6d1dcd728001c87cab34c9c9735c779788e75a638cf90a34684e2e41 1966654
+          EOF
+          while read -r slug hash bytes; do
+            for i in $(seq 1 30); do
+              if curl -fsSL --max-time 20 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/$slug" -o "/tmp/$slug" && echo "$hash  /tmp/$slug" | sha256sum -c -; then break; fi
+              sleep 10
+            done
+            echo "$hash  /tmp/$slug" | sha256sum -c -
+            python - "$slug" "$bytes" <<'PY'
+          import sys
+          from pathlib import Path
+          b=Path('/tmp/'+sys.argv[1]).read_bytes()
+          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
+          n=int.from_bytes(b[21:25],'little')
+          w=(n&16383)+1
+          h=((n>>14)&16383)+1
+          assert (w,h)==(7680,4320) and len(b)==int(sys.argv[2])
+          print(f'R2 verified {sys.argv[1]}: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
+          PY
+          done < /tmp/expected.tsv
+      - name: Validate and render Health Dashboard draft for visual quality review
         run: |
           set -euo pipefail
           D=docs/el10-qa-remote
-          node --check "$D/resource-groups-render.mjs"
+          node --check "$D/health-dashboard-render.mjs"
           if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/resource-groups.webp' -o /tmp/groups.webp
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/health-dashboard.webp' -o /tmp/groups.webp
           "$IM" /tmp/groups.webp -resize 3200x1800! -depth 8 RGB:/tmp/groups.rgb
-          base="$D/resource-groups-review-v3"
-          node "$D/resource-groups-render.mjs" /tmp/groups.rgb "$base.svg"
+          base="$D/health-dashboard-review-v1"
+          node "$D/health-dashboard-render.mjs" /tmp/groups.rgb "$base.svg"
           inkscape "$base.svg" --export-filename=/tmp/groups-8k.png
           "$IM" /tmp/groups-8k.png -define webp:lossless=true -quality 100 "$base.webp"
           "$IM" "$base.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$base-fit.jpg"
-          "$IM" "$base.webp" -crop 1870x810+35+2580 +repage -resize 1500x -quality 95 "$base-cli.jpg"
-          "$IM" "$base.webp" -crop 2000x1000+3375+600 +repage -resize 1450x -quality 95 "$base-architecture.jpg"
-          "$IM" "$base.webp" -crop 1360x955+6280+1600 +repage -resize 1300x -quality 95 "$base-dashboard.jpg"
-          "$IM" "$base.webp" -crop 1670x950+2050+1600 +repage -resize 1400x -quality 95 "$base-grouping.jpg"
-          "$IM" "$base.webp" -crop 1540x580+6120+3410 +repage -resize 1460x -quality 95 "$base-examples.jpg"
+          "$IM" "$base.webp" -crop 1700x990+1550+1440 +repage -resize 1500x -quality 95 "$base-account-dashboard.jpg"
+          "$IM" "$base.webp" -crop 1640x990+4735+1440 +repage -resize 1500x -quality 95 "$base-event-details.jpg"
+          "$IM" "$base.webp" -crop 1490x820+3430+605 +repage -resize 1350x -quality 95 "$base-architecture.jpg"
+          "$IM" "$base.webp" -crop 1780x775+5880+2440 +repage -resize 1500x -quality 95 "$base-monitoring.jpg"
+          "$IM" "$base.webp" -crop 1450x990+3260+1440 +repage -resize 1350x -quality 95 "$base-global-map.jpg"
           file "$base.webp"
           sha256sum "$base.webp"
           du -b "$base.webp"
-      - name: Save Resource Groups review assets only
+      - name: Save Health Dashboard review assets only
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/resource-groups-review-v3*
+          git add docs/el10-qa-remote/health-dashboard-review-v1*
           git diff --cached --quiet && exit 0
-          git commit -m "Stage refined native 8K Resource Groups draft for source comparison"
+          git commit -m "Stage refined native 8K Health Dashboard draft for source comparison"
           git push origin HEAD:el10-release-verification
