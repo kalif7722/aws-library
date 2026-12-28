@@ -1,4 +1,4 @@
-name: Verify published Cost Anomaly Detection and retrieve Savings Plans review crops
+name: Inspect Savings Plans original source and detailed crops
 on:
   push:
     branches: [el10-release-verification]
@@ -16,30 +16,12 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Verify public R2 binary and exact dimensions
-        run: |
-          set -euo pipefail
-          for i in $(seq 1 18); do
-            if curl -fsSL --max-time 20 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/aws-cost-anomaly-detection-fidelity-v2.webp' -o /tmp/anomaly-live.webp && echo '452c79bb4c3b066e6546301a666731c2cb41edae87f64ce9ead593d146fcde2a  /tmp/anomaly-live.webp' | sha256sum -c -; then break; fi
-            sleep 10
-          done
-          echo '452c79bb4c3b066e6546301a666731c2cb41edae87f64ce9ead593d146fcde2a  /tmp/anomaly-live.webp' | sha256sum -c -
-          python - <<'PY'
-          from pathlib import Path
-          b=Path('/tmp/anomaly-live.webp').read_bytes()
-          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
-          n=int.from_bytes(b[21:25],'little')
-          w=(n&16383)+1
-          h=((n>>14)&16383)+1
-          assert (w,h)==(7680,4320)
-          print(f'R2 verified: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
-          PY
       - name: Retrieve Savings Plans source and review crops
         run: |
           set -euo pipefail
           if ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq imagemagick; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/Cloud%20Financial%20Management/aws-savings-plans.webp' -o /tmp/savings.webp
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/savings-plans.webp' -o /tmp/savings.webp
           "$IM" /tmp/savings.webp -resize 1600x900! /tmp/savings-fit.png
           D=docs/el10-qa-remote
           "$IM" /tmp/savings-fit.png -crop 245x255+1115+360 +repage -resize 980x -quality 96 "$D/savings-source-cli.jpg"
