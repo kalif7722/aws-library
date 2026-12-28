@@ -1,4 +1,4 @@
-name: Render refined Service Quotas EL10 draft
+name: Verify Resource Groups R2 release and render AWS Resource Groups
 on:
   push:
     branches: [el10-release-verification]
@@ -16,33 +16,58 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Validate and render Service Quotas draft for visual quality review
+      - name: Verify exact Service Quotas public R2 binary and native dimensions
+        run: |
+          set -euo pipefail
+          cat > /tmp/expected.tsv <<'EOF'
+          aws-service-quotas-fidelity-v2.webp 8bb348a69fa4e110e1a2f7f276ceedba0f38a39026f6ecedfa13af7ced8ad329 1573078
+          EOF
+          while read -r slug hash bytes; do
+            for i in $(seq 1 30); do
+              if curl -fsSL --max-time 20 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/$slug" -o "/tmp/$slug" && echo "$hash  /tmp/$slug" | sha256sum -c -; then break; fi
+              sleep 10
+            done
+            echo "$hash  /tmp/$slug" | sha256sum -c -
+            python - "$slug" "$bytes" <<'PY'
+          import sys
+          from pathlib import Path
+          b=Path('/tmp/'+sys.argv[1]).read_bytes()
+          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
+          n=int.from_bytes(b[21:25],'little')
+          w=(n&16383)+1
+          h=((n>>14)&16383)+1
+          assert (w,h)==(7680,4320) and len(b)==int(sys.argv[2])
+          print(f'R2 verified {sys.argv[1]}: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
+          PY
+          done < /tmp/expected.tsv
+      - name: Validate and render Resource Groups draft for visual quality review
         run: |
           set -euo pipefail
           D=docs/el10-qa-remote
-          node --check "$D/aws-service-quotas-render.mjs"
+          node --check "$D/resource-groups-render.mjs"
           if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/aws-service-quotas.webp' -o /tmp/quotas.webp
-          "$IM" /tmp/quotas.webp -resize 3200x1800! -depth 8 RGB:/tmp/quotas.rgb
-          base="$D/aws-service-quotas-review-v2"
-          node "$D/aws-service-quotas-render.mjs" /tmp/quotas.rgb "$base.svg"
-          inkscape "$base.svg" --export-filename=/tmp/quotas-8k.png
-          "$IM" /tmp/quotas-8k.png -define webp:lossless=true -quality 100 "$base.webp"
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/resource-groups.webp' -o /tmp/groups.webp
+          "$IM" /tmp/groups.webp -resize 3200x1800! -depth 8 RGB:/tmp/groups.rgb
+          base="$D/resource-groups-review-v1"
+          node "$D/resource-groups-render.mjs" /tmp/groups.rgb "$base.svg"
+          inkscape "$base.svg" --export-filename=/tmp/groups-8k.png
+          "$IM" /tmp/groups-8k.png -define webp:lossless=true -quality 100 "$base.webp"
           "$IM" "$base.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$base-fit.jpg"
-          "$IM" "$base.webp" -crop 1340x1270+6330+365 +repage -resize 1300x -quality 95 "$base-cli.jpg"
-          "$IM" "$base.webp" -crop 1350x1270+4975+365 +repage -resize 1300x -quality 95 "$base-console.jpg"
-          "$IM" "$base.webp" -crop 1220x1210+1290+1660 +repage -resize 1200x -quality 95 "$base-metrics.jpg"
-          "$IM" "$base.webp" -crop 1430x1180+3520+2900 +repage -resize 1300x -quality 95 "$base-quota-table.jpg"
+          "$IM" "$base.webp" -crop 1870x810+35+2580 +repage -resize 1500x -quality 95 "$base-cli.jpg"
+          "$IM" "$base.webp" -crop 2000x1000+3375+600 +repage -resize 1450x -quality 95 "$base-architecture.jpg"
+          "$IM" "$base.webp" -crop 1360x955+6280+1600 +repage -resize 1300x -quality 95 "$base-dashboard.jpg"
+          "$IM" "$base.webp" -crop 1670x950+2050+1600 +repage -resize 1400x -quality 95 "$base-grouping.jpg"
+          "$IM" "$base.webp" -crop 1540x580+6120+3410 +repage -resize 1460x -quality 95 "$base-examples.jpg"
           file "$base.webp"
           sha256sum "$base.webp"
           du -b "$base.webp"
-      - name: Save Service Quotas review assets only
+      - name: Save Resource Groups review assets only
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/aws-service-quotas-review-v2*
+          git add docs/el10-qa-remote/resource-groups-review-v1*
           git diff --cached --quiet && exit 0
-          git commit -m "Stage refined native 8K Service Quotas draft for source comparison"
+          git commit -m "Stage refined native 8K Resource Groups draft for source comparison"
           git push origin HEAD:el10-release-verification
