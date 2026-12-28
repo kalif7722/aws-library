@@ -18,6 +18,8 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
+      - name: Validate renderer source before installing tools
+        run: node --check docs/el10-qa-remote/anomaly-render.mjs
       - name: Install native vector rendering tools
         run: |
           set -euo pipefail
