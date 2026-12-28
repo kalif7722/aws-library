@@ -1,4 +1,4 @@
-name: Render Well-Architected Tool v2 and AWS Artifact v1 review candidates
+name: Management Governance three-image native 8K QA render
 on:
   push:
     branches: [el10-release-verification]
@@ -16,53 +16,56 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Syntax check
+      - name: Validate all renderers
         run: |
-          node --check docs/el10-qa-remote/well-architected-render.mjs
-          node --check docs/el10-qa-remote/artifact-render.mjs
+          for slug in well-architected artifact license-manager; do node --check "docs/el10-qa-remote/$slug-render.mjs"; done
       - name: Install rendering tools
         run: |
           if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core; fi
-      - name: Native lossless render and zoom inspection
+      - name: Native lossless batch render with inspection crops
         run: |
           set -euo pipefail
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/well-architected.webp' -o /tmp/source.webp
-          "$IM" /tmp/source.webp -resize 3200x1800! -depth 8 RGB:/tmp/source-3200.rgb
           D=docs/el10-qa-remote
-          node "$D/well-architected-render.mjs" /tmp/source-3200.rgb "$D/well-architected-review-v2.svg"
-          inkscape "$D/well-architected-review-v2.svg" --export-filename=/tmp/wa-8k.png
-          "$IM" /tmp/wa-8k.png -define webp:lossless=true -quality 100 "$D/well-architected-review-v2.webp"
-          "$IM" "$D/well-architected-review-v2.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$D/well-architected-review-v2-fit.jpg"
-          "$IM" "$D/well-architected-review-v2.webp" -crop 2960x1040+3330+553 +repage -resize 1600x -quality 95 "$D/well-architected-review-v2-architecture.jpg"
-          "$IM" "$D/well-architected-review-v2.webp" -crop 3760x895+970+1593 +repage -resize 1800x -quality 95 "$D/well-architected-review-v2-flow.jpg"
-          "$IM" "$D/well-architected-review-v2.webp" -crop 4215x926+15+2515 +repage -resize 1800x -quality 95 "$D/well-architected-review-v2-dashboard.jpg"
-          "$IM" "$D/well-architected-review-v2.webp" -crop 1325x587+1030+3468 +repage -quality 95 "$D/well-architected-review-v2-config.jpg"
-          "$IM" "$D/well-architected-review-v2.webp" -crop 2400x1560+5269+2515 +repage -resize 1500x -quality 95 "$D/well-architected-review-v2-integrations.jpg"
-          "$IM" "$D/well-architected-review-v2.webp" -crop 3400x325+4260+3995 +repage -resize 1600x -quality 95 "$D/well-architected-review-v2-footer.jpg"
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/artifact.webp' -o /tmp/artifact-source.webp
-          "$IM" /tmp/artifact-source.webp -resize 3200x1800! -depth 8 RGB:/tmp/artifact-source-3200.rgb
-          node "$D/artifact-render.mjs" /tmp/artifact-source-3200.rgb "$D/artifact-review-v1.svg"
-          inkscape "$D/artifact-review-v1.svg" --export-filename=/tmp/artifact-8k.png
-          "$IM" /tmp/artifact-8k.png -define webp:lossless=true -quality 100 "$D/artifact-review-v1.webp"
-          "$IM" "$D/artifact-review-v1.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$D/artifact-review-v1-fit.jpg"
-          "$IM" "$D/artifact-review-v1.webp" -crop 2100x890+3670+640 +repage -resize 1500x -quality 95 "$D/artifact-review-v1-architecture.jpg"
-          "$IM" "$D/artifact-review-v1.webp" -crop 1820x840+5920+2270 +repage -resize 1500x -quality 95 "$D/artifact-review-v1-dashboard.jpg"
-          "$IM" "$D/artifact-review-v1.webp" -crop 2150x840+1500+2270 +repage -resize 1500x -quality 95 "$D/artifact-review-v1-accounts.jpg"
-          "$IM" "$D/artifact-review-v1.webp" -crop 1450x840+30+2270 +repage -resize 1400x -quality 95 "$D/artifact-review-v1-lifecycle.jpg"
-          "$IM" "$D/artifact-review-v1.webp" -crop 3730x490+3920+3790 +repage -resize 1700x -quality 95 "$D/artifact-review-v1-footer.jpg"
-          file "$D"/artifact-review-v1.webp
-          sha256sum "$D"/artifact-review-v1.webp
-          du -b "$D"/artifact-review-v1.webp
-          file "$D"/well-architected-review-v2.webp
-          sha256sum "$D"/well-architected-review-v2.webp
-          du -b "$D"/well-architected-review-v2.webp
-      - name: Save review-only artifacts
+          for item in 'well-architected:v3' 'artifact:v2' 'license-manager:v1'; do
+            slug=${item%:*}
+            ver=${item#*:}
+            base="$D/$slug-review-$ver"
+            curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$slug.webp" -o "/tmp/$slug.webp"
+            "$IM" "/tmp/$slug.webp" -resize 3200x1800! -depth 8 "RGB:/tmp/$slug.rgb"
+            node "$D/$slug-render.mjs" "/tmp/$slug.rgb" "$base.svg"
+            inkscape "$base.svg" --export-filename="/tmp/$slug-8k.png"
+            "$IM" "/tmp/$slug-8k.png" -define webp:lossless=true -quality 100 "$base.webp"
+            "$IM" "$base.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$base-fit.jpg"
+            case "$slug" in
+              well-architected)
+                "$IM" "$base.webp" -crop 2960x1040+3330+553 +repage -resize 1600x -quality 95 "$base-architecture.jpg"
+                "$IM" "$base.webp" -crop 4215x926+15+2515 +repage -resize 1800x -quality 95 "$base-dashboard.jpg"
+                "$IM" "$base.webp" -crop 1325x587+1030+3468 +repage -quality 95 "$base-config.jpg"
+                ;;
+              artifact)
+                "$IM" "$base.webp" -crop 2100x890+3670+640 +repage -resize 1500x -quality 95 "$base-architecture.jpg"
+                "$IM" "$base.webp" -crop 1820x840+5920+2270 +repage -resize 1500x -quality 95 "$base-dashboard.jpg"
+                "$IM" "$base.webp" -crop 2150x840+1500+2270 +repage -resize 1500x -quality 95 "$base-accounts.jpg"
+                "$IM" "$base.webp" -crop 1450x840+30+2270 +repage -resize 1400x -quality 95 "$base-lifecycle.jpg"
+                ;;
+              license-manager)
+                "$IM" "$base.webp" -crop 2350x830+5170+2330 +repage -resize 1500x -quality 95 "$base-config.jpg"
+                "$IM" "$base.webp" -crop 1710x830+5890+1460 +repage -resize 1500x -quality 95 "$base-dashboard.jpg"
+                "$IM" "$base.webp" -crop 2700x840+1800+1460 +repage -resize 1600x -quality 95 "$base-inventory.jpg"
+                "$IM" "$base.webp" -crop 1800x820+3550+600 +repage -resize 1500x -quality 95 "$base-architecture.jpg"
+                ;;
+            esac
+            file "$base.webp"
+            sha256sum "$base.webp"
+            du -b "$base.webp"
+          done
+      - name: Save lossless candidates and visual review crops to review branch only
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/well-architected-review-v2* docs/el10-qa-remote/artifact-review-v1*
+          git add docs/el10-qa-remote/well-architected-review-v3* docs/el10-qa-remote/artifact-review-v2* docs/el10-qa-remote/license-manager-review-v1*
           git diff --cached --quiet && exit 0
-          git commit -m "Stage two native lossless review candidates for visual QA"
+          git commit -m "Stage three native 8K candidates for visual source fidelity QA"
           git push origin HEAD:el10-release-verification
