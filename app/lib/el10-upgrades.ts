@@ -42,7 +42,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/compute/amazon-ec2-image-builder.webp": "/el10/8k/amazon-ec2-image-builder-fidelity-v1.webp",
   "/el10/aws-management-console.webp": "/el10/8k/aws-management-console-fidelity-v1.webp",
   "/el10/appconfig.webp": "/el10/8k/appconfig-fidelity-v1.webp",
-  "/el10/aws-proton.webp": "/el10/8k/aws-proton-original-v1.webp",
+  "/el10/aws-proton.webp": "/el10/8k/aws-proton-fidelity-v1.webp",
   "/el10/migration/aws-snow-family.webp": "/el10/8k/aws-snow-family-original-v1.webp",
   "/el10/networking/amazon-application-recovery-controller.webp": "/el10/8k/amazon-application-recovery-controller-original-v1.webp",
   "/el10/developer-tools/aws-copilot.webp": "/el10/8k/aws-copilot-original-v1.webp",
