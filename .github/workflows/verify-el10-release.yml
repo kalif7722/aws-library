@@ -1,4 +1,4 @@
-name: Prepare EL10 source review images
+name: Render Cost Anomaly Detection review-only draft
 on:
   push:
     branches: [el10-release-verification]
@@ -6,11 +6,11 @@ on:
 permissions:
   contents: write
 jobs:
-  reference:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
-      - name: Checkout review branch only
+      - name: Checkout review-only source and renderer
         uses: actions/checkout@v4
         with:
           ref: el10-release-verification
@@ -18,25 +18,38 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Prepare source-reference previews for visual fidelity QA
+      - name: Install native vector rendering tools
         run: |
           set -euo pipefail
-          command -v magick >/dev/null || command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core
+          fi
+          fc-match 'Liberation Sans'
+      - name: Render exact source-matched lossless 8K review candidate
+        run: |
+          set -euo pipefail
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          mkdir -p docs/el10-qa-remote
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/Cloud%20Financial%20Management/aws-cost-anomaly-detection.webp' -o /tmp/anomaly.webp
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/savings-plans.webp' -o /tmp/savings.webp
-          "$IM" /tmp/anomaly.webp -resize 1600x900 -sampling-factor 4:4:4 -quality 91 docs/el10-qa-remote/anomaly-source-fit.jpg
-          "$IM" /tmp/savings.webp -resize 1600x900 -sampling-factor 4:4:4 -quality 91 docs/el10-qa-remote/savings-source-fit.jpg
-          "$IM" /tmp/anomaly.webp -crop 1024x576+1024+576 +repage -sampling-factor 4:4:4 -quality 94 docs/el10-qa-remote/anomaly-source-bottom-right.jpg
-          file docs/el10-qa-remote/*.jpg
-          du -b docs/el10-qa-remote/*.jpg
-      - name: Save review-only images
+          "$IM" /tmp/anomaly.webp -resize 3200x1800! -depth 8 RGB:/tmp/anomaly-3200.rgb
+          D=docs/el10-qa-remote
+          node "$D/anomaly-render.mjs" /tmp/anomaly-3200.rgb "$D/anomaly-review-v1.svg"
+          inkscape "$D/anomaly-review-v1.svg" --export-filename=/tmp/anomaly-8k.png
+          "$IM" /tmp/anomaly-8k.png -define webp:lossless=true -quality 100 "$D/anomaly-review-v1.webp"
+          "$IM" "$D/anomaly-review-v1.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 92 "$D/anomaly-review-v1-fit.jpg"
+          "$IM" "$D/anomaly-review-v1.webp" -crop 1680x1080+4315+2650 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-cli.jpg"
+          "$IM" "$D/anomaly-review-v1.webp" -crop 1650x1120+2890+350 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-architecture.jpg"
+          "$IM" "$D/anomaly-review-v1.webp" -crop 1510x1125+20+350 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-first-panel.jpg"
+          "$IM" "$D/anomaly-review-v1.webp" -crop 1640x1100+6020+1515 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-comparison.jpg"
+          file "$D"/anomaly-review-v1.webp
+          sha256sum "$D"/anomaly-review-v1.webp
+          du -b "$D"/anomaly-review-v1*
+      - name: Save draft and review crops to review branch only
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote
+          git add docs/el10-qa-remote/anomaly-review-v1*
           git diff --cached --quiet && exit 0
-          git commit -m "Add source reference previews for EL10 visual review"
+          git commit -m "Stage lossless Cost Anomaly Detection fidelity candidate for visual QA only"
           git push origin HEAD:el10-release-verification
