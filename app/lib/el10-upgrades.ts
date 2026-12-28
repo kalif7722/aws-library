@@ -2,6 +2,7 @@
  * Compute Optimizer v8 and Resource Explorer v10 were verified against the uploaded lossless binaries.
  */
 export const el10UpgradeAssets: Record<string, string> = {
+  "/el10/iam.webp": "/el10/8k/iam-fidelity-v1.webp",
   "/el10/aws-config.webp": "/el10/8k/aws-config-fidelity-v4.webp",
   "/el10/systems-manager.webp": "/el10/8k/systems-manager-fidelity-v4.webp",
   "/el10/audit-manager.webp": "/el10/8k/audit-manager-fidelity-v4.webp",
