@@ -1,4 +1,6 @@
-/** Published original-style EL10 upgrades. Keep original asset paths as stable fallback keys. */
+/** Published original-style EL10 upgrades. Keep original asset paths as stable fallback keys.
+ * Compute Optimizer v8 and Resource Explorer v10 were verified against the uploaded lossless binaries.
+ */
 export const el10UpgradeAssets: Record<string, string> = {
   "/el10/aws-config.webp": "/el10/8k/aws-config-fidelity-v4.webp",
   "/el10/systems-manager.webp": "/el10/8k/systems-manager-fidelity-v4.webp",
