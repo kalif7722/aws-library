@@ -1,25 +1,42 @@
-name: Verify recovered AWS IoT Events source object
+name: Prepare EL10 source review images
 on:
   push:
     branches: [el10-release-verification]
     paths: ['.github/workflows/verify-el10-release.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
-  verify:
+  reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
-      - name: Verify exact lowercase source object only
+      - name: Checkout review branch only
+        uses: actions/checkout@v4
+        with:
+          ref: el10-release-verification
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows
+            docs/el10-qa-remote
+      - name: Prepare source-reference previews for visual fidelity QA
         run: |
-          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/iot/iot-events.webp' -o /tmp/iot-events.webp
-          file /tmp/iot-events.webp
-          sha256sum /tmp/iot-events.webp
-          python - <<'PY'
-          from pathlib import Path
-          d=Path('/tmp/iot-events.webp').read_bytes()
-          assert len(d)==2376716
-          assert d[:4]==b'RIFF' and d[8:12]==b'WEBP'
-          assert int.from_bytes(d[4:8],'little')+8 == len(d)
-          print('RECOVERED_SOURCE',len(d),'valid RIFF WebP')
-          PY
+          set -euo pipefail
+          command -v magick >/dev/null || command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          mkdir -p docs/el10-qa-remote
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/Cloud%20Financial%20Management/aws-cost-anomaly-detection.webp' -o /tmp/anomaly.webp
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/savings-plans.webp' -o /tmp/savings.webp
+          "$IM" /tmp/anomaly.webp -resize 1600x900 -sampling-factor 4:4:4 -quality 91 docs/el10-qa-remote/anomaly-source-fit.jpg
+          "$IM" /tmp/savings.webp -resize 1600x900 -sampling-factor 4:4:4 -quality 91 docs/el10-qa-remote/savings-source-fit.jpg
+          "$IM" /tmp/anomaly.webp -crop 1024x576+1024+576 +repage -sampling-factor 4:4:4 -quality 94 docs/el10-qa-remote/anomaly-source-bottom-right.jpg
+          file docs/el10-qa-remote/*.jpg
+          du -b docs/el10-qa-remote/*.jpg
+      - name: Save review-only images
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/el10-qa-remote
+          git diff --cached --quiet && exit 0
+          git commit -m "Add source reference previews for EL10 visual review"
+          git push origin HEAD:el10-release-verification
