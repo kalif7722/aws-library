@@ -33,23 +33,25 @@ jobs:
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/Cloud%20Financial%20Management/aws-cost-anomaly-detection.webp' -o /tmp/anomaly.webp
           "$IM" /tmp/anomaly.webp -resize 3200x1800! -depth 8 RGB:/tmp/anomaly-3200.rgb
           D=docs/el10-qa-remote
-          node "$D/anomaly-render.mjs" /tmp/anomaly-3200.rgb "$D/anomaly-review-v1.svg"
-          inkscape "$D/anomaly-review-v1.svg" --export-filename=/tmp/anomaly-8k.png
-          "$IM" /tmp/anomaly-8k.png -define webp:lossless=true -quality 100 "$D/anomaly-review-v1.webp"
-          "$IM" "$D/anomaly-review-v1.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 92 "$D/anomaly-review-v1-fit.jpg"
-          "$IM" "$D/anomaly-review-v1.webp" -crop 1680x1080+4315+2650 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-cli.jpg"
-          "$IM" "$D/anomaly-review-v1.webp" -crop 1650x1120+2890+350 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-architecture.jpg"
-          "$IM" "$D/anomaly-review-v1.webp" -crop 1510x1125+20+350 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-first-panel.jpg"
-          "$IM" "$D/anomaly-review-v1.webp" -crop 1640x1100+6020+1515 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v1-comparison.jpg"
-          file "$D"/anomaly-review-v1.webp
-          sha256sum "$D"/anomaly-review-v1.webp
-          du -b "$D"/anomaly-review-v1*
+          node "$D/anomaly-render.mjs" /tmp/anomaly-3200.rgb "$D/anomaly-review-v2.svg"
+          inkscape "$D/anomaly-review-v2.svg" --export-filename=/tmp/anomaly-8k.png
+          "$IM" /tmp/anomaly-8k.png -define webp:lossless=true -quality 100 "$D/anomaly-review-v2.webp"
+          "$IM" "$D/anomaly-review-v2.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 92 "$D/anomaly-review-v2-fit.jpg"
+          "$IM" "$D/anomaly-review-v2.webp" -crop 1680x1080+4315+2650 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v2-cli.jpg"
+          "$IM" "$D/anomaly-review-v2.webp" -crop 1748x1120+2880+350 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v2-architecture.jpg"
+          "$IM" "$D/anomaly-review-v2.webp" -crop 1510x1125+20+350 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v2-first-panel.jpg"
+          "$IM" "$D/anomaly-review-v2.webp" -crop 1640x1100+6020+1515 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v2-comparison.jpg"
+          "$IM" "$D/anomaly-review-v2.webp" -crop 1950x1100+1400+1510 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v2-flow.jpg"
+          "$IM" "$D/anomaly-review-v2.webp" -crop 1650x630+2890+3680 +repage -resize 1400x -sampling-factor 4:4:4 -quality 94 "$D/anomaly-review-v2-bestpractices.jpg"
+          file "$D"/anomaly-review-v2.webp
+          sha256sum "$D"/anomaly-review-v2.webp
+          du -b "$D"/anomaly-review-v2*
       - name: Save draft and review crops to review branch only
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/anomaly-review-v1*
+          git add docs/el10-qa-remote/anomaly-review-v2*
           git diff --cached --quiet && exit 0
           git commit -m "Stage lossless Cost Anomaly Detection fidelity candidate for visual QA only"
           git push origin HEAD:el10-release-verification
