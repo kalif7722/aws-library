@@ -1,4 +1,4 @@
-name: Render syntax-validated Savings Plans fidelity review candidate
+name: Render Savings Plans with uniform body text and source gradient headers
 on:
   push:
     branches: [el10-release-verification]
@@ -28,24 +28,24 @@ jobs:
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/savings-plans.webp' -o /tmp/savings.webp
           "$IM" /tmp/savings.webp -resize 3200x1800! -depth 8 RGB:/tmp/savings-3200.rgb
           D=docs/el10-qa-remote
-          node "$D/savings-render.mjs" /tmp/savings-3200.rgb "$D/savings-review-v2.svg"
-          inkscape "$D/savings-review-v2.svg" --export-filename=/tmp/savings-8k.png
-          "$IM" /tmp/savings-8k.png -define webp:lossless=true -quality 100 "$D/savings-review-v2.webp"
-          "$IM" "$D/savings-review-v2.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 93 "$D/savings-review-v2-fit.jpg"
-          "$IM" "$D/savings-review-v2.webp" -crop 1500x1120+3869+638 +repage -resize 1400x -quality 95 "$D/savings-review-v2-flow.jpg"
-          "$IM" "$D/savings-review-v2.webp" -crop 1120x1190+5365+1760 +repage -quality 95 "$D/savings-review-v2-cli.jpg"
-          "$IM" "$D/savings-review-v2.webp" -crop 2860x1180+4+1760 +repage -resize 1400x -quality 95 "$D/savings-review-v2-console.jpg"
-          "$IM" "$D/savings-review-v2.webp" -crop 2260x585+5410+3595 +repage -resize 1400x -quality 95 "$D/savings-review-v2-footer.jpg"
-          "$IM" "$D/savings-review-v2.webp" -crop 1320x1190+2880+1760 +repage -resize 1300x -quality 95 "$D/savings-review-v2-chart.jpg"
-          file "$D"/savings-review-v2.webp
-          sha256sum "$D"/savings-review-v2.webp
-          du -b "$D"/savings-review-v2.webp
+          node "$D/savings-render.mjs" /tmp/savings-3200.rgb "$D/savings-review-v3.svg"
+          inkscape "$D/savings-review-v3.svg" --export-filename=/tmp/savings-8k.png
+          "$IM" /tmp/savings-8k.png -define webp:lossless=true -quality 100 "$D/savings-review-v3.webp"
+          "$IM" "$D/savings-review-v3.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 93 "$D/savings-review-v3-fit.jpg"
+          "$IM" "$D/savings-review-v3.webp" -crop 1500x1120+3869+638 +repage -resize 1400x -quality 95 "$D/savings-review-v3-flow.jpg"
+          "$IM" "$D/savings-review-v3.webp" -crop 1120x1190+5365+1760 +repage -quality 95 "$D/savings-review-v3-cli.jpg"
+          "$IM" "$D/savings-review-v3.webp" -crop 2860x1180+4+1760 +repage -resize 1400x -quality 95 "$D/savings-review-v3-console.jpg"
+          "$IM" "$D/savings-review-v3.webp" -crop 2260x585+5410+3595 +repage -resize 1400x -quality 95 "$D/savings-review-v3-footer.jpg"
+          "$IM" "$D/savings-review-v3.webp" -crop 1320x1190+2880+1760 +repage -resize 1300x -quality 95 "$D/savings-review-v3-chart.jpg"
+          file "$D"/savings-review-v3.webp
+          sha256sum "$D"/savings-review-v3.webp
+          du -b "$D"/savings-review-v3.webp
       - name: Save review-only artifacts
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/savings-review-v2*
+          git add docs/el10-qa-remote/savings-review-v3*
           git diff --cached --quiet && exit 0
           git commit -m "Stage Savings Plans source-matched 8K candidate for visual review"
           git push origin HEAD:el10-release-verification
