@@ -3,7 +3,7 @@ export function traceIcon(raw,W,H,[x,y,w,h],fg,bg,white=false){
  const S=2,L=Math.round(x*S),T=Math.round(y*S),pw=Math.round(w*S),ph=Math.round(h*S);
  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
  const on=new Uint8Array(pw*ph);
- for(let yy=1;yy<ph-1;yy++)for(let xx=1;xx<pw-1;xx++){let i=((T+yy)*W+L+xx)*3;let p=[raw[i],raw[i+1],raw[i+2]];if(white?Math.min(...p)>185:dist(p,bg)>52&&dist(p,fg)<dist(p,bg)*1.2)on[yy*pw+xx]=1;}
+ for(let yy=1;yy<ph-1;yy++)for(let xx=1;xx<pw-1;xx++){let i=((T+yy)*W+L+xx)*3;let p=[raw[i],raw[i+1],raw[i+2]];if(white?Math.min(...p)>(typeof white==="number"?white:185):dist(p,bg)>52&&dist(p,fg)<dist(p,bg)*1.2)on[yy*pw+xx]=1;}
  const edges=new Map(),add=(x1,y1,x2,y2)=>{let k=x1+','+y1;if(!edges.has(k))edges.set(k,[]);edges.get(k).push([x2,y2]);};
  const isOn=(xx,yy)=>xx>=0&&yy>=0&&xx<pw&&yy<ph&&on[yy*pw+xx];
  for(let yy=0;yy<ph;yy++)for(let xx=0;xx<pw;xx++)if(isOn(xx,yy)){
