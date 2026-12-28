@@ -48,3 +48,19 @@ jobs:
                   matched=bool(re.search(r'["\x27\x60]'+re.escape(source)+r'["\x27\x60]\s*:\s*["\x27\x60]'+re.escape(upgrade)+r'["\x27\x60]',js))
                   print('MAPPING',source,upgrade,'LIVE' if matched else 'NOT YET LIVE',flush=True)
           PY
+
+  recover-source-keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Search only EL10 source keys for STS and Chatbot
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --endpoint-url "$R2_ENDPOINT" --prefix el10/ --query 'Contents[].{Key:Key,Size:Size}' --output json | python -c 'import json,re,sys; rows=json.load(sys.stdin); print("\n".join(str(r["Size"])+" "+r["Key"] for r in rows if re.search(r"(?:sts|security.token|chatbot|chat.applications)",r["Key"],re.I)))'
