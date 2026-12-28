@@ -143,7 +143,7 @@
       ],
       "currentMapping": "/el10/8k/organizations-fidelity-v4.webp",
       "status": "verified-live",
-      "sourceHeaderAudit": "invalid-webp-signature"
+      "sourceHeaderAudit": "PNG 1672x941; original path ends .webp"
     },
     {
       "index": 4,
@@ -1405,7 +1405,7 @@
         "Analytics"
       ],
       "status": "pending-fidelity-QA",
-      "sourceHeaderAudit": "invalid-webp-signature"
+      "sourceHeaderAudit": "PNG 1672x941; original path ends .webp"
     },
     {
       "index": 139,
@@ -2361,7 +2361,8 @@
         "Developer Tools"
       ],
       "status": "pending-fidelity-QA",
-      "sourceHeaderAudit": "invalid-webp-signature"
+      "sourceHeaderAudit": "invalid-webp-signature",
+      "sourceIssue": "Downloaded full source; file identifies arbitrary data, not an image. No alternate R2 key or exact saved Library match found."
     },
     {
       "index": 244,
@@ -2381,7 +2382,8 @@
         "Developer Tools"
       ],
       "status": "pending-fidelity-QA",
-      "sourceHeaderAudit": "invalid-webp-signature"
+      "sourceHeaderAudit": "invalid-webp-signature",
+      "sourceIssue": "Downloaded full source; file identifies arbitrary data, not an image. No alternate R2 key or exact saved Library match found."
     },
     {
       "index": 246,
@@ -2391,7 +2393,7 @@
         "Security, Identity & Compliance"
       ],
       "status": "pending-fidelity-QA",
-      "sourceIssue": "Original R2 object corrupt; alternate key and GitHub source searches unsuccessful",
+      "sourceIssue": "Downloaded full source; file identifies arbitrary data, not an image. No alternate R2 key or exact saved Library match found.",
       "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
@@ -2402,7 +2404,8 @@
         "Migration & Transfer"
       ],
       "status": "pending-fidelity-QA",
-      "sourceHeaderAudit": "invalid-webp-signature"
+      "sourceHeaderAudit": "invalid-webp-signature",
+      "sourceIssue": "Downloaded full source; file identifies arbitrary data, not an image. No alternate R2 key or exact saved Library match found."
     },
     {
       "index": 248,
@@ -2501,12 +2504,15 @@
     {
       "index": 258,
       "name": "AWS IoT Events",
-      "source": "/el10/IoT/iot-events.webp",
+      "source": "/el10/iot/iot-events.webp",
       "branches": [
         "Internet of Things"
       ],
       "status": "pending-fidelity-QA",
-      "sourceHeaderAudit": "http-404"
+      "sourceHeaderAudit": "Recovered alternate case; downloaded full original, valid lossless WebP, 2376716 bytes",
+      "previousSource": "/el10/IoT/iot-events.webp",
+      "sourceRecoveredSha256": "3987c70ba4c6c4b5084dd2ef90dc4d5317c5f97b7c584b70117070d08d70714e",
+      "sourceMappingCorrectionCommit": "adf2faaf022e3089421e5d86b720f407b401b784"
     },
     {
       "index": 259,
@@ -2627,7 +2633,7 @@
         "Machine Learning & AI"
       ],
       "status": "pending-fidelity-QA",
-      "sourceIssue": "Original R2 object missing; alternate key and GitHub source searches unsuccessful",
+      "sourceIssue": "Original returned 404; no matching alternate R2 key or exact saved file found. Do not substitute a different service artwork.",
       "sourceHeaderAudit": "http-404"
     },
     {
@@ -3088,7 +3094,8 @@
         "Compute & Containers"
       ],
       "status": "pending-fidelity-QA",
-      "sourceHeaderAudit": "http-404"
+      "sourceHeaderAudit": "http-404",
+      "sourceIssue": "Original returned 404; no matching alternate R2 key or exact saved file found. Do not substitute a different service artwork."
     }
   ],
   "viewerFix": {
@@ -3178,6 +3185,31 @@
         "status": "invalid-webp-signature"
       }
     ],
-    "notes": "Header-only audit; original files with unexpected signatures require full format diagnosis. 52 current mappings include older pre-existing upgrades, not 52 fidelity-approved images."
+    "notes": "Header-only audit; original files with unexpected signatures require full format diagnosis. 52 current mappings include older pre-existing upgrades, not 52 fidelity-approved images.",
+    "diagnosis": {
+      "run": "52304769677",
+      "validPngMisnamed": [
+        "/el10/analytics/kinesis-data-streams.webp",
+        "/el10/organizations.webp"
+      ],
+      "invalidData": [
+        "/el10/aws-cdk.webp",
+        "/el10/aws-schema-conversion-tool.webp",
+        "/el10/aws-sts.webp",
+        "/el10/aws-tools-sdk.webp"
+      ],
+      "unresolved404": [
+        "/el10/aws-chatbot.webp",
+        "/el10/compute/amazon-ec2-auto-scaling.webp"
+      ],
+      "recoveredIoT": {
+        "run": "52305060124",
+        "mappingCommit": "adf2faaf022e3089421e5d86b720f407b401b784",
+        "source": "/el10/iot/iot-events.webp"
+      },
+      "knownAvailableOriginals": 316,
+      "unresolvedOriginals": 6,
+      "notes": "Reclassified two sources as PNG headers, recovered one exact lowercase key; six remaining original sources are missing or not recognizable images. AWS Organizations was already upgraded and verified; its original is a PNG."
+    }
   }
 }
