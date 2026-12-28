@@ -48,7 +48,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/developer-tools/aws-copilot.webp": "/el10/8k/aws-copilot-fidelity-v1.webp",
   "/el10/developer-tools/aws-app2container.webp": "/el10/8k/aws-app2container-fidelity-v1.webp",
   "/el10/aws-support.webp": "/el10/8k/aws-support-fidelity-v1.webp",
-  "/el10/aws-health.webp": "/el10/8k/aws-health-original-v1.webp",
+  "/el10/aws-health.webp": "/el10/8k/aws-health-fidelity-v1.webp",
   "/el10/aws-resilience-hub.webp": "/el10/8k/aws-resilience-hub-original-v1.webp",
   "/el10/aws-service-control-policies.webp": "/el10/8k/aws-service-control-policies-original-v1.webp",
   "/el10/amazon-cloudwatch-synthetics.webp": "/el10/8k/amazon-cloudwatch-synthetics-original-v1.webp",
