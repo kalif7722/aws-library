@@ -272,7 +272,7 @@ export const services = [
   { name: "AWS IoT 1-Click", file: "/el10/aws-iot-1-click.webp", accent: "#14b8a6", summary: "Legacy button-triggered IoT actions service" },
   { name: "AWS Proton", file: "/el10/aws-proton.webp", accent: "#f97316", summary: "Managed platform engineering and self-service deployments" },
   { name: "Amazon CodeGuru", file: "/el10/developer-tools/codeguru.webp", accent: "#f97316", summary: "Automated code reviews and application performance profiling" },
-  { name: "AWS IoT Events", file: "/el10/IoT/iot-events.webp", accent: "#14b8a6", summary: "Detect and respond to IoT equipment and operational events" },
+  { name: "AWS IoT Events", file: "/el10/iot/iot-events.webp", accent: "#14b8a6", summary: "Detect and respond to IoT equipment and operational events" },
   { name: "Amazon Fraud Detector", file: "/el10/ai/fraud-detector.webp", accent: "#a855f7", summary: "Legacy machine-learning fraud detection service" },
   { name: "Amazon RDS Proxy", file: "/el10/database/amazon-rds-proxy.webp", accent: "#2563eb", summary: "Managed connection pooling for RDS and Aurora" },
   { name: "Amazon DynamoDB Streams", file: "/el10/database/amazon-dynamodb-streams.webp", accent: "#2563eb", summary: "Ordered item-level change records for DynamoDB" },
