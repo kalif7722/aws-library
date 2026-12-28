@@ -19,7 +19,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/well-architected.webp": "/el10/8k/well-architected-fidelity-v4.webp",
   "/el10/artifact.webp": "/el10/8k/artifact-fidelity-v3.webp",
   "/el10/license-manager.webp": "/el10/8k/license-manager-fidelity-v2.webp",
-  "/el10/resource-groups.webp": "/el10/8k/resource-groups-original-v1.webp",
+  "/el10/resource-groups.webp": "/el10/8k/resource-groups-fidelity-v3.webp",
   "/el10/aws-service-quotas.webp": "/el10/8k/aws-service-quotas-fidelity-v2.webp",
   "/el10/health-dashboard.webp": "/el10/8k/health-dashboard-original-v1.webp",
   "/el10/user-notifications.webp": "/el10/8k/user-notifications-original-v1.webp",
