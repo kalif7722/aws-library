@@ -142,7 +142,8 @@
         "Security, Identity & Compliance"
       ],
       "currentMapping": "/el10/8k/organizations-fidelity-v4.webp",
-      "status": "verified-live"
+      "status": "verified-live",
+      "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
       "index": 4,
@@ -1403,7 +1404,8 @@
       "branches": [
         "Analytics"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "pending-fidelity-QA",
+      "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
       "index": 139,
@@ -2358,7 +2360,8 @@
       "branches": [
         "Developer Tools"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "pending-fidelity-QA",
+      "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
       "index": 244,
@@ -2377,7 +2380,8 @@
       "branches": [
         "Developer Tools"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "pending-fidelity-QA",
+      "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
       "index": 246,
@@ -2387,7 +2391,8 @@
         "Security, Identity & Compliance"
       ],
       "status": "pending-fidelity-QA",
-      "sourceIssue": "Original R2 object corrupt; alternate key and GitHub source searches unsuccessful"
+      "sourceIssue": "Original R2 object corrupt; alternate key and GitHub source searches unsuccessful",
+      "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
       "index": 247,
@@ -2396,7 +2401,8 @@
       "branches": [
         "Migration & Transfer"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "pending-fidelity-QA",
+      "sourceHeaderAudit": "invalid-webp-signature"
     },
     {
       "index": 248,
@@ -2499,7 +2505,8 @@
       "branches": [
         "Internet of Things"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "pending-fidelity-QA",
+      "sourceHeaderAudit": "http-404"
     },
     {
       "index": 259,
@@ -2620,7 +2627,8 @@
         "Machine Learning & AI"
       ],
       "status": "pending-fidelity-QA",
-      "sourceIssue": "Original R2 object missing; alternate key and GitHub source searches unsuccessful"
+      "sourceIssue": "Original R2 object missing; alternate key and GitHub source searches unsuccessful",
+      "sourceHeaderAudit": "http-404"
     },
     {
       "index": 272,
@@ -3079,7 +3087,8 @@
       "branches": [
         "Compute & Containers"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "pending-fidelity-QA",
+      "sourceHeaderAudit": "http-404"
     }
   ],
   "viewerFix": {
@@ -3087,5 +3096,88 @@
     "testRun": "52303786177",
     "testsPassed": 5,
     "notes": "Pushed to main; excludes original fallback for every fidelity version and existing exclusive vector/typography upgrades. Production viewer still requires browser verification."
+  },
+  "sourceAudit": {
+    "run": "52304442296",
+    "originals": 322,
+    "validWebPHeaders": 313,
+    "original404": 3,
+    "invalidWebPHeaders": 6,
+    "originalDimensions": {
+      "2048x1152": 308,
+      "1536x1024": 5
+    },
+    "mappedWebPs": 52,
+    "mapped7680x4320": 52,
+    "fidelityLosslessHeaders": 19,
+    "exceptions": [
+      {
+        "path": "/el10/IoT/iot-events.webp",
+        "source": true,
+        "mapped": false,
+        "status": "http-404"
+      },
+      {
+        "path": "/el10/analytics/kinesis-data-streams.webp",
+        "source": true,
+        "mapped": false,
+        "http": 206,
+        "content_range": "bytes 0-63/2555915",
+        "status": "invalid-webp-signature"
+      },
+      {
+        "path": "/el10/aws-cdk.webp",
+        "source": true,
+        "mapped": false,
+        "http": 206,
+        "content_range": "bytes 0-63/600063",
+        "status": "invalid-webp-signature"
+      },
+      {
+        "path": "/el10/aws-chatbot.webp",
+        "source": true,
+        "mapped": false,
+        "status": "http-404"
+      },
+      {
+        "path": "/el10/aws-schema-conversion-tool.webp",
+        "source": true,
+        "mapped": false,
+        "http": 206,
+        "content_range": "bytes 0-63/600062",
+        "status": "invalid-webp-signature"
+      },
+      {
+        "path": "/el10/aws-sts.webp",
+        "source": true,
+        "mapped": false,
+        "http": 206,
+        "content_range": "bytes 0-63/600063",
+        "status": "invalid-webp-signature"
+      },
+      {
+        "path": "/el10/aws-tools-sdk.webp",
+        "source": true,
+        "mapped": false,
+        "http": 206,
+        "content_range": "bytes 0-63/600063",
+        "status": "invalid-webp-signature"
+      },
+      {
+        "path": "/el10/compute/amazon-ec2-auto-scaling.webp",
+        "source": true,
+        "mapped": false,
+        "status": "http-404"
+      },
+      {
+        "path": "/el10/organizations.webp",
+        "source": true,
+        "mapped": false,
+        "http": 206,
+        "content_range": "bytes 0-63/2556402",
+        "status": "invalid-webp-signature"
+      }
+    ],
+    "notes": "Header-only audit; original files with unexpected signatures require full format diagnosis. 52 current mappings include older pre-existing upgrades, not 52 fidelity-approved images."
   }
 }
