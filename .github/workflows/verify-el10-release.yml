@@ -1,4 +1,4 @@
-name: Refine Resource Groups and stage four original source comparison sets
+name: Final Resource Groups icon-fidelity review
 on:
   push:
     branches: [el10-release-verification]
@@ -25,7 +25,7 @@ jobs:
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/resource-groups.webp' -o /tmp/groups.webp
           "$IM" /tmp/groups.webp -resize 3200x1800! -depth 8 RGB:/tmp/groups.rgb
-          base="$D/resource-groups-review-v2"
+          base="$D/resource-groups-review-v3"
           node "$D/resource-groups-render.mjs" /tmp/groups.rgb "$base.svg"
           inkscape "$base.svg" --export-filename=/tmp/groups-8k.png
           "$IM" /tmp/groups-8k.png -define webp:lossless=true -quality 100 "$base.webp"
@@ -43,31 +43,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/resource-groups-review-v2*
+          git add docs/el10-qa-remote/resource-groups-review-v3*
           git diff --cached --quiet && exit 0
           git commit -m "Stage refined native 8K Resource Groups draft for source comparison"
-          git push origin HEAD:el10-release-verification
-      - name: Download and prepare original source comparison crops
-        run: |
-          set -euo pipefail
-          D=docs/el10-qa-remote
-          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          for slug in health-dashboard user-notifications account-management ram; do
-            curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$slug.webp" -o "/tmp/$slug.webp"
-            "$IM" "/tmp/$slug.webp" -resize 1600x900! -sampling-factor 4:4:4 -quality 96 "$D/$slug-source-fit.jpg"
-            for pair in 'ul +0+0' 'ur +1200+0' 'll +0+675' 'lr +1200+675'; do
-              read -r name offset <<< "$pair"
-              "$IM" "/tmp/$slug.webp" -resize 2400x1350! -crop "1200x675$offset" +repage -sampling-factor 4:4:4 -quality 97 "$D/$slug-source-$name.jpg"
-            done
-          done
-      - name: Save source comparison sets
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for slug in health-dashboard user-notifications account-management ram; do
-            git add docs/el10-qa-remote/$slug-source-*.jpg
-          done
-          git diff --cached --quiet && exit 0
-          git commit -m "Cache original comparison sets for next four EL10 services"
           git push origin HEAD:el10-release-verification
