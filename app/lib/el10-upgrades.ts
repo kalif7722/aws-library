@@ -46,7 +46,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/migration/aws-snow-family.webp": "/el10/8k/aws-snow-family-fidelity-v1.webp",
   "/el10/networking/amazon-application-recovery-controller.webp": "/el10/8k/amazon-application-recovery-controller-fidelity-v1.webp",
   "/el10/developer-tools/aws-copilot.webp": "/el10/8k/aws-copilot-fidelity-v1.webp",
-  "/el10/developer-tools/aws-app2container.webp": "/el10/8k/aws-app2container-original-v1.webp",
+  "/el10/developer-tools/aws-app2container.webp": "/el10/8k/aws-app2container-fidelity-v1.webp",
   "/el10/aws-support.webp": "/el10/8k/aws-support-original-v1.webp",
   "/el10/aws-health.webp": "/el10/8k/aws-health-original-v1.webp",
   "/el10/aws-resilience-hub.webp": "/el10/8k/aws-resilience-hub-original-v1.webp",
