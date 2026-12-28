@@ -91,12 +91,12 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSour
           candidateIndex += 1;
           openImage(candidates[candidateIndex]);
         } else {
-          setError("This visual could not be loaded. Open the original image or try again later.");
+          setError("This visual could not be loaded. Open the full-resolution image or try again later.");
         }
       });
       if (tileSource) viewer.open({tileSource});
       else openImage(source);
-    }).catch(() => { if (!disposed) setError("The zoom viewer could not start. Open the original image instead."); });
+    }).catch(() => { if (!disposed) setError("The zoom viewer could not start. Open the full-resolution image instead."); });
     return () => {
       disposed = true;
       instance.current = null;
@@ -153,7 +153,7 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSour
     <div className="aws-deepzoom-stage">
       <div className="aws-deepzoom-host" ref={host} role="region" aria-label={label + ", interactive image. Use arrow keys to pan and plus or minus to zoom."} />
       {!info && !error && <div className="aws-deepzoom-message" role="status">Loading full-resolution visual…</div>}
-      {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={fallbackSource || source} target="_blank" rel="noreferrer">Open original image</a></div>}
+      {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={fallbackSource || source} target="_blank" rel="noreferrer">Open full-resolution image</a></div>}
     </div>
     <div className="aws-deepzoom-footer"><span>Scroll to zoom · Drag to pan · Pinch on touch screens</span><span>Navigator highlights the visible area</span></div>
   </>;
