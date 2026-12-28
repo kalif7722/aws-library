@@ -1,4 +1,4 @@
-name: Management Governance corrected three-image native 8K QA render
+name: Verify three Management Governance R2 releases and render Service Quotas
 on:
   push:
     branches: [el10-release-verification]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 jobs:
-  render:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -16,56 +16,59 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Validate all renderers
-        run: |
-          for slug in well-architected artifact license-manager; do node --check "docs/el10-qa-remote/$slug-render.mjs"; done
-      - name: Install rendering tools
-        run: |
-          if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core; fi
-      - name: Native lossless batch render with inspection crops
+      - name: Verify three exact public R2 binaries and native dimensions
         run: |
           set -euo pipefail
-          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          cat > /tmp/expected.tsv <<'EOF'
+          well-architected-fidelity-v4.webp 7dda129f30de62f2658c84688e7bdc25ed56bedea6ee09a6f938a612bf922765 1865376
+          artifact-fidelity-v3.webp 18d4e13df84efefd3a04e803b801802963d2c2fdbe6364c306afce067aee9c9b 1840038
+          license-manager-fidelity-v2.webp 7c623d01abdcd79bb0c115fc220d45fa9b3c7c2935fec03f24f684a10aa9d009 1978304
+          EOF
+          while read -r slug hash bytes; do
+            for i in $(seq 1 30); do
+              if curl -fsSL --max-time 20 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/$slug" -o "/tmp/$slug" && echo "$hash  /tmp/$slug" | sha256sum -c -; then break; fi
+              sleep 10
+            done
+            echo "$hash  /tmp/$slug" | sha256sum -c -
+            python - "$slug" "$bytes" <<'PY'
+          import sys
+          from pathlib import Path
+          b=Path('/tmp/'+sys.argv[1]).read_bytes()
+          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
+          n=int.from_bytes(b[21:25],'little')
+          w=(n&16383)+1
+          h=((n>>14)&16383)+1
+          assert (w,h)==(7680,4320) and len(b)==int(sys.argv[2])
+          print(f'R2 verified {sys.argv[1]}: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
+          PY
+          done < /tmp/expected.tsv
+      - name: Validate and render Service Quotas draft for visual quality review
+        run: |
+          set -euo pipefail
           D=docs/el10-qa-remote
-          for item in 'well-architected:v4' 'artifact:v3' 'license-manager:v2'; do
-            slug=${item%:*}
-            ver=${item#*:}
-            base="$D/$slug-review-$ver"
-            curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$slug.webp" -o "/tmp/$slug.webp"
-            "$IM" "/tmp/$slug.webp" -resize 3200x1800! -depth 8 "RGB:/tmp/$slug.rgb"
-            node "$D/$slug-render.mjs" "/tmp/$slug.rgb" "$base.svg"
-            inkscape "$base.svg" --export-filename="/tmp/$slug-8k.png"
-            "$IM" "/tmp/$slug-8k.png" -define webp:lossless=true -quality 100 "$base.webp"
-            "$IM" "$base.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$base-fit.jpg"
-            case "$slug" in
-              well-architected)
-                "$IM" "$base.webp" -crop 2960x1040+3330+553 +repage -resize 1600x -quality 95 "$base-architecture.jpg"
-                "$IM" "$base.webp" -crop 4215x926+15+2515 +repage -resize 1800x -quality 95 "$base-dashboard.jpg"
-                "$IM" "$base.webp" -crop 1325x587+1030+3468 +repage -quality 95 "$base-config.jpg"
-                ;;
-              artifact)
-                "$IM" "$base.webp" -crop 2100x890+3670+640 +repage -resize 1500x -quality 95 "$base-architecture.jpg"
-                "$IM" "$base.webp" -crop 1820x840+5920+2270 +repage -resize 1500x -quality 95 "$base-dashboard.jpg"
-                "$IM" "$base.webp" -crop 2150x840+1500+2270 +repage -resize 1500x -quality 95 "$base-accounts.jpg"
-                "$IM" "$base.webp" -crop 1450x840+30+2270 +repage -resize 1400x -quality 95 "$base-lifecycle.jpg"
-                ;;
-              license-manager)
-                "$IM" "$base.webp" -crop 2350x830+5170+2330 +repage -resize 1500x -quality 95 "$base-config.jpg"
-                "$IM" "$base.webp" -crop 1710x830+5890+1460 +repage -resize 1500x -quality 95 "$base-dashboard.jpg"
-                "$IM" "$base.webp" -crop 2700x840+1800+1460 +repage -resize 1600x -quality 95 "$base-inventory.jpg"
-                "$IM" "$base.webp" -crop 1800x820+3550+600 +repage -resize 1500x -quality 95 "$base-architecture.jpg"
-                ;;
-            esac
-            file "$base.webp"
-            sha256sum "$base.webp"
-            du -b "$base.webp"
-          done
-      - name: Save lossless candidates and visual review crops to review branch only
+          node --check "$D/aws-service-quotas-render.mjs"
+          if ! command -v inkscape >/dev/null || ! command -v convert >/dev/null && ! command -v magick >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq inkscape imagemagick fonts-liberation fonts-dejavu-core; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/aws-service-quotas.webp' -o /tmp/quotas.webp
+          "$IM" /tmp/quotas.webp -resize 3200x1800! -depth 8 RGB:/tmp/quotas.rgb
+          base="$D/aws-service-quotas-review-v1"
+          node "$D/aws-service-quotas-render.mjs" /tmp/quotas.rgb "$base.svg"
+          inkscape "$base.svg" --export-filename=/tmp/quotas-8k.png
+          "$IM" /tmp/quotas-8k.png -define webp:lossless=true -quality 100 "$base.webp"
+          "$IM" "$base.webp" -resize 1600x900 -sampling-factor 4:4:4 -quality 94 "$base-fit.jpg"
+          "$IM" "$base.webp" -crop 1340x1270+6330+365 +repage -resize 1300x -quality 95 "$base-cli.jpg"
+          "$IM" "$base.webp" -crop 1350x1270+4975+365 +repage -resize 1300x -quality 95 "$base-console.jpg"
+          "$IM" "$base.webp" -crop 1220x1210+1290+1660 +repage -resize 1200x -quality 95 "$base-metrics.jpg"
+          "$IM" "$base.webp" -crop 1430x1180+3520+2900 +repage -resize 1300x -quality 95 "$base-quota-table.jpg"
+          file "$base.webp"
+          sha256sum "$base.webp"
+          du -b "$base.webp"
+      - name: Save Service Quotas review assets only
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/well-architected-review-v4* docs/el10-qa-remote/artifact-review-v3* docs/el10-qa-remote/license-manager-review-v2*
+          git add docs/el10-qa-remote/aws-service-quotas-review-v1*
           git diff --cached --quiet && exit 0
-          git commit -m "Stage three native 8K candidates for visual source fidelity QA"
+          git commit -m "Stage native 8K Service Quotas draft for source comparison"
           git push origin HEAD:el10-release-verification
