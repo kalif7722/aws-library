@@ -52,7 +52,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/aws-resilience-hub.webp": "/el10/8k/aws-resilience-hub-fidelity-v1.webp",
   "/el10/aws-service-control-policies.webp": "/el10/8k/aws-service-control-policies-fidelity-v1.webp",
   "/el10/amazon-cloudwatch-synthetics.webp": "/el10/8k/amazon-cloudwatch-synthetics-fidelity-v1.webp",
-  "/el10/aws-cloudtrail-lake.webp": "/el10/8k/aws-cloudtrail-lake-original-v1.webp",
+  "/el10/aws-cloudtrail-lake.webp": "/el10/8k/aws-cloudtrail-lake-fidelity-v1.webp",
   "/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp": "/el10/8k/aws-cost-anomaly-detection-fidelity-v2.webp",
   "/el10/savings-plans.webp": "/el10/8k/savings-plans-fidelity-v4.webp",
 };
