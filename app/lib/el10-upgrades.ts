@@ -34,7 +34,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/managed-prometheus.webp": "/el10/8k/managed-prometheus-original-v1.webp",
   "/el10/aws-opsworks.webp": "/el10/8k/aws-opsworks-original-v1.webp",
   "/el10/q-developer-chat.webp": "/el10/8k/q-developer-chat-original-v1.webp",
-  "/el10/backlog/billing-conductor.webp": "/el10/8k/billing-conductor-vector-v3.webp",
+  "/el10/backlog/billing-conductor.webp": "/el10/8k/billing-conductor-fidelity-v11.webp",
   "/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp": "/el10/8k/aws-cost-and-usage-reports-vector-v3.webp",
   "/el10/compute/amazon-ec2-image-builder.webp": "/el10/8k/amazon-ec2-image-builder-original-v1.webp",
   "/el10/aws-management-console.webp": "/el10/8k/aws-management-console-original-v1.webp",
