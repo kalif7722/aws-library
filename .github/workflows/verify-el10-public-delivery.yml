@@ -1,0 +1,62 @@
+name: Verify public EL10 delivery
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: ['.github/workflows/verify-el10-public-delivery.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check exact lossless 8K delivery and deployed map
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, re, urllib.request, struct
+          base='https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/'
+          expected={'kms':'0425e267f80c3b280644975969da78b20c03d6fe95b0b6c608a62cf31319709c',
+                    'cloudhsm':'42d5cee857ffed70d6aa1d86f405650e07dfffea952bd4df29239b31a73a962d'}
+          fail=False
+          for slug, sha in expected.items():
+              for variant in ('fidelity-v1','original-v1'):
+                  name=f'{slug}-{variant}.webp'
+                  try:
+                      with urllib.request.urlopen(base+name, timeout=20) as response:
+                          data=response.read()
+                          actual=hashlib.sha256(data).hexdigest()
+                      assert data[:4]==b'RIFF' and data[8:12]==b'WEBP'
+                      pos=12
+                      dims=None
+                      while pos+8<=len(data):
+                          tag=data[pos:pos+4]
+                          n=struct.unpack_from('<I',data,pos+4)[0]
+                          if tag==b'VP8L':
+                              assert data[pos+8]==47
+                              bits=struct.unpack_from('<I',data,pos+9)[0]
+                              dims=((bits&16383)+1,((bits>>14)&16383)+1)
+                              break
+                          pos+=8+n+(n%2)
+                      ok=actual==sha and dims==(7680,4320)
+                      print(f'{name}: bytes={len(data)} sha256={actual} lossless dimensions={dims} verified={ok}')
+                      fail|=not ok
+                  except Exception as exc:
+                      print(f'{name}: verification failed: {exc}')
+                      fail=True
+          site='https://aws-library.kalifs.workers.dev'
+          try:
+              page=urllib.request.urlopen(site+'/services',timeout=15).read().decode()
+              match=re.search(r'/assets/el10-upgrades-[^" ]+\.js',page)
+              if match:
+                  bundle=urllib.request.urlopen(site+match[0],timeout=15).read().decode()
+                  for slug in expected:
+                      mapping=f'/el10/8k/{slug}-fidelity-v1.webp'
+                      print(f'Deployed bundle maps {slug}: {mapping in bundle}')
+              else:
+                  print('No EL10 upgrade module found in public HTML.')
+          except Exception as exc:
+              print(f'Public bundle check failed: {exc}')
+          if fail: raise SystemExit(1)
+          PY
