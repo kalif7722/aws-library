@@ -1,4 +1,4 @@
-name: Audit AWS EL10 source and published image headers
+name: Diagnose EL10 original source exceptions
 on:
   push:
     branches: [el10-release-verification]
@@ -6,79 +6,33 @@ on:
 permissions:
   contents: read
 jobs:
-  audit:
+  diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
-      - name: Checkout EL10 inventory only
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-          sparse-checkout: |
-            docs/el10-fidelity-rollout-checkpoint.json
-          sparse-checkout-cone-mode: false
-      - name: Check source and mapped WebP headers
+      - name: Identify full original file types
         run: |
           python - <<'PY'
-          import collections, concurrent.futures, json, struct, time
-          import urllib.request, urllib.parse, urllib.error
-          inventory=json.load(open('docs/el10-fidelity-rollout-checkpoint.json'))
+          import urllib.request, urllib.parse, tempfile, subprocess, hashlib, pathlib
           base='https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev'
-          sources={r['source'] for r in inventory['rows']}
-          mapped={r['currentMapping'] for r in inventory['rows'] if r.get('currentMapping')}
-          def audit(path):
-              url=base+urllib.parse.quote(path,safe='/')
-              result={'path':path,'source':path in sources,'mapped':path in mapped}
-              for attempt in range(2):
-                  try:
-                      req=urllib.request.Request(url,headers={'Range':'bytes=0-63','User-Agent':'EL10-Source-Audit/1.0'})
-                      with urllib.request.urlopen(req,timeout=20) as response:
-                          data=response.read(64)
-                          result['http']=response.status
-                          result['content_range']=response.headers.get('Content-Range')
-                      if len(data)<30 or data[:4]!=b'RIFF' or data[8:12]!=b'WEBP':
-                          return dict(result,status='invalid-webp-signature')
-                      tag=data[12:16]
-                      if tag==b'VP8L' and data[20]==0x2f:
-                          bits=struct.unpack_from('<I',data,21)[0]
-                          width=(bits&0x3fff)+1
-                          height=((bits>>14)&0x3fff)+1
-                      elif tag==b'VP8X':
-                          width=int.from_bytes(data[24:27],'little')+1
-                          height=int.from_bytes(data[27:30],'little')+1
-                      elif tag==b'VP8 ' and data[23:26]==b'\x9d\x01\x2a':
-                          width=struct.unpack_from('<H',data,26)[0]&0x3fff
-                          height=struct.unpack_from('<H',data,28)[0]&0x3fff
-                      else:
-                          return dict(result,status='unrecognized-webp-header',chunk=tag.decode('ascii','replace'))
-                      return dict(result,status='valid-header',width=width,height=height,chunk=tag.decode('ascii'))
-                  except urllib.error.HTTPError as ex:
-                      if ex.code in (403,404):
-                          return dict(result,status='http-'+str(ex.code))
-                      if attempt==1:
-                          return dict(result,status='http-'+str(ex.code))
-                  except Exception as ex:
-                      if attempt==1:
-                          return dict(result,status='request-error',error=type(ex).__name__)
-                  time.sleep(1.5)
-              return dict(result,status='request-error')
-          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
-              results=list(executor.map(audit,sorted(sources|mapped)))
-          for group in ('source','mapped'):
-              entries=[r for r in results if r[group]]
-              print(group.upper(),len(entries),dict(collections.Counter(r['status'] for r in entries)),flush=True)
-              for r in entries:
-                  if r['status']!='valid-header' or group=='mapped' and (r.get('width'),r.get('height'))!=(7680,4320):
-                      print('ISSUE',json.dumps(r,ensure_ascii=False),flush=True)
-              print(group.upper(),'DIMENSIONS',dict(collections.Counter(str((r.get('width'),r.get('height'))) for r in entries if r['status']=='valid-header')),flush=True)
-          for r in results:
-              if '-fidelity-v' in r['path']:
-                  print('FIDELITY HEADER',r['path'],r['status'],r.get('chunk'),r.get('width'),r.get('height'),flush=True)
-          json.dump(results,open('el10-source-header-audit.json','w'),ensure_ascii=False,indent=2)
+          paths=['/el10/analytics/kinesis-data-streams.webp','/el10/aws-cdk.webp','/el10/aws-schema-conversion-tool.webp','/el10/aws-sts.webp','/el10/aws-tools-sdk.webp','/el10/organizations.webp']
+          with tempfile.TemporaryDirectory() as d:
+              for index,path in enumerate(paths):
+                  url=base+urllib.parse.quote(path,safe='/')
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'EL10-Source-Audit/1.0'}),timeout=40) as r: data=r.read()
+                  f=pathlib.Path(d)/f'file-{index}'
+                  f.write_bytes(data)
+                  kind=subprocess.check_output(['file','-b',str(f)],text=True).strip()
+                  print('ORIGINAL',path,'bytes',len(data),'sha256',hashlib.sha256(data).hexdigest(),'format',kind,flush=True)
           PY
-      - name: Retain audit manifest
-        uses: actions/upload-artifact@v4
-        with:
-          name: el10-source-header-audit
-          path: el10-source-header-audit.json
-          retention-days: 30
+      - name: Locate alternate source keys only
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --endpoint-url "$R2_ENDPOINT" --prefix el10/ --query 'Contents[].{Key:Key,Size:Size}' --output json | python -c 'import json,re,sys; rows=json.load(sys.stdin); print("\n".join(str(r["Size"])+" "+r["Key"] for r in rows if re.search(r"iot[-_ ]?events|kinesis[-_ ]?data[-_ ]?streams|(?:^|/)aws[-_ ]?cdk|cloud[-_ ]?development[-_ ]?kit|schema[-_ ]?conversion|(?:^|/)aws[-_ ]?sts|security[-_ ]?token|tools[-_ ]?sdk|organizations|auto[-_ ]?scaling|chatbot",r["Key"],re.I)))'
