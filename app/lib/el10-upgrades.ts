@@ -39,7 +39,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   // Verified R2 lossless WebP, 7680×4320, SHA-256 39f96487a5b0802e178ca63f256ec40c2db1e4722f392889ae63fa73804e215a.
   "/el10/backlog/billing-conductor.webp": "/el10/8k/billing-conductor-fidelity-v11.webp",
   "/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp": "/el10/8k/aws-cost-and-usage-reports-fidelity-v6.webp",
-  "/el10/compute/amazon-ec2-image-builder.webp": "/el10/8k/amazon-ec2-image-builder-original-v1.webp",
+  "/el10/compute/amazon-ec2-image-builder.webp": "/el10/8k/amazon-ec2-image-builder-fidelity-v1.webp",
   "/el10/aws-management-console.webp": "/el10/8k/aws-management-console-original-v1.webp",
   "/el10/appconfig.webp": "/el10/8k/appconfig-original-v1.webp",
   "/el10/aws-proton.webp": "/el10/8k/aws-proton-original-v1.webp",
