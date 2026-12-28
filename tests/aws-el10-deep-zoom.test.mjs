@@ -21,9 +21,12 @@ test('EL10 zoom viewer is shared across AWS, Azure, and Google Cloud', () => {
   assert.equal(lock.packages['node_modules/openseadragon'].version, '6.1.1');
 });
 
+const map = Object.fromEntries([...upgrades.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map(([, source, upgrade]) => [source, upgrade]));
+
 test('versioned upgraded images retain original path and native resolution', () => {
-  assert.match(upgrades, /"\/el10\/aws-config\.webp": "\/el10\/8k\/aws-config-vector-v3\.webp"/);
-  assert.match(page, /fallbackSource=\{typographyOnly \? assetUrl\(upgraded \?\? service\.file\) : original\}/);
+  assert.match(map['/el10/aws-config.webp'], /^\/el10\/8k\/aws-config-fidelity-v\d+\.webp$/);
+  assert.match(page, /fallbackSource=\{exclusiveUpgrade \? assetUrl\(upgraded \?\? service\.file\) : original\}/);
+  assert.match(page, /fallbackSources=\{exclusiveUpgrade \? \[\] : \[service\.file\]\}/);
   assert.match(viewer, /maxZoomPixelRatio: 1/);
   assert.match(viewer, /getContentSize\(\)/);
   assert.match(viewer, /showNavigator: true/);
@@ -33,53 +36,44 @@ test('versioned upgraded images retain original path and native resolution', () 
   assert.match(viewer, /if \(tileSource\) viewer\.open\(\{tileSource\}\)/);
 });
 
-
-test('Cloud Financial Management native vector replacements never fall back to rejected artwork', () => {
-  assert.match(page, /const typographyOnly = upgraded\?\.endsWith\("-typography-v2\.webp"\)/);
-  assert.match(page, /fallbackSources=\{typographyOnly \? \[\] : \[service\.file\]\}/);
-  assert.ok(upgrades.includes("\"/el10/compute-optimizer.webp\": \"/el10/8k/compute-optimizer-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/compute-optimizer-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/trusted-advisor.webp\": \"/el10/8k/trusted-advisor-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/trusted-advisor-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/billing-cost.webp\": \"/el10/8k/billing-cost-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/billing-cost-original-v1.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/billing-cost-typography-v2.webp"));
-  assert.ok(page.includes('upgraded?.endsWith("-vector-v3.webp")'));
-  assert.ok(upgrades.includes("\"/el10/budgets.webp\": \"/el10/8k/budgets-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/budgets-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/cost-explorer.webp\": \"/el10/8k/cost-explorer-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/cost-explorer-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/backlog/billing-conductor.webp\": \"/el10/8k/billing-conductor-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/billing-conductor-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp\": \"/el10/8k/aws-cost-and-usage-reports-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/aws-cost-and-usage-reports-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp\": \"/el10/8k/aws-cost-anomaly-detection-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/aws-cost-anomaly-detection-original-v1.webp"));
-  assert.ok(upgrades.includes("\"/el10/savings-plans.webp\": \"/el10/8k/savings-plans-vector-v3.webp\""));
-  assert.ok(!upgrades.includes("/el10/8k/savings-plans-original-v1.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/compute-optimizer-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/trusted-advisor-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/budgets-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/cost-explorer-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/billing-conductor-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/aws-cost-and-usage-reports-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/aws-cost-anomaly-detection-typography-v2.webp"));
-  assert.ok(!upgrades.includes("/el10/8k/savings-plans-typography-v2.webp"));
-});
-
-
-test('Management and Governance first five native vector assets replace older versions', () => {
-  for (const name of ["aws-config","systems-manager","audit-manager","organizations","control-tower"]) {
-    assert.ok(upgrades.includes(`"/el10/${name}.webp": "/el10/8k/${name}-vector-v3.webp"`));
-    assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v1.webp`));
-    assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v2.webp`));
+test('every fidelity version and exclusive vector replacement is the sole viewer candidate', () => {
+  const policy = page.match(/const exclusiveUpgrade = (\/.*\/)\.test\(upgraded \?\? ""\);/);
+  assert.ok(policy, 'expected explicit exclusive-upgrade matching rule');
+  const matcher = new RegExp(policy[1].slice(1, -1));
+  for (const name of ['aws-config-fidelity-v4.webp', 'billing-cost-fidelity-v7.webp', 'compute-optimizer-fidelity-v8.webp', 'resource-explorer-final-fidelity-v10.webp', 'billing-conductor-fidelity-v11.webp', 'future-fidelity-v20.webp', 'savings-plans-vector-v3.webp', 'legacy-typography-v2.webp']) {
+    assert.ok(matcher.test('/el10/8k/' + name), name);
+  }
+  assert.ok(!matcher.test('/el10/8k/artifact-original-v1.webp'));
+  assert.ok(!matcher.test(''));
+  for (const upgrade of Object.values(map).filter(path => path.includes('-fidelity-'))) {
+    assert.ok(matcher.test(upgrade), upgrade);
   }
 });
 
+test('Cloud Financial Management approved fidelity replacements retain their exact source keys', () => {
+  const approved = {
+    '/el10/compute-optimizer.webp': 'compute-optimizer',
+    '/el10/trusted-advisor.webp': 'trusted-advisor',
+    '/el10/billing-cost.webp': 'billing-cost',
+    '/el10/budgets.webp': 'budgets',
+    '/el10/cost-explorer.webp': 'cost-explorer',
+    '/el10/backlog/billing-conductor.webp': 'billing-conductor',
+    '/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp': 'aws-cost-and-usage-reports',
+  };
+  for (const [source, name] of Object.entries(approved)) {
+    assert.match(map[source], new RegExp('^/el10/8k/' + name + '-fidelity-v\\d+\\.webp$'));
+  }
+  // The two remaining services have not passed fidelity QA yet. Do not claim they have.
+  for (const [source, name] of [
+    ['/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp', 'aws-cost-anomaly-detection'],
+    ['/el10/savings-plans.webp', 'savings-plans'],
+  ]) {
+    assert.match(map[source], new RegExp('^/el10/8k/' + name + '-(?:vector-v3|fidelity-v\\d+)\\.webp$'));
+  }
+});
 
-test('Management and Governance second five native vector assets replace older versions', () => {
-  for (const name of ["cloudformation","cloudformation-stacksets","cloudtrail","service-catalog","eventbridge-final"]) {
-    assert.ok(upgrades.includes(`"/el10/${name}.webp": "/el10/8k/${name}-vector-v3.webp"`));
-    assert.ok(!upgrades.includes(`/el10/8k/${name}-original-v1.webp`));
+test('Management and Governance completed source-fidelity assets cannot regress to older versions', () => {
+  for (const name of ['aws-config','systems-manager','audit-manager','organizations','control-tower','cloudformation','cloudformation-stacksets','cloudtrail','service-catalog','eventbridge-final','resource-explorer-final','auto-scaling']) {
+    assert.match(map['/el10/' + name + '.webp'], new RegExp('^/el10/8k/' + name + '-fidelity-v\\d+\\.webp$'));
   }
 });
