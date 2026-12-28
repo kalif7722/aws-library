@@ -1,4 +1,4 @@
-name: Verify three Management Governance R2 releases and render Service Quotas
+name: Render refined Service Quotas EL10 draft
 on:
   push:
     branches: [el10-release-verification]
@@ -16,32 +16,6 @@ jobs:
           sparse-checkout: |
             .github/workflows
             docs/el10-qa-remote
-      - name: Verify three exact public R2 binaries and native dimensions
-        run: |
-          set -euo pipefail
-          cat > /tmp/expected.tsv <<'EOF'
-          well-architected-fidelity-v4.webp 7dda129f30de62f2658c84688e7bdc25ed56bedea6ee09a6f938a612bf922765 1865376
-          artifact-fidelity-v3.webp 18d4e13df84efefd3a04e803b801802963d2c2fdbe6364c306afce067aee9c9b 1840038
-          license-manager-fidelity-v2.webp 7c623d01abdcd79bb0c115fc220d45fa9b3c7c2935fec03f24f684a10aa9d009 1978304
-          EOF
-          while read -r slug hash bytes; do
-            for i in $(seq 1 30); do
-              if curl -fsSL --max-time 20 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k/$slug" -o "/tmp/$slug" && echo "$hash  /tmp/$slug" | sha256sum -c -; then break; fi
-              sleep 10
-            done
-            echo "$hash  /tmp/$slug" | sha256sum -c -
-            python - "$slug" "$bytes" <<'PY'
-          import sys
-          from pathlib import Path
-          b=Path('/tmp/'+sys.argv[1]).read_bytes()
-          assert b[:4]==b'RIFF' and b[8:16]==b'WEBPVP8L' and b[20]==47
-          n=int.from_bytes(b[21:25],'little')
-          w=(n&16383)+1
-          h=((n>>14)&16383)+1
-          assert (w,h)==(7680,4320) and len(b)==int(sys.argv[2])
-          print(f'R2 verified {sys.argv[1]}: {w}x{h}, lossless VP8L, {len(b)} bytes, byte-identical SHA256')
-          PY
-          done < /tmp/expected.tsv
       - name: Validate and render Service Quotas draft for visual quality review
         run: |
           set -euo pipefail
@@ -51,7 +25,7 @@ jobs:
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/aws-service-quotas.webp' -o /tmp/quotas.webp
           "$IM" /tmp/quotas.webp -resize 3200x1800! -depth 8 RGB:/tmp/quotas.rgb
-          base="$D/aws-service-quotas-review-v1"
+          base="$D/aws-service-quotas-review-v2"
           node "$D/aws-service-quotas-render.mjs" /tmp/quotas.rgb "$base.svg"
           inkscape "$base.svg" --export-filename=/tmp/quotas-8k.png
           "$IM" /tmp/quotas-8k.png -define webp:lossless=true -quality 100 "$base.webp"
@@ -68,7 +42,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/aws-service-quotas-review-v1*
+          git add docs/el10-qa-remote/aws-service-quotas-review-v2*
           git diff --cached --quiet && exit 0
-          git commit -m "Stage native 8K Service Quotas draft for source comparison"
+          git commit -m "Stage refined native 8K Service Quotas draft for source comparison"
           git push origin HEAD:el10-release-verification
