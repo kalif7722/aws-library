@@ -2,6 +2,7 @@
  * Compute Optimizer v8 and Resource Explorer v10 were verified against the uploaded lossless binaries.
  */
 export const el10UpgradeAssets: Record<string, string> = {
+  "/el10/kms.webp": "/el10/8k/kms-fidelity-v1.webp",
   "/el10/directory-service.webp": "/el10/8k/directory-service-fidelity-v1.webp",
   "/el10/cognito.webp": "/el10/8k/cognito-fidelity-v1.webp",
   "/el10/iam-identity-center.webp": "/el10/8k/iam-identity-center-fidelity-v1.webp",
