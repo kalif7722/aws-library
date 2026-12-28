@@ -14,7 +14,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/compute-optimizer.webp": "/el10/8k/compute-optimizer-fidelity-v8.webp",
   "/el10/eventbridge-final.webp": "/el10/8k/eventbridge-final-fidelity-v4.webp",
   "/el10/resource-explorer-final.webp": "/el10/8k/resource-explorer-final-fidelity-v10.webp",
-  "/el10/auto-scaling.webp": "/el10/8k/auto-scaling-original-v1.webp",
+  "/el10/auto-scaling.webp": "/el10/8k/auto-scaling-fidelity-v10.webp",
   "/el10/trusted-advisor.webp": "/el10/8k/trusted-advisor-vector-v3.webp",
   "/el10/well-architected.webp": "/el10/8k/well-architected-original-v1.webp",
   "/el10/artifact.webp": "/el10/8k/artifact-original-v1.webp",
