@@ -1,0 +1,68 @@
+// ACM final row: append once after panel 20 in acm-render.mjs.
+// The source reference is the original 2048×1152 ACM infographic, using 1600×900 design coordinates.
+ip(8,815,505,82,'21','RELATED SERVICES');
+const related=[
+ ['Route 53','(DNS)',P4],['CloudFront','(CDN)',P4],['ALB','(Load Balancing)',P4],
+ ['API Gateway','(API Management)',P4],['Private CA','(Hierarchy)',M],['AWS RAM','(Sharing)',R3],
+ ['CloudWatch','(Monitoring)',M],['IAM','(Access)',R3],['Systems Manager','(Ops)',M],['AWS IoT','(Secure Devices)',G3]
+];
+const relatedIconX=[20,66,117,171,223,273,316,365,413,473];
+related.forEach((a,i)=>{
+ const x=10+i*50.1,xx=x+13;
+ if(i===1||i===2){if(i===1)globe(xx,832,24,25,P4);else nodes(xx,833,24,24,P4)}
+ else {
+   rect(xx,832,24,24,a[2],3);
+   traceAt([relatedIconX[i],832,24,24],xx+1,833,22,22,a[2]);
+ }
+ ct(x+1,866,48,[a[0],a[1]],9.3,C,650,10.2);
+});
+bar(15,880,491,'Work better together to deliver secure, observable, and scalable applications.',9.4);
+ip(519,815,456,82,'22','COMMON USE CASE SCENARIOS');
+const scn=[
+ {title:'A. Secure Web Apps on ALB',labels:[['User'],['Public ALB','HTTPS'],['App']],tag:'Public CA',src:[[530,845,16,17],[580,841,22,25],[592,842,21,24]]},
+ {title:'B. Global CDN for Static Content',labels:[['User'],['CloudFront','origin'],['App']],tag:'Private CA',src:[[619,846,16,17],[618,840,23,25],[672,844,19,23]]},
+ {title:'C. API with Custom Domain',labels:[['User'],['API Gateway','custom'],['Service']],tag:'Private CA',src:[[710,845,16,17],[743,841,20,24],[775,842,20,23]]},
+ {title:'D. Internal Service-to-Service',labels:[['ECS / EKS'],['ECS / EKS','Services'],['Services']],tag:'Private CA',src:[[803,840,21,25],[839,840,20,25],[869,840,20,25]]},
+ {title:'E. Hybrid / On-Prem Access',labels:[['On-prem','connector'],['VPN /','DX'],['Direct','Connect']],tag:'Private CA',src:[[896,843,20,19],[925,841,21,23],[952,841,19,23]]}
+];
+scn.forEach((a,i)=>{
+ const x=522+i*90.2;
+ box(x,831,89,64,F,'#dde7ef');
+ ct(x+1,840,87,a.title,8.8,P4,750);
+ const centers=[x+13,x+43,x+73];
+ for(let k=0;k<3;k++){
+   const xx=centers[k]-9, yy=845;
+   if(i===0&&k===1)nodes(xx,yy,18,19,P4);
+   else if(i===1&&k===1)globe(xx,yy,18,19,P4);
+   else if(i===2&&k===1){nativeIcon(xx,yy,18,19,'config',P4)}
+   else if(i===3&&k<2){nativeIcon(xx,yy,18,19,'config',E)}
+   else if(k===0&&i<3)nativeIcon(xx,yy,18,19,'cloud',P4);
+   else if(i===4&&k===1)globe(xx,yy,18,19,P4);
+   else nativeIcon(xx,yy,18,19,'report',P4);
+   if(k<2)arrow(xx+20,854,xx+29,P4);
+   ct(centers[k]-14,874,28,a.labels[k],8.1,C,500,8.3);
+ }
+ ct(x+2,892,85,'▣  '+a.tag,9.2,G3,700);
+});
+rect(980,815,612,82,'#fff',5,P4,1.4);
+rect(980,815,612,14,P4,4);rect(980,822,612,7,P4);
+txt(985,826,600,'23.  EL10 TAKEAWAY – 6 STEPS TO CERTIFICATE SUCCESS',11.2,W,750);
+const step=[
+ ['REQUEST',['Request a certificate','(public or private)','in ACM'],P4],
+ ['VALIDATE',['Prove domain control','using DNS validation','(recommended)'],'#0066d8'],
+ ['DEPLOY',['Attach the certificate','to your AWS service','or resource'],'#064bcb'],
+ ['AUTOMATE',['Let ACM automatically','renew and redeploy','before expiry'],'#1975df'],
+ ['MONITOR',['Monitor certificate','health and expiry','dates'],G3],
+ ['GOVERN',['Apply governance,','access control, and','best practices'],G3]
+];
+step.forEach((a,i)=>{
+ const x=985+i*83;
+ circ(x+33,843,12,a[2]);ct(x+20,848,26,i+1,14.4,W,750);
+ if(i<5)arrow(x+64,843,x+80,B3);
+ ct(x+2,864,62,a[0],10.5,a[2],750);
+ ct(x+1,875,64,a[1],9.5,C,500,9.4);
+});
+box(1479,830,109,64,'#fcfaff','#d0bceb');
+ct(1481,839,105,['Secure every connection.','Automate everything.','Focus on building.'],9.4,P4,750,10);
+cert(1511,859,42,33,P4,'seal');
+fs.writeFileSync(process.argv[3],'<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 1600 900">'+p+'</svg>');
