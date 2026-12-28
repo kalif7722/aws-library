@@ -9,7 +9,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/cloudformation-stacksets.webp": "/el10/8k/cloudformation-stacksets-fidelity-v4.webp",
   "/el10/cloudtrail.webp": "/el10/8k/cloudtrail-fidelity-v4.webp",
   "/el10/service-catalog.webp": "/el10/8k/service-catalog-fidelity-v4.webp",
-  "/el10/compute-optimizer.webp": "/el10/8k/compute-optimizer-vector-v3.webp",
+  "/el10/compute-optimizer.webp": "/el10/8k/compute-optimizer-fidelity-v8.webp",
   "/el10/eventbridge-final.webp": "/el10/8k/eventbridge-final-fidelity-v4.webp",
   "/el10/resource-explorer-final.webp": "/el10/8k/resource-explorer-final-fidelity-v10.webp",
   "/el10/auto-scaling.webp": "/el10/8k/auto-scaling-original-v1.webp",
