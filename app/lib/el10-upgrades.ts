@@ -31,7 +31,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/appregistry.webp": "/el10/8k/appregistry-fidelity-v1.webp",
   "/el10/cloudwatch.webp": "/el10/8k/cloudwatch-fidelity-v2.webp",
   "/el10/console-mobile.webp": "/el10/8k/console-mobile-fidelity-v1.webp",
-  "/el10/launch-wizard.webp": "/el10/8k/launch-wizard-original-v1.webp",
+  "/el10/launch-wizard.webp": "/el10/8k/launch-wizard-fidelity-v1.webp",
   "/el10/managed-grafana.webp": "/el10/8k/managed-grafana-original-v1.webp",
   "/el10/managed-prometheus.webp": "/el10/8k/managed-prometheus-original-v1.webp",
   "/el10/aws-opsworks.webp": "/el10/8k/aws-opsworks-original-v1.webp",
