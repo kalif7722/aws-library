@@ -35,7 +35,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/managed-grafana.webp": "/el10/8k/managed-grafana-fidelity-v1.webp",
   "/el10/managed-prometheus.webp": "/el10/8k/managed-prometheus-fidelity-v1.webp",
   "/el10/aws-opsworks.webp": "/el10/8k/aws-opsworks-fidelity-v1.webp",
-  "/el10/q-developer-chat.webp": "/el10/8k/q-developer-chat-original-v1.webp",
+  "/el10/q-developer-chat.webp": "/el10/8k/q-developer-chat-fidelity-v1.webp",
   // Verified R2 lossless WebP, 7680×4320, SHA-256 39f96487a5b0802e178ca63f256ec40c2db1e4722f392889ae63fa73804e215a.
   "/el10/backlog/billing-conductor.webp": "/el10/8k/billing-conductor-fidelity-v11.webp",
   "/el10/Cloud Financial Management/aws-cost-and-usage-reports.webp": "/el10/8k/aws-cost-and-usage-reports-fidelity-v6.webp",
