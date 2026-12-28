@@ -1,4 +1,4 @@
-name: Render refined Health Dashboard and initial User Notifications fidelity drafts
+name: Verify original icon fidelity and sharpened Health and Notifications drafts
 on:
   push:
     branches: [el10-release-verification]
@@ -25,7 +25,7 @@ jobs:
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/health-dashboard.webp' -o /tmp/groups.webp
           "$IM" /tmp/groups.webp -resize 3200x1800! -depth 8 RGB:/tmp/groups.rgb
-          base="$D/health-dashboard-review-v2"
+          base="$D/health-dashboard-review-v3"
           node "$D/health-dashboard-render.mjs" /tmp/groups.rgb "$base.svg"
           inkscape "$base.svg" --export-filename=/tmp/groups-8k.png
           "$IM" /tmp/groups-8k.png -define webp:lossless=true -quality 100 "$base.webp"
@@ -35,6 +35,7 @@ jobs:
           "$IM" "$base.webp" -crop 1490x820+3430+605 +repage -resize 1350x -quality 95 "$base-architecture.jpg"
           "$IM" "$base.webp" -crop 1780x775+5880+2440 +repage -resize 1500x -quality 95 "$base-monitoring.jpg"
           "$IM" "$base.webp" -crop 1450x990+3260+1440 +repage -resize 1350x -quality 95 "$base-global-map.jpg"
+          "$IM" "$base.webp" -crop 1300x570+40+3235 +repage -resize 1260x -quality 95 "$base-integrations.jpg"
           file "$base.webp"
           sha256sum "$base.webp"
           du -b "$base.webp"
@@ -43,7 +44,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/health-dashboard-review-v2*
+          git add docs/el10-qa-remote/health-dashboard-review-v3*
           git diff --cached --quiet && exit 0
           git commit -m "Stage refined native 8K Health Dashboard draft for source comparison"
           git push origin HEAD:el10-release-verification
@@ -56,7 +57,7 @@ jobs:
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           curl -fsSL --max-time 40 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/user-notifications.webp' -o /tmp/groups.webp
           "$IM" /tmp/groups.webp -resize 3200x1800! -depth 8 RGB:/tmp/groups.rgb
-          base="$D/user-notifications-review-v1"
+          base="$D/user-notifications-review-v2"
           node "$D/user-notifications-render.mjs" /tmp/groups.rgb "$base.svg"
           inkscape "$base.svg" --export-filename=/tmp/groups-8k.png
           "$IM" /tmp/groups-8k.png -define webp:lossless=true -quality 100 "$base.webp"
@@ -74,7 +75,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/el10-qa-remote/user-notifications-review-v1*
+          git add docs/el10-qa-remote/user-notifications-review-v2*
           git diff --cached --quiet && exit 0
           git commit -m "Stage refined native 8K User Notifications draft for source comparison"
           git push origin HEAD:el10-release-verification
