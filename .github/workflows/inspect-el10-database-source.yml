@@ -1,0 +1,72 @@
+name: Inspect all Databases branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-database-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: rds
+            source: /el10/database/rds.webp
+          - service: aurora
+            source: /el10/database/aurora.webp
+          - service: aurora-dsql
+            source: /el10/database/aurora-dsql.webp
+          - service: dynamodb
+            source: /el10/database/dynamodb.webp
+          - service: documentdb
+            source: /el10/database/documentdb.webp
+          - service: elasticache
+            source: /el10/database/elasticache.webp
+          - service: amazon-memorydb
+            source: /el10/database/amazon-memorydb.webp
+          - service: keyspaces
+            source: /el10/database/keyspaces.webp
+          - service: neptune
+            source: /el10/database/neptune.webp
+          - service: neptune-analytics
+            source: /el10/database/neptune-analytics.webp
+          - service: amazon-timestream
+            source: /el10/database/amazon-timestream.webp
+          - service: dms
+            source: /el10/database/dms.webp
+          - service: amazon-rds-proxy
+            source: /el10/database/amazon-rds-proxy.webp
+          - service: amazon-dynamodb-streams
+            source: /el10/database/amazon-dynamodb-streams.webp
+          - service: amazon-dynamodb-accelerator
+            source: /el10/database/amazon-dynamodb-accelerator.webp
+          - service: amazon-aurora-serverless
+            source: /el10/database/amazon-aurora-serverless.webp
+          - service: amazon-aurora-serverless-v2
+            source: /el10/database/amazon-aurora-serverless-v2.webp
+          - service: amazon-memorydb-for-redis
+            source: /el10/database/amazon-memorydb-for-redis.webp
+    steps:
+      - name: Decode exact Databases original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
