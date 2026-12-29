@@ -1,0 +1,33 @@
+name: Inspect RDS Proxy original comparison and CLI example at native source size
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-amazon-rds-proxy-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect exact original source without altering it
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 50 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/database/amazon-rds-proxy.webp' -o original.webp
+          echo '8059ec54b1c24216ffe3ccde97bcee43f5a7f0ed735c1e8307f2554a9d09ea82  original.webp' | sha256sum -c -
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 && sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -crop 2048x195+0+934 +repage -resize 3072x292 -quality 95 footer.jpg
+          "$IM" original.webp -crop 550x185+370+934 +repage -resize 1100x370 -quality 95 document.jpg
+          "$IM" original.webp -crop 283x153+940+980 +repage -resize 1132x612 -quality 95 code.jpg
+          for name in footer document code; do
+            base64 -w 3000 "$name.jpg" | sed "s/^/EL10_${name^^}_CHUNK /"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-rds-proxy-original-inspection
+          path: |
+            original.webp
+            footer.jpg
+            document.jpg
+            code.jpg
+          retention-days: 30
