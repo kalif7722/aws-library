@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: data-lifecycle-manager-fidelity-qa
+          name: amazon-data-lifecycle-manager-fidelity-qa
           run-id: 52612827541
           github-token: ${{ github.token }}
           path: staged
@@ -29,10 +29,10 @@ jobs:
           set -euo pipefail
           test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ENDPOINT" && test -n "$R2_BUCKET"
           expected=934be8d99b9e060970588d0190da391d6473c7650360ef0362917175642fc484
-          asset=staged/data-lifecycle-manager-fidelity-v1.webp
+          asset=staged/amazon-data-lifecycle-manager-fidelity-v1.webp
           echo "$expected  $asset" | sha256sum -c -
           base=https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k
-          for name in data-lifecycle-manager-fidelity-v1.webp data-lifecycle-manager-original-v1.webp; do
+          for name in amazon-data-lifecycle-manager-fidelity-v1.webp amazon-data-lifecycle-manager-original-v1.webp; do
             status=$(curl -sSL --max-time 40 -o existing.webp -w '%{http_code}' "$base/$name")
             case "$status" in
               200) echo "$expected  existing.webp" | sha256sum -c - ;;
