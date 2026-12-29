@@ -82,6 +82,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/aws-private-certificate-authority.webp": "/el10/8k/aws-private-certificate-authority-fidelity-v1.webp",
   "/el10/backlog/signer.webp": "/el10/8k/signer-fidelity-v1.webp",
   "/el10/aws-shield-advanced.webp": "/el10/8k/aws-shield-advanced-fidelity-v1.webp",
+  "/el10/compute/ec2.webp": "/el10/8k/ec2-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
