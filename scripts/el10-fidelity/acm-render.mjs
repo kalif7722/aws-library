@@ -55,6 +55,20 @@ function route53(x,y,w,h,c=P4){p+='<g transform="translate('+x+' '+y+') scale('+
 function calendar(x,y,w,h,c=B3){p+='<g transform="translate('+x+' '+y+') scale('+w/24+' '+h/24+')">';rect(2,4,20,18,'none',2,c,1.5);path('M6 1v6 M18 1v6 M2 10h20',c,1.5);for(let a of [7,12,17])for(let b of [13,17])circ(a,b,.9,c);p+='</g>'}
 function plaincheck(x,y,w,h,c=G3){p+='<g transform="translate('+x+' '+y+') scale('+w/24+' '+h/24+')">';circ(12,12,10.6,'none',c,1.7);path('M6 12l4 4 8-9',c,1.8);p+='</g>'}
 function solid(x,y,w,h,c,kind){rect(x,y,w,h,c,4);if(kind==='cert'||kind==='seal'){p+='<g transform="translate('+(x+4)+' '+(y+4)+') scale('+((w-8)/24)+' '+((h-8)/24)+')">';rect(2,2,19,19,'none',1,W,1.4);path('M5 7h12 M5 11h9 M5 15h6',W,1.3);circ(18,17,5,c,W,1.3);path('M15.6 17l2 2 3-4',W,1.2);if(kind==='seal')path('M16 21v3l2-1 2 1v-3',W,1.2);p+='</g>'}else if(kind==='renew')renewal(x+4,y+4,w-8,h-8,W);else if(kind==='nodes'){p+='<g transform="translate('+(x+4)+' '+(y+4)+') scale('+((w-8)/24)+' '+((h-8)/24)+')">';path('M6 12L18 4 M6 12l12 8',W,1.6);[[4,12],[19,4],[19,20]].forEach(([a,b])=>circ(a,b,3,c,W,1.4));p+='</g>'}else if(kind==='cross'){circ(x+w/2,y+h/2,w*.36,'none',W,1.7);path('M'+(x+w*.35)+' '+(y+h*.35)+'l'+(w*.3)+' '+(h*.3)+' M'+(x+w*.65)+' '+(y+h*.35)+'l-'+(w*.3)+' '+(h*.3),W,1.8)}else{path('M'+(x+w*.2)+' '+(y+h*.5)+'l'+w*.2+' '+h*.18+' '+w*.4+' -'+h*.4,W,1.9);if(kind==='double')path('M'+(x+w*.2)+' '+(y+h*.76)+'l'+w*.12+' '+h*.09+' '+w*.19+' -'+h*.23,W,1.4)}}
+function svc(x,y,w,h,kind,c){p+='<g transform="translate('+x+' '+y+') scale('+w/24+' '+h/24+')">';
+if(kind==='route'){path('M3 2q4 3 9 0 5 3 9 0l-1 6 1 7q-2 5-9 7-7-2-9-7l1-7Z',c,1.3);p+='<text x="12" y="15.7" font-family="Liberation Sans" font-weight="700" font-size="9" fill="'+c+'" text-anchor="middle">53</text>'}
+else if(kind==='cloud'){path('M3 18h17c5-1 4-7 0-7-1-6-8-8-11-3-4-2-7 1-6 5-4 0-4 5 0 5Z',c,1.5);path('M7 15l4-4 3 2 3-3',c,1.2)}
+else if(kind==='event'){[[6,5],[18,5],[12,12],[5,19],[19,19]].forEach(([a,b])=>circ(a,b,3,'none',c,1.3));path('M8 7l2 3 M16 7l-2 3 M10 14l-3 3 M14 14l3 3',c,1.25)}
+else if(kind==='ram'){rect(2,2,20,20,'none',1.2,c,1.4);path('M6 8h12m-3-3 3 3-3 3 M18 16H6m3-3-3 3 3 3',c,1.3)}
+else if(kind==='iam'){rect(2,3,20,18,'none',1.3,c,1.3);circ(7,9,2.4,'none',c,1.2);path('M4 16v-2q3-3 6 0v2 M13 8h6 M13 12h6 M13 16h6',c,1.2)}
+else if(kind==='api'){rect(2,3,7,18,'none',1,c,1.3);rect(15,3,7,18,'none',1,c,1.3);path('M9 8h6 M9 16h6 M5 8v8 M18 8v8',c,1.3)}
+else if(kind==='alb'){circ(12,12,10,'none',c,1.4);[[6,13],[16,6],[17,17]].forEach(([a,b])=>circ(a,b,2.4,'none',c,1.2));path('M8 11l6-3 M8 14l7 2',c,1.3)}
+else if(kind==='front'){circ(12,12,10,'none',c,1.4);path('M12 2q-9 10 0 20 M12 2q9 10 0 20 M2 12h20 M4 6h16 M4 18h16',c,1.1)}
+else if(kind==='ecs'){rect(3,3,18,18,'none',1.5,c,1.3);path('M7 6h10v12H7Z M10 9h4v6h-4Z',c,1.2)}
+else if(kind==='ssm'){path('M3 18h17c5-1 4-7 0-7-1-6-8-8-11-3-4-2-7 1-6 5-4 0-4 5 0 5Z',c,1.4);rect(9,12,8,7,'none',1,c,1.2)}
+else if(kind==='pca'){rect(3,2,13,19,'none',1,c,1.5);circ(15,14,5,'none',c,1.25);path('M12 18v5l3-2 3 2v-5 M6 6h7 M6 10h5',c,1.2)}
+else if(kind==='iot'){path('M12 1l11 11-11 11L1 12Z M12 4v16 M4 12h16',c,1.3);circ(12,12,3,'none',c,1.4)}
+p+='</g>'}
 function traceAt(src,x,y,w,h,c,fg=W){p+='<g transform="translate('+x+' '+y+') scale('+w/src[2]+' '+h/src[3]+') translate('+(-src[0])+' '+(-src[1])+')">';sym(...src,fg,c,fg===W);p+='</g>'}
 function bar(x,y,w,t,s=11.1){rect(x,y,w,16,'#f8f6ff',4,'#ded5f0',.7);ct(x+2,y+11.5,w-4,t,s,P4,700)}
 rect(0,0,1600,900,W);rect(8,4,118,109,'#d60050',6);path('M24 17H108V94H24Z M24 29H108 M41 80h30',W,3.4);let star=[];for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?9:19;star.push((65+Math.cos(a)*r)+','+(55+Math.sin(a)*r))}path('M'+star.join('L')+'Z',W,3);circ(97,80,18,'#d60050',W,3);path('M88 79l7 7 12-14',W,3);txt(140,28,414,'AWS Certificate Manager (ACM)',31.5,C,800);txt(141,50,412,['Provision, manage, and deploy TLS certificates','for AWS services and workloads.'],17,C,500,'start',19);txt(142,92,411,['Easily provision public and private TLS certificates,','automate renewal, and deploy at scale.'],16.8,M,750,'start',18);
@@ -66,6 +80,91 @@ ip(268,123,232,207,'2','KEY CAPABILITIES');list(279,158,214,['Provision public c
 ip(507,123,191,207,'3','BEST FOR');list(515,165,177,['Securing web apps & APIs with HTTPS','Internal TLS for microservices & workloads','Multi-account, multi-Region environments','Hybrid & on-prem access with Private CA','DevOps automation & self-service teams','Reducing operational overhead & risk'],10.9,27.5,'check',G3);
 ip(705,123,426,207,'4','HIGH-LEVEL ARCHITECTURE');box(712,147,84,137,'#f9fbff','#d9e5f2');ct(714,158,80,'Request & Manage',10.7,C,750);monitor(740,167,25,21);ct(714,199,80,'Console',10.9,C);nativeIcon(741,208,23,23,'report',B3);ct(714,240,80,'CLI / SDK',10.8,C);nativeIcon(740,247,25,24,'cloud',B3);ct(714,278,80,'API / IaC',10.7,C);arrow(798,195,817,B3);
 rect(818,147,184,108,'#f8f4ff',4,P4,1.5);rect(818,147,184,20,P4,4);rect(818,158,184,9,P4);ct(821,161,178,'AWS Certificate Manager (ACM)',11.6,W,750);gear(850,173,34,32,M);circ(867,189,7,'none',M,1.4);gear(933,173,34,32,R3);circ(950,189,7,'none',R3,1.4);path('M909 172v53','#dac4ee',.8);ct(821,214,90,['Public CA','(Amazon-issued)'],10.7,C,700,12);ct(911,214,90,['Private CA','(ACM Private CA)'],10.7,C,700,12);rect(822,231,176,20,'#eee4ff',3);ct(825,244,170,'Store  •  Manage  •  Renew  •  Deploy',10.4,P4,750);
-arrow(1004,195,1023,B3);box(1025,147,99,122,'#f9fbff','#d9e5f2');ct(1027,157,95,['Deploy to AWS Services','& Resources'],10.4,C,700,11);['ALB / NLB','CloudFront','API Gateway','IoT / Other'].forEach((a,i)=>{let y=174+i*25;if(i===1)globe(1043,y,20,20,P4);else sym(1043,y,20,20,P4);body(1071,y+13,49,a,10.5)});down(910,255,275,B3);box(779,274,325,48,'#fdfcff','#dcdbea');ct(787,279,310,'Integrations & Workflows',11.6,C,750);[['Route 53','(DNS)'],['CloudWatch','(Monitoring)'],['EventBridge','(Automation)'],['IAM','(Access)']].forEach((a,i)=>{let x=785+i*80;if(i===0)route53(x,288,22,23);else if(i===1)nativeIcon(x,288,24,23,'cloud',P4);else if(i===2)nodes(x,288,24,23,P4);else nativeIcon(x,288,24,23,'report',G3);body(x+26,297,53,a,9.9,11)});
+arrow(1004,195,1023,B3);box(1025,147,99,122,'#f9fbff','#d9e5f2');ct(1027,157,95,['Deploy to AWS Services','& Resources'],10.4,C,700,11);['ALB / NLB','CloudFront','API Gateway','IoT / Other'].forEach((a,i)=>{let y=174+i*25;if(i===1)globe(1043,y,20,20,P4);else svc(1043,y,20,20,['alb','front','api','iot'][i],P4);body(1071,y+13,49,a,10.5)});down(910,255,270,B3);box(779,274,325,48,'#fdfcff','#dcdbea');ct(787,282,310,'Integrations & Workflows',11.6,C,750);[['Route 53','(DNS)'],['CloudWatch','(Monitoring)'],['EventBridge','(Automation)'],['IAM','(Access)']].forEach((a,i)=>{let x=785+i*80;if(i===0)route53(x,288,22,23);else if(i===1)nativeIcon(x,288,24,23,'cloud',P4);else if(i===2)nodes(x,288,24,23,P4);else nativeIcon(x,288,24,23,'report',G3);body(x+26,297,53,a,9.9,11)});
 ip(1137,123,216,207,'5','CORE COMPONENTS');let comps=[['Public Certificate (Amazon-issued)',['Trusted by Amazon Root CA. Used for','Internet-facing resources.'],M,'seal'],['Private Certificate (ACM Private CA)',['Issued by your Private CA for internal use.'],E,'seal'],['Private Certificate Authority (PCA)',['Own and operate the CA hierarchy.'],G3,'lock'],['Certificate',['Digital certificate with public key, subject','(SANs), validity, and signature.'],B3,'check'],['Certificate Transparency (CT)',['Public certificates are logged to CT','logs for transparency.'],B3,'magnify']];let yy=[148,185,218,249,286];comps.forEach((a,i)=>{let y=yy[i];if(i===4){circ(1161,y+13,12,'none',B3,1.8);path('M1169 '+(y+22)+'l10 10',B3,2.3);path('M1157 '+(y+8)+'l3-2 3 4-4 4',B3,1.2);circ(1159,y+19,1,B3)}else cert(1147,y,29,30,a[2],a[3]);txt(1184,y+9,163,a[0],11.2,P4,750);body(1184,y+21,163,a[1],10.6,11.3)});
 ip(1360,123,232,207,'6','INPUTS & OUTPUTS');box(1367,147,218,90,'#f8fbff','#d9e5ee');txt(1376,162,200,'INPUTS',12,S,750);list(1378,174,199,['Domain names (FQDNs)','CSR (for private certs or import)','Validation method (DNS / Email)','Certificate parameters (key algo, SANs, TTL)','Template (for Private CA)'],10.6,13.8,'dot',S);box(1367,242,218,83,'#f8fffa','#d9e5dd');txt(1376,255,200,'OUTPUTS',12,G3,750);list(1378,267,199,['Issued certificate (public or private)','Certificate ARN','Chain (intermediate certificates)','Deployment to AWS services','Renewal events & notifications'],10.2,12.8,'dot',G3);
+ip(8,337,421,158,'7','CERTIFICATE LIFECYCLE (OVERVIEW)');let lif=[['Request',['Request a public','or private cert','in ACM.'],P4,'double'],['Validate',['Prove domain','ownership','(DNS or Email).'],E,'check'],['Issued',['ACM issues the','certificate after','validation.'],G3,'seal'],['In Use',['Deploy to AWS','services and','resources.'],'#0063f6','nodes'],['Renewal',['ACM renews','automatically','before expiry.'],G3,'renew'],['Revoked/Expired',['Manually revoke','or cert expires','(if not renewed).'],R3,'cross']];lif.forEach((a,i)=>{let x=11+i*69;ct(x,373,68,a[0],11.1,C,750);solid(x+14,382,40,39,a[2],a[3]);if(i<5)arrow(x+57,403,x+73,B3);ct(x+1,435,66,a[1],10.6,C,500,11.5)});bar(17,472,404,'Public certificates auto-renew ~60 days before expiration. No downtime.',10.7);
+ip(435,337,453,158,'8','DNS VALIDATION FLOW (PUBLIC CERTIFICATE)');let dns=[['Request',['Request cert for','example.com.']],['DNS Record',['ACM creates a','CNAME record']],['Add to Route 53',['Create CNAME','record']],['Validate',['ACM validates','domain ownership']],['Issued',['Certificate','issued']]];dns.forEach((a,i)=>{let x=445+i*88;box(x,362,84,106,F,'#e3e8f0');circ(x+9,373,8,'#eee9ff');ct(x+1,377,16,i+1,11,P4,750);txt(x+19,377,64,a[0],11,P4,750);ct(x+2,393,80,a[1],10.6,C,500,11.5);if(i===0)nativeIcon(x+23,417,35,35,'user',B3);else if(i===1){solid(x+25,410,32,31,P4,'check');ct(x+1,435,82,'ACM',9.3,W,750);ct(x+1,452,82,['_abc123.example.com CNAME','_abc123.acm-validations.aws.'],8.9,C,500,10)}else if(i===2)route53(x+23,413,40,40);else if(i===3)check(x+42,431,G3,18);else cert(x+22,413,42,42,G3,'seal');if(i<4)arrow(x+80,423,x+89,B3)});bar(444,472,436,'Propagation can take up to 72 hours. Validation typically completes in minutes.',10.6);
+ip(895,337,296,158,'9','DEPLOYMENT TO AWS SERVICES');ct(902,376,77,['ACM Certificate','(ARN)'],11,P4,750,12);solid(912,398,50,48,P4,'cert');arrow(966,422,984,B3);box(984,406,53,31,F,'#d9e0ed');ct(985,419,51,['Attach to','AWS Service'],10.5,C,750,12);path('M1037 422h12v-52 M1049 422v38',B3,1.5);let ds=['Application Load Balancer','CloudFront','API Gateway (Custom Domain)','Elastic Beanstalk','App Runner / Verified Access','VPC (EC2 / Site-to-Site VPN)'];ds.forEach((v,i)=>{let y=362+i*17.1;arrow(1049,y+8,1062,B3);if(i===1)globe(1067,y,16,17,P4);else svc(1066,y,17,17,['alb','front','api','ecs','ram','iot'][i],P4);body(1089,y+11,97,v,9.9)});body(1088,469,98,'More services...',9.5);bar(902,474,282,'ACM integrates with 75+ AWS services.',10.9);
+ip(1197,337,395,158,'10','AUTOMATIC RENEWAL FLOW');let renew=[['T - 60 days','Before expiry'],['ACM renews','certificate'],['Validation','re-confirmed'],['New certificate','deployed'],['Zero downtime','seamless']];renew.forEach((a,i)=>{let x=1201+i*78;if(i===0)calendar(x+15,381,38,41,B3);else if(i===1){circ(x+35,403,20,'none',G3,2.5);renewal(x+19,387,32,32,G3)}else if(i===2)plaincheck(x+14,381,43,43,G3);else if(i===3)cert(x+14,382,43,43,G3,'seal');else shield(x+13,380,43,45,B3);if(i<4)arrow(x+59,403,x+76,B3);ct(x+1,439,75,a,11.7,C,700,12.8)});bar(1204,472,380,'ACM manages renewal and re-deploys to integrated services automatically.',10.8);
+ip(8,501,348,171,'11','PRIVATE CA RELATIONSHIP (ACM PRIVATE CA)');let priv=[['ACM Private CA','(Issues)'],['Subordinate CA','(Optional)']];priv.forEach((a,i)=>{let y=522+i*67;rect(30,y,43,45,P4,4);p+='<g transform="translate(34 '+(y+4)+') scale(1.45 1.45)">';rect(2,1,19,20,'none',1,W,1.3);circ(11,9,4,'none',W,1.2);path('M8 13v7l3-2 3 2v-7',W,1.3);p+='</g>';ct(74,y+12,74,a,10.7,C,700,12);arrow(78,y+31,151,B3);cert(158,y+8,55,34,G3,'lock');ct(153,y+49,66,'Private Certificate',10.7,G3,750);arrow(219,y+30,237,B3)});path('M51 568v20m-4-6 4 6 4-6 M51 568l-4 6 M51 568l4 6',B3,1.4);box(238,521,108,123,'#fbfbff','#dce2ec');ct(240,531,104,'Resources',10.8,C,750);['Internal ALB','EC2 Instances','ECS / EKS','On-prem / Hybrid','IoT Devices'].forEach((v,i)=>{let y=536+i*21;svc(251,y,20,21,['alb','ecs','ecs','cloud','iot'][i],P4);body(277,y+14,66,v,10.5)});bar(17,649,332,'Private certificates are trusted inside your organization.',10.5);
+ip(363,501,307,171,'12','MULTI-ACCOUNT DESIGN PATTERN');ct(368,528,297,'Centralized ACM (Recommended)',11.3,P4,750);box(403,534,228,48,'#f8fcff','#d8e2ef');ct(457,544,167,['Security / Networking Account','(Shared Services)'],10.5,C,750,11);solid(423,543,33,32,P4,'cert');cert(470,556,19,21,P4);path('M490 565h47',P4,.8);rect(542,557,24,21,G3,3);nativeIcon(545,560,18,16,'cloud',W);body(572,569,53,'Private CA',10.6);ct(461,593,108,'Share via AWS RAM',11,P4,750);path('M461 579v7h-32v12m-4-5 4 5 4-5 M569 579v7h31v12m-4-5 4 5 4-5',P4,1.5);for(let i=0;i<2;i++){let x=375+i*148;box(x,598,142,48,F,'#dce7ef');ct(x+1,610,140,['Workload Account '+['A','B'][i],'Use Certificates'],10.7,P4,700,11);nativeIcon(x+7,623,20,19,'cloud',P4);cert(x+41,624,19,18,P4,'lock');cert(x+75,624,19,18,P4,'lock');nativeIcon(x+106,623,21,19,'cloud',P4)}bar(370,650,294,'Centralize certificate management and share securely using AWS RAM.',10.4);
+ip(676,501,283,171,'13','MONITORING & VISIBILITY');box(682,520,269,60,F,'#e1e9ee');solid(695,527,36,35,P4,'cert');ct(687,573,55,'ACM',10.8,C,750);arrow(742,543,770,B3);let sx=793,sy=529;[8,15,25].forEach((v,i)=>rect(sx+i*11,sy+24-v,7,v,i===0?R3:i===1?P4:'#0b76de',1));circ(799,531,5,'none',R3,1.5);path('M808 535h25m-5-4 5 4-5 4',R3,1.5);ct(767,564,79,['CloudWatch','Metrics & Alarms'],10.6,C,750,11);arrow(849,543,876,B3);nodes(890,524,34,32,M);ct(878,564,60,['EventBridge','Events'],10.6,C,750,11);
+box(684,584,127,63,F,'#dfe6ed');txt(689,596,117,'Key Metrics',11.5,P4,750);list(690,609,115,['CertificateCount','ExpiringSoonCount','IssuedCertificateCount','RevokedCertificateCount'],9.9,10.6,'dot',C);box(815,584,137,63,F,'#dfe6ed');txt(820,596,127,'Common Alarms',11.5,P4,750);list(820,609,127,['Certificates expiring in 30 days','Certificates expiring in 7 days','Certificate renewal failed','Private CA operating status'],9.7,10.6,'dot',C);bar(683,650,269,'Receive proactive alerts and automate responses.',10.4);
+ip(965,501,627,171,'14','CONFIGURATION EXAMPLES');box(973,521,290,123,F,'#e0e8ef');bar(975,522,286,'A.   Request Public Certificate (Console)',11.2);['ACM > Certificates > Request Certificate','Add domain: app.example.com','Select DNS validation (recommended)','Add CNAME in Route 53','Wait for validation','Use certificate in supported services'].forEach((v,i)=>body(983,552+i*15,i===5?165:273,(i+1)+'.    '+v,11.1));solid(1150,613,28,28,P4,'cert');arrow(1180,626,1190,B3);route53(1193,614,26,26);arrow(1219,626,1227,B3);plaincheck(1229,613,27,27,G3);
+box(1278,521,306,123,F,'#e0e8ef');bar(1281,522,300,'B.   Request Private Certificate (CLI)',11.2);code(1288,555,288,['aws acm request-certificate \\','  --private-key-algorithm RSA_2048 \\','  --domain-name internal.example.com','  --validation-method NONE','  --certificate-authority-arn','    arn:aws:acm-pca:us-east-1:123456789012:', '    certificate-authority/0abc1234-5678... \\','  --idempotency-token mytoken123'],10.2,11.2);bar(973,650,611,'Use APIs, CLI, CloudFormation, or Terraform for automation.',10.4);
+ip(8,677,240,137,'15','SECURITY & GOVERNANCE');shield(16,704,35,41,C);list(61,704,181,['Private keys managed by AWS (not accessible)','FIPS 140-2 validated infrastructure','Resource policies & IAM for access control','Organization policies (SCPs, Tagging)','Certificate transparency for public certs','Audit via CloudTrail (API activity)','Least privilege access and separation of duties'],10.3,12.5,'check',G3);bar(17,792,224,'Security built-in at every layer.',10.6);
+ip(255,677,291,137,'16','INTEGRATIONS');let it=[['Route 53','(DNS Validation)',P4],['CloudWatch','(Monitoring)',M],['EventBridge','(Events)',R3],['AWS RAM','(Sharing)',R3],['IAM','(Access Control)',R3],['CloudFront','',P4],['API Gateway','',P4],['ALB / NLB','',P4],['ECS / EKS','',E],['Systems','Manager',M]];it.forEach((a,i)=>{let col=i%5,row=Math.floor(i/5),x=260+col*56.5,y=698+row*48;let xx=x+15;rect(xx,y,26,25,a[2],3);let srcx=[270,328,385,443,499][col],srcy=row?746:698;svc(xx+3,y+3,20,19,['route','cloud','event','ram','iam','front','api','alb','ecs','ssm'][i],W);ct(x+1,y+35,54,a[1]?[a[0],a[1]]:[a[0]],9.7,C,650,10.5)});bar(263,793,275,'Seamlessly integrates with core AWS services.',10.3);
+ip(552,677,216,137,'17','PRICING');box(557,694,100,93,F,'#e0e7ec');ct(559,704,96,['Public Certificates','(Amazon-issued)'],10.8,B3,750,11);ct(559,746,96,'$0',28,G3,750);ct(559,764,96,['No cost for public','certificates.'],10.8,C,500,12);box(659,694,103,93,F,'#e0e7ec');ct(661,703,99,['Private CA','(ACM Private CA)'],10.8,B3,750,11);ct(661,738,99,'$400',25,C,750);ct(661,750,99,['per CA / month','(prorated)','Plus usage charges for','issued certificates.'],10.2,C,500,11.2);bar(558,793,203,'You only pay for Private CA and certificate usage.',10.3);
+ip(775,677,260,137,'18','BEST PRACTICES');list(788,705,241,['Use DNS validation for automation and scale','Enable automatic renewal (default)','Centralize Private CA and share via RAM','Tag certificates for ownership & environment','Monitor expiring certificates proactively','Use least-privilege IAM and resource policies','Document certificate SKI/ARN and rotation plans'],10.6,14,'check',G3);
+ip(1041,677,281,137,'19','LIMITATIONS');['Public certs only support domain validation','Email validation is manual and not scalable','ACM Private CA is Regional (not global)','Imported certs are not auto-renewed','Some services require specific regions','CT logging applies only to public certs','Key size and algorithm restrictions apply'].forEach((v,i)=>{let y=703+i*14;path('M1063 '+(y-7)+'l7 12h-14Z',E,1.2);path('M1063 '+(y-4)+'v5',E,1.3);body(1079,y+3,234,v,10.7)});bar(1050,793,264,'Understand constraints to plan effectively.',10.5);
+ip(1327,677,265,137,'20','COMMON USE CASES');list(1344,705,241,['Secure internet-facing web apps with ALB','Global CDN with CloudFront and HTTPS','Custom domain for API Gateway','Internal microservices with Private CA','IoT device authentication','Hybrid connectivity with trusted certs','Legacy app TLS modernization'],10.6,14,'check',G3);bar(1333,793,253,'From Internet to internal—ACM has you covered.',10.3);
+// ACM final row: append once after panel 20 in acm-render.mjs.
+// The source reference is the original 2048×1152 ACM infographic, using 1600×900 design coordinates.
+ip(8,815,505,82,'21','RELATED SERVICES');
+const related=[
+ ['Route 53','(DNS)',P4],['CloudFront','(CDN)',P4],['ALB','(Load Balancing)',P4],
+ ['API Gateway','(API Management)',P4],['Private CA','(Hierarchy)',M],['AWS RAM','(Sharing)',R3],
+ ['CloudWatch','(Monitoring)',M],['IAM','(Access)',R3],['Systems Manager','(Ops)',M],['AWS IoT','(Secure Devices)',G3]
+];
+const relatedIconX=[20,66,117,171,223,273,316,365,413,473];
+related.forEach((a,i)=>{
+ const x=10+i*50.1,xx=x+13;
+ if(i===1||i===2){if(i===1)globe(xx,832,24,25,P4);else svc(xx,833,24,24,'alb',P4)}
+ else {
+   rect(xx,832,24,24,a[2],3);
+   svc(xx+3,835,18,18,['route','front','alb','api','pca','ram','cloud','iam','ssm','iot'][i],W);
+ }
+ ct(x+1,866,48,[a[0],a[1]],9.3,C,650,10.2);
+});
+bar(15,880,491,'Work better together to deliver secure, observable, and scalable applications.',9.4);
+ip(519,815,456,82,'22','COMMON USE CASE SCENARIOS');
+const scn=[
+ {title:'A. Secure Web Apps on ALB',labels:[['User'],['Public ALB','HTTPS'],['App']],tag:'Public CA',src:[[530,845,16,17],[580,841,22,25],[592,842,21,24]]},
+ {title:'B. Global CDN for Static Content',labels:[['User'],['CloudFront','origin'],['App']],tag:'Private CA',src:[[619,846,16,17],[618,840,23,25],[672,844,19,23]]},
+ {title:'C. API with Custom Domain',labels:[['User'],['API Gateway','custom'],['Service']],tag:'Private CA',src:[[710,845,16,17],[743,841,20,24],[775,842,20,23]]},
+ {title:'D. Internal Service-to-Service',labels:[['ECS / EKS'],['ECS / EKS','Services'],['Services']],tag:'Private CA',src:[[803,840,21,25],[839,840,20,25],[869,840,20,25]]},
+ {title:'E. Hybrid / On-Prem Access',labels:[['On-prem','connector'],['VPN /','DX'],['Direct','Connect']],tag:'Private CA',src:[[896,843,20,19],[925,841,21,23],[952,841,19,23]]}
+];
+scn.forEach((a,i)=>{
+ const x=522+i*90.2;
+ box(x,831,89,64,F,'#dde7ef');
+ ct(x+1,840,87,a.title,8.8,P4,750);
+ const centers=[x+13,x+43,x+73];
+ for(let k=0;k<3;k++){
+   const xx=centers[k]-9, yy=845;
+   if(i===0&&k===1)nodes(xx,yy,18,19,P4);
+   else if(i===1&&k===1)globe(xx,yy,18,19,P4);
+   else if(i===2&&k===1){nativeIcon(xx,yy,18,19,'config',P4)}
+   else if(i===3&&k<2){nativeIcon(xx,yy,18,19,'config',E)}
+   else if(k===0&&i<3)nativeIcon(xx,yy,18,19,'cloud',P4);
+   else if(i===4&&k===1)globe(xx,yy,18,19,P4);
+   else nativeIcon(xx,yy,18,19,'report',P4);
+   if(k<2)arrow(xx+19,854,xx+31,P4);
+   ct(centers[k]-14,874,28,a.labels[k],8.1,C,500,8.3);
+ }
+ ct(x+2,892,85,'▣  '+a.tag,9.2,G3,700);
+});
+rect(980,815,612,82,'#fff',5,P4,1.4);
+rect(980,815,612,14,P4,4);rect(980,822,612,7,P4);
+txt(985,826,600,'23.  EL10 TAKEAWAY – 6 STEPS TO CERTIFICATE SUCCESS',11.2,W,750);
+const step=[
+ ['REQUEST',['Request a certificate','(public or private)','in ACM'],P4],
+ ['VALIDATE',['Prove domain control','using DNS validation','(recommended)'],'#0066d8'],
+ ['DEPLOY',['Attach the certificate','to your AWS service','or resource'],'#064bcb'],
+ ['AUTOMATE',['Let ACM automatically','renew and redeploy','before expiry'],'#1975df'],
+ ['MONITOR',['Monitor certificate','health and expiry','dates'],G3],
+ ['GOVERN',['Apply governance,','access control, and','best practices'],G3]
+];
+step.forEach((a,i)=>{
+ const x=985+i*83;
+ circ(x+33,843,12,a[2]);ct(x+20,848,26,i+1,14.4,W,750);
+ if(i<5)arrow(x+64,843,x+80,B3);
+ ct(x+2,864,62,a[0],10.5,a[2],750);
+ ct(x+1,875,64,a[1],9.5,C,500,9.4);
+});
+box(1479,830,109,64,'#fcfaff','#d0bceb');
+ct(1481,839,105,['Secure every connection.','Automate everything.','Focus on building.'],9.4,P4,750,10);
+cert(1511,859,42,33,P4,'seal');
+fs.writeFileSync(process.argv[3],'<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 1600 900">'+p+'</svg>');
+
