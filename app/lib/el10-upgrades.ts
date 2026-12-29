@@ -94,6 +94,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/compute/lightsail.webp": "/el10/8k/lightsail-fidelity-v1.webp",
   "/el10/compute/ecs-anywhere.webp": "/el10/8k/ecs-anywhere-fidelity-v1.webp",
   "/el10/compute/eks-anywhere.webp": "/el10/8k/eks-anywhere-fidelity-v1.webp",
+  "/el10/compute/serverless-repository.webp": "/el10/8k/serverless-repository-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
