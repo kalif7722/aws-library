@@ -1,0 +1,56 @@
+name: Audit Compute EL10 original inventory
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-compute-originals.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read original assets without altering them
+        run: |
+          set -euo pipefail
+          mkdir originals
+          base=https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev
+          while IFS='|' read -r id path; do
+            file="originals/$id.webp"
+            status=$(curl -sSL --max-time 40 -w '%{http_code}' -o "$file" "$base$path" || true)
+            if [[ "$status" == 200 ]] && dims=$(identify -format '%wx%h' "$file" 2>/dev/null); then
+              echo "SOURCE_OK $id $dims $(sha256sum "$file" | cut -d' ' -f1) $path"
+            else
+              echo "SOURCE_UNAVAILABLE $id $status $path"
+              rm -f "$file"
+            fi
+          done <<'EOF'
+          51|/el10/compute/ec2.webp
+          52|/el10/compute/ecs.webp
+          53|/el10/compute/eks.webp
+          54|/el10/compute/ecr.webp
+          55|/el10/compute/fargate.webp
+          56|/el10/compute/lambda.webp
+          57|/el10/compute/elastic-beanstalk.webp
+          58|/el10/compute/batch.webp
+          59|/el10/compute/app-runner.webp
+          60|/el10/compute/lightsail.webp
+          61|/el10/compute/ecs-anywhere.webp
+          62|/el10/compute/eks-anywhere.webp
+          63|/el10/compute/serverless-repository.webp
+          64|/el10/compute/outposts.webp
+          65|/el10/compute/wavelength.webp
+          66|/el10/compute/local-zones.webp
+          67|/el10/compute/vmware-cloud.webp
+          207|/el10/compute/amazon-workspaces-secure-browser.webp
+          218|/el10/backlog/parallel-computing-service.webp
+          264|/el10/developer-tools/aws-codestar.webp
+          265|/el10/migration/aws-application-migration-service.webp
+          297|/el10/compute/rosa.webp
+          315|/el10/compute/amazon-eks-distro.webp
+          321|/el10/compute/amazon-ec2-auto-scaling.webp
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute-el10-originals
+          path: originals/
+          retention-days: 30
