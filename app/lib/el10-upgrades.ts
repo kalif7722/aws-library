@@ -5,7 +5,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/backlog/private-ca.webp": "/el10/8k/private-ca-fidelity-v1.webp",
   "/el10/backlog/payment-cryptography.webp": "/el10/8k/payment-cryptography-fidelity-v1.webp",
   "/el10/backlog/security-lake.webp": "/el10/8k/security-lake-fidelity-v1.webp",
-  "/el10/backlog/verified-permissions.webp": "/el10/8k/verified-permissions-fidelity-v1.webp",
+  "/el10/backlog/verified-permissions.webp": "/el10/8k/verified-permissions-fidelity-v2.webp",
   "/el10/detective.webp": "/el10/8k/detective-fidelity-v1.webp",
   "/el10/network-firewall.webp": "/el10/8k/network-firewall-fidelity-v1.webp",
   "/el10/firewall-manager.webp": "/el10/8k/firewall-manager-fidelity-v1.webp",
