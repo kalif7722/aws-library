@@ -1,0 +1,43 @@
+name: Render Signer EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-signer.yml", "el10/signer-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/backlog/signer.webp' -o original.webp
+          echo '735c5b7b4b0a830470e1d33dfbaa041ee7ae5b8cea11f4d7d7dce2cde408ee8b  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/signer-render.mjs source.rgb signer.svg
+          inkscape signer.svg --export-filename=signer.png
+          cwebp -quiet -lossless -z 6 signer.png -o signer-fidelity-v1.webp
+          sha256sum signer-fidelity-v1.webp
+          webpinfo signer-fidelity-v1.webp
+          "$IM" signer-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" signer-fidelity-v1.webp -crop 1800x900+980+1420 +repage -quality 90 closeup.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signer-fidelity-qa
+          path: |
+            signer-fidelity-v1.webp
+            signer.svg
+            preview.jpg
+            closeup.jpg
+          retention-days: 14
