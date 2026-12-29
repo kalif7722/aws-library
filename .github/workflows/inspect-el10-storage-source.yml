@@ -1,0 +1,72 @@
+name: Inspect all Storage branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-storage-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: s3
+            source: /el10/storage/s3.webp
+          - service: ebs
+            source: /el10/storage/ebs.webp
+          - service: efs
+            source: /el10/storage/efs.webp
+          - service: fsx
+            source: /el10/storage/fsx.webp
+          - service: aws-backup
+            source: /el10/storage/aws-backup.webp
+          - service: file-cache
+            source: /el10/storage/file-cache.webp
+          - service: fsx-lustre
+            source: /el10/storage/fsx-lustre.webp
+          - service: fsx-ontap
+            source: /el10/storage/fsx-ontap.webp
+          - service: fsx-openzfs
+            source: /el10/storage/fsx-openzfs.webp
+          - service: fsx-windows
+            source: /el10/storage/fsx-windows.webp
+          - service: s3-glacier
+            source: /el10/storage/s3-glacier.webp
+          - service: elastic-disaster-recovery
+            source: /el10/storage/elastic-disaster-recovery.webp
+          - service: storage-gateway
+            source: /el10/storage/storage-gateway.webp
+          - service: datasync
+            source: /el10/storage/datasync.webp
+          - service: snowball-edge
+            source: /el10/storage/snowball-edge.webp
+          - service: transfer-family
+            source: /el10/storage/transfer-family.webp
+          - service: amazon-s3-tables
+            source: /el10/storage/amazon-s3-tables.webp
+          - service: amazon-data-lifecycle-manager
+            source: /el10/storage/amazon-data-lifecycle-manager.webp
+    steps:
+      - name: Decode exact Storage original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
