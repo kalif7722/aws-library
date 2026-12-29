@@ -1,0 +1,46 @@
+name: Render Amazon EKS Distro EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-amazon-eks-distro.yml", "el10/amazon-eks-distro-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/amazon-eks-distro.webp' -o original.webp
+          echo 'ca7ef489f86799688c9dfb2fd2e138c5fee16c2b23cdf91687790740a6cb3798  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/amazon-eks-distro-render.mjs source.rgb amazon-eks-distro.svg
+          inkscape amazon-eks-distro.svg --export-filename=amazon-eks-distro.png
+          cwebp -quiet -lossless -z 6 amazon-eks-distro.png -o amazon-eks-distro-fidelity-v1.webp
+          sha256sum amazon-eks-distro-fidelity-v1.webp
+          webpinfo amazon-eks-distro-fidelity-v1.webp
+          "$IM" amazon-eks-distro-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" amazon-eks-distro-fidelity-v1.webp -crop 4150x1350+3500+435 +repage -quality 90 closeup.jpg
+          "$IM" amazon-eks-distro-fidelity-v1.webp -crop 2010x920+25+2710 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-eks-distro-fidelity-qa
+          path: |
+            amazon-eks-distro-fidelity-v1.webp
+            amazon-eks-distro.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
