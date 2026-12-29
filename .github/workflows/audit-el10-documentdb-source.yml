@@ -1,0 +1,24 @@
+name: Audit DocumentDB source variants
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/audit-el10-documentdb-source.yml"]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: List source candidates without modifying R2
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix el10/ --endpoint-url "$R2_ENDPOINT" --query "Contents[?contains(Key, 'documentdb') || contains(Key, 'document-db') || contains(Key, 'DocumentDB')].[Key,Size]" --output json
