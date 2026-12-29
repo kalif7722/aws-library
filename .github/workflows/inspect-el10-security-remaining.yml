@@ -23,7 +23,7 @@ jobs:
             slug="${path##*/}"
             if curl -fsSL --max-time 30 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$path.webp" -o "originals/$slug.webp"; then
               sha256sum "originals/$slug.webp"
-              "$IM" "originals/$slug.webp" -format 'SOURCE %f %wx%h\n' info:
+              if ! "$IM" "originals/$slug.webp" -format 'SOURCE %f %wx%h\n' info:; then echo "UNREADABLE $path"; fi
             else
               echo "MISSING $path"
             fi
