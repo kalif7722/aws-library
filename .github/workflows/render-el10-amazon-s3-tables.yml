@@ -1,0 +1,46 @@
+name: Render Amazon S3 Tables EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-amazon-s3-tables.yml", "el10/amazon-s3-tables-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/storage/amazon-s3-tables.webp' -o original.webp
+          echo 'f30208f21224491dd730ef419f359a41563fc9e916240e1e06b93c251658f890  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/amazon-s3-tables-render.mjs source.rgb amazon-s3-tables.svg
+          inkscape amazon-s3-tables.svg --export-filename=amazon-s3-tables.png
+          cwebp -quiet -lossless -z 6 amazon-s3-tables.png -o amazon-s3-tables-fidelity-v1.webp
+          sha256sum amazon-s3-tables-fidelity-v1.webp
+          webpinfo amazon-s3-tables-fidelity-v1.webp
+          "$IM" amazon-s3-tables-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" amazon-s3-tables-fidelity-v1.webp -crop 2381x1238+2798+394 +repage -quality 90 closeup.jpg
+          "$IM" amazon-s3-tables-fidelity-v1.webp -crop 2678x1027+4982+1670 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-s3-tables-fidelity-qa
+          path: |
+            amazon-s3-tables-fidelity-v1.webp
+            amazon-s3-tables.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
