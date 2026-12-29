@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {spawnSync} from 'node:child_process';
-import {traceIcon} from './source-icon-trace.mjs';
+import {traceIcon} from '../scripts/el10-fidelity/source-icon-trace.mjs';
 const raw=fs.readFileSync(process.argv[2]);
 let p='';let left=0,right=1600,localMax=Infinity;const navy='#0a2048',white='#ffffff',blue='#0874cc',green='#078d2c',purple='#6e2dc3',red='#de1f2b',orange='#f04d0a';
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;');
