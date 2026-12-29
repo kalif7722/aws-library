@@ -19,24 +19,24 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/backlog/verified-permissions.webp' -o original.webp
-          sha256sum original.webp
+          echo 'd410890f8d19eeff016069c37327847b9febfc7e418bacc1bda18619839bbd65  original.webp' | sha256sum -c -
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           "$IM" original.webp -resize 3200x1800! -alpha off -depth 8 rgb:source.rgb
           test "$(wc -c < source.rgb)" -eq 17280000
-          node el10/verified-permissions-rework-render.mjs source.rgb verified-permissions-rework.svg
+          node el10/verified-permissions-render-v2.mjs source.rgb verified-permissions-rework.svg
           inkscape verified-permissions-rework.svg --export-filename=verified-permissions-rework.png
           cwebp -quiet -lossless -z 6 verified-permissions-rework.png -o verified-permissions-fidelity-v2.webp
-          sha256sum verified-permissions-rework-fidelity-v1.webp
-          webpinfo verified-permissions-rework-fidelity-v1.webp
-          "$IM" verified-permissions-rework-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
-          "$IM" verified-permissions-rework-fidelity-v1.webp -crop 2600x1300+1530+1110 +repage -quality 90 closeup.jpg
+          sha256sum verified-permissions-fidelity-v2.webp
+          webpinfo verified-permissions-fidelity-v2.webp
+          "$IM" verified-permissions-fidelity-v2.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" verified-permissions-fidelity-v2.webp -crop 2600x1300+1530+1110 +repage -quality 90 closeup.jpg
           base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
           base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
       - uses: actions/upload-artifact@v4
         with:
           name: verified-permissions-fidelity-v2-qa
           path: |
-            verified-permissions-rework-fidelity-v1.webp
+            verified-permissions-fidelity-v2.webp
             verified-permissions-rework.svg
             preview.jpg
             closeup.jpg
