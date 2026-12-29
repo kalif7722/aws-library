@@ -1,0 +1,46 @@
+name: Render Amazon EFS EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-efs.yml", "el10/efs-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/storage/efs.webp' -o original.webp
+          echo '827261bee5a823aa26ea34903b0d29765c51db9aa14a0df62be729ffe5c892f6  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/efs-render.mjs source.rgb efs.svg
+          inkscape efs.svg --export-filename=efs.png
+          cwebp -quiet -lossless -z 6 efs.png -o efs-fidelity-v1.webp
+          sha256sum efs-fidelity-v1.webp
+          webpinfo efs-fidelity-v1.webp
+          "$IM" efs-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" efs-fidelity-v1.webp -crop 3330x1300+4291+29 +repage -quality 90 closeup.jpg
+          "$IM" efs-fidelity-v1.webp -crop 5020x465+2592+3841 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: efs-fidelity-qa
+          path: |
+            efs-fidelity-v1.webp
+            efs.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
