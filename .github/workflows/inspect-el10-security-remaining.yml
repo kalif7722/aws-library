@@ -1,0 +1,39 @@
+name: Recover remaining Security EL10 originals
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-security-remaining.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify public source inventory
+        run: |
+          set -euo pipefail
+          mkdir originals
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+          fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          for path in backlog/payment-cryptography backlog/private-ca backlog/signer backlog/iam-access-analyzer aws-sts aws-security-agent automated-forensics-orchestrator-ec2 aws-private-certificate-authority aws-shield-advanced; do
+            slug="${path##*/}"
+            if curl -fsSL --max-time 30 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$path.webp" -o "originals/$slug.webp"; then
+              sha256sum "originals/$slug.webp"
+              "$IM" "originals/$slug.webp" -format 'SOURCE %f %wx%h\n' info:
+            else
+              echo "MISSING $path"
+            fi
+          done
+          if test -f originals/payment-cryptography.webp; then
+            "$IM" originals/payment-cryptography.webp -resize 1600x900 -quality 83 preview.jpg
+            base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-el10-recovered-originals
+          path: originals/
+          retention-days: 14
