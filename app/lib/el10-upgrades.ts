@@ -132,6 +132,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/database/keyspaces.webp": "/el10/8k/keyspaces-fidelity-v1.webp",
   "/el10/database/neptune-analytics.webp": "/el10/8k/neptune-analytics-fidelity-v1.webp",
   "/el10/database/amazon-rds-proxy.webp": "/el10/8k/amazon-rds-proxy-fidelity-v1.webp",
+  "/el10/database/amazon-timestream.webp": "/el10/8k/amazon-timestream-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
