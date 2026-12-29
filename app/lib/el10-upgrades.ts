@@ -89,6 +89,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/compute/ecr.webp": "/el10/8k/ecr-fidelity-v1.webp",
   "/el10/compute/lambda.webp": "/el10/8k/lambda-fidelity-v1.webp",
   "/el10/compute/elastic-beanstalk.webp": "/el10/8k/elastic-beanstalk-fidelity-v1.webp",
+  "/el10/compute/batch.webp": "/el10/8k/batch-fidelity-v1.webp",
+  "/el10/compute/app-runner.webp": "/el10/8k/app-runner-fidelity-v1.webp",
+  "/el10/compute/lightsail.webp": "/el10/8k/lightsail-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
