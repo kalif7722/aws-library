@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install deterministic renderer
         run: |
-          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
-          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+          timeout 180 sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          timeout 240 sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
       - name: Render original fidelity at native 8K
         run: |
           set -euo pipefail
