@@ -1,0 +1,43 @@
+name: Render AWS Shield Advanced EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-aws-shield-advanced.yml", "el10/aws-shield-advanced-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/aws-shield-advanced.webp' -o original.webp
+          echo 'ecf1ade7819893fe9404a68f3ed61288dc8fb18694315ef72c4c7135d7450f96  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/aws-shield-advanced-render.mjs source.rgb aws-shield-advanced.svg
+          inkscape aws-shield-advanced.svg --export-filename=aws-shield-advanced.png
+          cwebp -quiet -lossless -z 6 aws-shield-advanced.png -o aws-shield-advanced-fidelity-v1.webp
+          sha256sum aws-shield-advanced-fidelity-v1.webp
+          webpinfo aws-shield-advanced-fidelity-v1.webp
+          "$IM" aws-shield-advanced-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" aws-shield-advanced-fidelity-v1.webp -crop 2600x1000+1190+1590 +repage -quality 90 closeup.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aws-shield-advanced-fidelity-qa
+          path: |
+            aws-shield-advanced-fidelity-v1.webp
+            aws-shield-advanced.svg
+            preview.jpg
+            closeup.jpg
+          retention-days: 14
