@@ -1,0 +1,48 @@
+name: Render Amazon ECR EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-ecr.yml", "el10/ecr-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/ecr.webp' -o original.webp
+          echo '31bf9edede10b46188558bf81c773eee4d8dc422e2e7e2303685daf814f2ce8f  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/ecr-render.mjs source.rgb ecr.svg
+          inkscape ecr.svg --export-filename=ecr.png
+          cwebp -quiet -lossless -z 6 ecr.png -o ecr-fidelity-v1.webp
+          sha256sum ecr-fidelity-v1.webp
+          webpinfo ecr-fidelity-v1.webp
+          "$IM" ecr-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" ecr-fidelity-v1.webp -crop 2800x1060+3190+440 +repage -quality 90 closeup.jpg
+          "$IM" ecr-fidelity-v1.webp -crop 1960x620+5670+3215 +repage -quality 90 code.jpg
+          "$IM" ecr-fidelity-v1.webp -crop 2120x440+40+3870 +repage -quality 94 manifest.jpg
+          base64 -w 3000 manifest.jpg | sed 's/^/EL10_MANIFEST_CHUNK /'
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ecr-fidelity-qa
+          path: |
+            ecr-fidelity-v1.webp
+            ecr.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
