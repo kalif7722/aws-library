@@ -1,0 +1,29 @@
+name: Inspect final Verified Permissions native code crop
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/verify-el10-verified-permissions-code.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-permissions-fidelity-v2-qa
+          run-id: 52569129423
+          github-token: ${{ github.token }}
+          path: staged
+      - name: Verify exact asset and inspect native code
+        run: |
+          set -euo pipefail
+          echo '65e8276723e8d902900b595ab7ad0812da4108e3ee5db47a81da2dd796505f  staged/verified-permissions-fidelity-v2.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" staged/verified-permissions-fidelity-v2.webp -crop 1500x1250+25+1110 +repage -quality 94 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-permissions-v2-native-code
+          path: code.jpg
