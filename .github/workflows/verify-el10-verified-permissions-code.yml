@@ -19,7 +19,10 @@ jobs:
       - name: Verify exact asset and inspect native code
         run: |
           set -euo pipefail
-          echo '65e8276723e8d902900b595ab7ad0812da4108e3ee5db47a81da2dd796505f  staged/verified-permissions-fidelity-v2.webp' | sha256sum -c -
+          expected=65e8276723e8d902900b595ab7ad0812da4108e8e3ee5db47a81da2dd796505f
+          actual=$(sha256sum staged/verified-permissions-fidelity-v2.webp | cut -d ' ' -f1)
+          echo "ACTUAL_HASH $actual"
+          test "$actual" = "$expected"
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           "$IM" staged/verified-permissions-fidelity-v2.webp -crop 1500x1250+25+1110 +repage -quality 94 code.jpg
           base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
