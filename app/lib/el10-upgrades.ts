@@ -140,6 +140,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/database/amazon-memorydb-for-redis.webp": "/el10/8k/amazon-memorydb-for-redis-fidelity-v1.webp",
   "/el10/database/amazon-aurora-serverless-v2.webp": "/el10/8k/amazon-aurora-serverless-v2-fidelity-v1.webp",
   "/el10/database/amazon-aurora-serverless.webp": "/el10/8k/amazon-aurora-serverless-fidelity-v1.webp",
+  "/el10/migration/aws-transform.webp": "/el10/8k/aws-transform-fidelity-v1.webp",
+  "/el10/migration/aws-application-discovery-service.webp": "/el10/8k/aws-application-discovery-service-fidelity-v1.webp",
+  "/el10/migration/migration-evaluator.webp": "/el10/8k/migration-evaluator-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
