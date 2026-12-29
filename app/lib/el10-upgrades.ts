@@ -113,6 +113,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/storage/file-cache.webp": "/el10/8k/file-cache-fidelity-v1.webp",
   "/el10/storage/fsx-lustre.webp": "/el10/8k/fsx-lustre-fidelity-v1.webp",
   "/el10/storage/fsx-ontap.webp": "/el10/8k/fsx-ontap-fidelity-v1.webp",
+  "/el10/storage/fsx-openzfs.webp": "/el10/8k/fsx-openzfs-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
