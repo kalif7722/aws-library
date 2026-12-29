@@ -122,6 +122,10 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/storage/snowball-edge.webp": "/el10/8k/snowball-edge-fidelity-v1.webp",
   "/el10/storage/amazon-s3-tables.webp": "/el10/8k/amazon-s3-tables-fidelity-v1.webp",
   "/el10/storage/amazon-data-lifecycle-manager.webp": "/el10/8k/amazon-data-lifecycle-manager-fidelity-v1.webp",
+  "/el10/storage/transfer-family.webp": "/el10/8k/transfer-family-fidelity-v1.webp",
+  "/el10/database/rds.webp": "/el10/8k/rds-fidelity-v1.webp",
+  "/el10/database/aurora.webp": "/el10/8k/aurora-fidelity-v1.webp",
+  "/el10/database/dms.webp": "/el10/8k/dms-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
