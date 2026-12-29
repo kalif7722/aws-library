@@ -1,0 +1,43 @@
+name: Render Automated Forensics Orchestrator EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-automated-forensics-orchestrator-ec2.yml", "el10/automated-forensics-orchestrator-ec2-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/automated-forensics-orchestrator-ec2.webp' -o original.webp
+          echo '81dd6f7c01ec191f5d9bac3a32afcbe7d473dfb4c02f2100d69445a830fac4b1  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/automated-forensics-orchestrator-ec2-render.mjs source.rgb automated-forensics-orchestrator-ec2.svg
+          inkscape automated-forensics-orchestrator-ec2.svg --export-filename=automated-forensics-orchestrator-ec2.png
+          cwebp -quiet -lossless -z 6 automated-forensics-orchestrator-ec2.png -o automated-forensics-orchestrator-ec2-fidelity-v1.webp
+          sha256sum automated-forensics-orchestrator-ec2-fidelity-v1.webp
+          webpinfo automated-forensics-orchestrator-ec2-fidelity-v1.webp
+          "$IM" automated-forensics-orchestrator-ec2-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" automated-forensics-orchestrator-ec2-fidelity-v1.webp -crop 2820x1100+4700+580 +repage -quality 90 closeup.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: automated-forensics-orchestrator-ec2-fidelity-qa
+          path: |
+            automated-forensics-orchestrator-ec2-fidelity-v1.webp
+            automated-forensics-orchestrator-ec2.svg
+            preview.jpg
+            closeup.jpg
+          retention-days: 14
