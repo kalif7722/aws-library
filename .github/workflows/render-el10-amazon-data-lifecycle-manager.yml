@@ -1,0 +1,46 @@
+name: Render Amazon Data Lifecycle Manager EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-amazon-data-lifecycle-manager.yml", "el10/amazon-data-lifecycle-manager-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/storage/amazon-data-lifecycle-manager.webp' -o original.webp
+          echo '026b56c74a4cb585dbc898b4ceff1a627c27e3a1fc25eec9f9fe37cada08e655  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/amazon-data-lifecycle-manager-render.mjs source.rgb amazon-data-lifecycle-manager.svg
+          inkscape amazon-data-lifecycle-manager.svg --export-filename=amazon-data-lifecycle-manager.png
+          cwebp -quiet -lossless -z 6 amazon-data-lifecycle-manager.png -o amazon-data-lifecycle-manager-fidelity-v1.webp
+          sha256sum amazon-data-lifecycle-manager-fidelity-v1.webp
+          webpinfo amazon-data-lifecycle-manager-fidelity-v1.webp
+          "$IM" amazon-data-lifecycle-manager-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" amazon-data-lifecycle-manager-fidelity-v1.webp -crop 2323x1498+3432+384 +repage -quality 90 closeup.jpg
+          "$IM" amazon-data-lifecycle-manager-fidelity-v1.webp -crop 3264x1152+1449+1910 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-data-lifecycle-manager-fidelity-qa
+          path: |
+            amazon-data-lifecycle-manager-fidelity-v1.webp
+            amazon-data-lifecycle-manager.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
