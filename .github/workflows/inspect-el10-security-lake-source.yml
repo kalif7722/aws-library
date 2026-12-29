@@ -1,0 +1,25 @@
+name: Inspect Security Lake EL10 source
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-security-lake-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Recover and inspect public source infographic
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 30 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/backlog/security-lake.webp' -o original.webp
+          sha256sum original.webp
+          if command -v magick >/dev/null; then
+            magick identify original.webp
+            magick original.webp -resize 1600x900 -quality 83 preview.jpg
+          else
+            identify original.webp
+            convert original.webp -resize 1600x900 -quality 83 preview.jpg
+          fi
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
