@@ -120,6 +120,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/storage/storage-gateway.webp": "/el10/8k/storage-gateway-fidelity-v1.webp",
   "/el10/storage/datasync.webp": "/el10/8k/datasync-fidelity-v1.webp",
   "/el10/storage/snowball-edge.webp": "/el10/8k/snowball-edge-fidelity-v1.webp",
+  "/el10/storage/amazon-s3-tables.webp": "/el10/8k/amazon-s3-tables-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
