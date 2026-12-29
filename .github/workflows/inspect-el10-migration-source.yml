@@ -1,0 +1,48 @@
+name: Inspect all Migration and Transfer branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-migration-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: aws-transform
+            source: /el10/migration/aws-transform.webp
+          - service: transform-mgn
+            source: /el10/migration/transform-mgn.webp
+          - service: migration-hub
+            source: /el10/migration/migration-hub.webp
+          - service: aws-application-discovery-service
+            source: /el10/migration/aws-application-discovery-service.webp
+          - service: aws-schema-conversion-tool
+            source: /el10/aws-schema-conversion-tool.webp
+          - service: migration-evaluator
+            source: /el10/migration/migration-evaluator.webp
+    steps:
+      - name: Decode exact Migration and Transfer original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
