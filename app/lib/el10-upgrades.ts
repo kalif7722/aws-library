@@ -76,6 +76,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/aws-cloudtrail-lake.webp": "/el10/8k/aws-cloudtrail-lake-fidelity-v1.webp",
   "/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp": "/el10/8k/aws-cost-anomaly-detection-fidelity-v2.webp",
   "/el10/savings-plans.webp": "/el10/8k/savings-plans-fidelity-v4.webp",
+  "/el10/aws-security-agent.webp": "/el10/8k/aws-security-agent-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
