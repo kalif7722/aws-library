@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "sourceCommit": "f60d501ba04942cd3823cd030054bc3797b103c2",
-  "status": "92/322 native production verified; 2 more public 8K lossless assets (Outposts and Wavelength) mapped, deployment and viewer confirmation pending. Compute 14/25 live confirmed with 2 mapped pending, 4 refining. Remaining original sources recovered except EC2 Auto Scaling.",
+  "status": "94/322 original EL10 images verified live at 100% zoom; Compute & Containers 16/25 verified. Outposts and Wavelength confirmed live. WorkSpaces Secure Browser approved and publishing; Local Zones, VMware, PCS and CodeStar under native fidelity QA.",
   "source": "app/services/page.tsx and app/lib/el10-upgrades.ts, prior native viewer confirmations",
   "branchCounts": [
     {
@@ -25,8 +25,8 @@
     {
       "branch": "Compute & Containers",
       "images": 25,
-      "verifiedLive": 14,
-      "verifiedR2ViewerPending": 2
+      "verifiedLive": 16,
+      "verifiedR2ViewerPending": 0
     },
     {
       "branch": "Storage",
@@ -1207,19 +1207,20 @@
       "branches": [
         "Compute & Containers"
       ],
-      "status": "verified-R2-viewer-pending",
+      "status": "verified-live",
       "sourceAudit": "Exact original verified 2048×1152 via action 52580451743; source preview and artifact recovered.",
       "sourceSha256": "33d12c69d12d415996dc8d61d6b189436d59dcf6893d003abac5aee02b3f7307",
       "sourceInspectionRun": "52580451743",
       "renderSourceCommit": "196df4a554298c0d823153bcc4a4ffaa28601a7e",
       "renderQaRun": "52588784637",
-      "qa": "Fit and native architecture reviewed; released public VP8L 7680×4320 SHA verified, native production viewer awaiting deployment.",
+      "qa": "Fit and native architecture reviewed; public lossless 7680×4320 same SHA and production OpenSeadragon 1:1 100% confirmed.",
       "latestRefinedCommit": "dd5aba1d663d8ec4c9b734176eb6b2bda0addae5",
       "latestRefinedRenderRun": "52587671615",
       "asset": "/el10/8k/outposts-fidelity-v1.webp",
       "sha256": "bd8e996a53b68767c878b7f1b9914fbed204572fd6193d0d8e45d60a33f13726",
       "publishRun": "52589488799",
-      "mappingCommit": "b826c73651ad371f5b2f2ba1c84440ecfb60d737"
+      "mappingCommit": "b826c73651ad371f5b2f2ba1c84440ecfb60d737",
+      "viewerRun": "52590254569"
     },
     {
       "index": 65,
@@ -1228,7 +1229,7 @@
       "branches": [
         "Compute & Containers"
       ],
-      "status": "verified-R2-viewer-pending",
+      "status": "verified-live",
       "sourceAudit": "Exact original verified 2048×1152 via action 52580451743; source preview and artifact recovered.",
       "sourceSha256": "7ce95989910e4915c19b37a69b1be0477dbfb7adef0d2c48641f6ffbeeab7acb",
       "sourceInspectionRun": "52580451743",
@@ -1236,11 +1237,12 @@
       "renderQaRun": "52588515720",
       "latestRefinedCommit": "771d7af602570d89983033d856ac666e36bbee7f",
       "latestRefinedRenderRun": "52588515720",
-      "qa": "Fit and native architecture reviewed; released public VP8L 7680×4320 SHA verified, native production viewer awaiting deployment.",
+      "qa": "Fit and native architecture reviewed; public lossless 7680×4320 same SHA and production OpenSeadragon 1:1 100% confirmed.",
       "asset": "/el10/8k/wavelength-fidelity-v1.webp",
       "sha256": "53d4b1826a74a1e957e76653dd1720b6561238d5d34af5f05bb413196269ed02",
       "publishRun": "52589492660",
-      "mappingCommit": "b826c73651ad371f5b2f2ba1c84440ecfb60d737"
+      "mappingCommit": "b826c73651ad371f5b2f2ba1c84440ecfb60d737",
+      "viewerRun": "52590254569"
     },
     {
       "index": 66,
@@ -1253,9 +1255,9 @@
       "sourceAudit": "Recovered and decoded exact original via 52563796712, 2048x1152",
       "sourceSha256": "cf4bec0e03a4eeb3fa1c1edf0d8ef9c5221843bd1b1ded5309e509b2e5dd013d",
       "sourceInspectionRun": "52584928111",
-      "latestRefinedCommit": "4534440708d6f9a9ee572f514090d5da4373ba0c",
-      "latestRefinedRenderRun": "52588373605",
-      "qa": "Native architecture checked; repeated chips, ENI and S3 rebuilt consistently, rerender pending."
+      "latestRefinedCommit": "daa256d3624bd156fde9c990120ca3fc2af7edee",
+      "latestRefinedRenderRun": "52590199593",
+      "qa": "Corrected missing outer ENI stroke after fit preview; native render pending."
     },
     {
       "index": 67,
@@ -1268,9 +1270,9 @@
       "sourceAudit": "Recovered and decoded exact original via 52563796712, 2048x1152",
       "sourceSha256": "f296b7318d5c11f4fa549ee24a91070cc74e5ac3783043728a57735f8343e7dd",
       "sourceInspectionRun": "52584928111",
-      "latestRefinedCommit": "5dd4dc8480b168c528261facaec3bac6d7185e4d",
-      "latestRefinedRenderRun": "52589630024",
-      "qa": "Native architectural artwork, bottom section overlap and VM/NSX icons corrected, QA pending."
+      "latestRefinedCommit": "244c72d97c115b9307aff57577a8d5e4f660ea24",
+      "latestRefinedRenderRun": "52590412184",
+      "qa": "Reinstated missing bottom troubleshooting gauge and storage icons; corrected bottom text clearance."
     },
     {
       "index": 68,
@@ -2541,13 +2543,14 @@
         "Compute & Containers",
         "Other Services"
       ],
-      "status": "source-fidelity-rework-awaiting-render-QA",
+      "status": "source-fidelity-QA-passed-awaiting-public-verification",
       "sourceAudit": "Recovered and decoded exact original via 52563796712, 2048x1152",
       "sourceSha256": "c7b10ccb3094b8ee6e2f20076e295445b1a23a6932854ea7da355bb0fd1ff426",
       "sourceInspectionRun": "52584928111",
       "latestRefinedCommit": "2f28ad35c497f0576cf9a80361197aaa2dd73dbe",
       "latestRefinedRenderRun": "52589982121",
-      "qa": "Fit source comparison found CLI clipping and a degraded call-center icon, repaired before rerender."
+      "qa": "Fit and native CLI text confirmed crisp, no clipping; exact QA hash queued for publication.",
+      "sha256": "4b0eea0a4bb28d87440501eff8d90f86233b186d00cb5e72e3443639dd453d77"
     },
     {
       "index": 208,
@@ -2662,9 +2665,9 @@
       "sourceAudit": "Exact original source SHA256 confirmed, decoded 2048×1152 and fit preview recovered.",
       "sourceSha256": "a7ce60f919d565af82aae5d66281ba02752709d524a9b32604899b9671d6d413",
       "sourceInspectionRun": "52587008693",
-      "latestRefinedCommit": "f3c283bdcb974eec15268cb5dc64ac0322bd1746",
+      "latestRefinedCommit": "379c2ad79cf9da77a90d4fc32d3ad8e4362d1e7d",
       "latestRefinedRenderRun": "52590099140",
-      "qa": "24-panel reconstruction, source heatmap, Slurm nodes, charts. First fit reviewed, missing lock, bulb, CloudWatch and journey icons corrected."
+      "qa": "Refined badge clearance and native cloud magnifier and globe outlines after fit preview; rerender pending."
     },
     {
       "index": 219,
@@ -3248,10 +3251,13 @@
         "Compute & Containers",
         "Developer Tools"
       ],
-      "status": "pending-fidelity-QA",
+      "status": "source-fidelity-rework-awaiting-render-QA",
       "sourceAudit": "Exact original source SHA256 confirmed, decoded 2048×1152 and fit preview recovered.",
       "sourceSha256": "a066c7c59c28c733e3b22a70045781ca7d51ac2149ed715a92ef7888c9c55f92",
-      "sourceInspectionRun": "52587008693"
+      "sourceInspectionRun": "52587008693",
+      "latestRefinedCommit": "a269ba25314dc87e7d97b5186dbafa9626eab7f3",
+      "latestRefinedRenderRun": "52590819012",
+      "qa": "Original 18 panels, template logos and migration guidance reconstructed; staging native QA."
     },
     {
       "index": 265,
