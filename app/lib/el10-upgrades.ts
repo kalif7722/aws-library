@@ -4,7 +4,7 @@
 export const el10UpgradeAssets: Record<string, string> = {
   "/el10/backlog/private-ca.webp": "/el10/8k/private-ca-fidelity-v1.webp",
   "/el10/backlog/payment-cryptography.webp": "/el10/8k/payment-cryptography-fidelity-v1.webp",
-  "/el10/backlog/security-lake.webp": "/el10/8k/security-lake-fidelity-v1.webp",
+  "/el10/backlog/security-lake.webp": "/el10/8k/security-lake-fidelity-v2.webp",
   "/el10/backlog/verified-permissions.webp": "/el10/8k/verified-permissions-fidelity-v2.webp",
   "/el10/detective.webp": "/el10/8k/detective-fidelity-v1.webp",
   "/el10/network-firewall.webp": "/el10/8k/network-firewall-fidelity-v1.webp",
@@ -83,6 +83,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/backlog/signer.webp": "/el10/8k/signer-fidelity-v1.webp",
   "/el10/aws-shield-advanced.webp": "/el10/8k/aws-shield-advanced-fidelity-v1.webp",
   "/el10/compute/ec2.webp": "/el10/8k/ec2-fidelity-v1.webp",
+  "/el10/compute/eks.webp": "/el10/8k/eks-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
