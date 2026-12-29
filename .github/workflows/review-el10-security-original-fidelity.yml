@@ -1,0 +1,66 @@
+name: Re-audit original Security EL10 visuals
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/review-el10-security-original-fidelity.yml"]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - name: "AWS Firewall Manager"
+            id: "48"
+            source: "/el10/firewall-manager.webp"
+            upgrade: "/el10/8k/firewall-manager-fidelity-v1.webp"
+          - name: "AWS Network Firewall"
+            id: "49"
+            source: "/el10/network-firewall.webp"
+            upgrade: "/el10/8k/network-firewall-fidelity-v1.webp"
+          - name: "Amazon Detective"
+            id: "50"
+            source: "/el10/detective.webp"
+            upgrade: "/el10/8k/detective-fidelity-v1.webp"
+          - name: "Amazon Verified Permissions"
+            id: "219"
+            source: "/el10/backlog/verified-permissions.webp"
+            upgrade: "/el10/8k/verified-permissions-fidelity-v1.webp"
+          - name: "Amazon Security Lake"
+            id: "220"
+            source: "/el10/backlog/security-lake.webp"
+            upgrade: "/el10/8k/security-lake-fidelity-v1.webp"
+          - name: "AWS Payment Cryptography"
+            id: "221"
+            source: "/el10/backlog/payment-cryptography.webp"
+            upgrade: "/el10/8k/payment-cryptography-fidelity-v1.webp"
+          - name: "AWS Private CA"
+            id: "222"
+            source: "/el10/backlog/private-ca.webp"
+            upgrade: "/el10/8k/private-ca-fidelity-v1.webp"
+    steps:
+      - name: Compare original and current mapped artwork at equal display size
+        env:
+          SOURCE: ${{ matrix.source }}
+          UPGRADE: ${{ matrix.upgrade }}
+          ID: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          base=https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev
+          curl -fsSL "$base$SOURCE" -o original.webp
+          curl -fsSL "$base$UPGRADE" -o upgraded.webp
+          identify original.webp upgraded.webp
+          convert original.webp -resize 1600x900! -quality 91 original.jpg
+          convert upgraded.webp -resize 1600x900! -quality 91 upgraded.jpg
+          for kind in original upgraded; do
+            base64 -w 1200 "$kind.jpg" | sed "s/^/EL10_COMPARE_${kind}_CHUNK /"
+          done
+          convert original.jpg upgraded.jpg -append -quality 90 "$ID-compare.jpg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-el10-comparison-${{ matrix.id }}
+          path: "*.jpg"
+          retention-days: 14
