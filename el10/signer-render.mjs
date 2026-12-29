@@ -97,3 +97,5 @@ pn(10,810,790,84,23,'Example: Sign and Deploy a Lambda Function',14);let ex=[['L
 pn(808,810,701,84,24,'Your Journey with AWS Signer',14);let journey=[['Understand','the basics'],['Set up signing','profiles'],['Integrate within','your pipeline'],['Deploy and','use'],['Monitor and audit']];let icons=[[[850,835,26,30],pur],[[954,835,30,29],blue],[[1063,835,28,29],green],[[1173,835,30,28],orange],[[1288,835,30,29],pur]];icons.forEach(([b,c],i)=>{trace(b,c);if(i<4)arrow(886+i*109,850,944+i*109);let x=813+i*109;ct(x+2,876,19,String(i+1),11,750);txt(x+26,876,81,journey[i],10.5,400,navy,12)});
 arrow(1325,850,1404);trace([1423,835,31,30],navy);ct(1396,877,100,['A more trusted','software future'],11.1,750,navy,12);sec=0;txt(1525,828,66,['Sign.','Verify.','Build trust.','Go further.'],12.7,400,navy,17);
 fs.writeFileSync(process.argv[3],'<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 1600 900">'+finalText()+'</svg>');
+
+// Retry identical final render after runner cancellation.
