@@ -1,0 +1,43 @@
+name: Render AWS Security Agent EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-aws-security-agent.yml", "el10/aws-security-agent-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/aws-security-agent.webp' -o original.webp
+          echo 'e2bd5c260ae0e164ac273072ae5efb977accb2d7309328761d42ae8c44e069f1  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/aws-security-agent-render.mjs source.rgb aws-security-agent.svg
+          inkscape aws-security-agent.svg --export-filename=aws-security-agent.png
+          cwebp -quiet -lossless -z 6 aws-security-agent.png -o aws-security-agent-fidelity-v1.webp
+          sha256sum aws-security-agent-fidelity-v1.webp
+          webpinfo aws-security-agent-fidelity-v1.webp
+          "$IM" aws-security-agent-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" aws-security-agent-fidelity-v1.webp -crop 2800x1200+1390+1560 +repage -quality 90 closeup.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aws-security-agent-fidelity-qa
+          path: |
+            aws-security-agent-fidelity-v1.webp
+            aws-security-agent.svg
+            preview.jpg
+            closeup.jpg
+          retention-days: 14
