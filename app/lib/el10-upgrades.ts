@@ -108,6 +108,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/storage/s3.webp": "/el10/8k/s3-fidelity-v1.webp",
   "/el10/storage/ebs.webp": "/el10/8k/ebs-fidelity-v1.webp",
   "/el10/storage/efs.webp": "/el10/8k/efs-fidelity-v1.webp",
+  "/el10/storage/fsx.webp": "/el10/8k/fsx-fidelity-v1.webp",
+  "/el10/storage/aws-backup.webp": "/el10/8k/aws-backup-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
