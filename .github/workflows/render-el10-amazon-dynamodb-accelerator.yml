@@ -1,0 +1,46 @@
+name: Render Amazon DynamoDB Accelerator EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-amazon-dynamodb-accelerator.yml", "el10/amazon-dynamodb-accelerator-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/database/amazon-dynamodb-accelerator.webp' -o original.webp
+          echo 'db9feea5a2cb7c83ee1d9e2104a8c21c87a241256a6264c2fc6fdacde261a202  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/amazon-dynamodb-accelerator-render.mjs source.rgb amazon-dynamodb-accelerator.svg
+          inkscape amazon-dynamodb-accelerator.svg --export-filename=amazon-dynamodb-accelerator.png
+          cwebp -quiet -lossless -z 6 amazon-dynamodb-accelerator.png -o amazon-dynamodb-accelerator-fidelity-v1.webp
+          sha256sum amazon-dynamodb-accelerator-fidelity-v1.webp
+          webpinfo amazon-dynamodb-accelerator-fidelity-v1.webp
+          "$IM" amazon-dynamodb-accelerator-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" amazon-dynamodb-accelerator-fidelity-v1.webp -crop 4080x1080+1680+365 +repage -quality 90 closeup.jpg
+          "$IM" amazon-dynamodb-accelerator-fidelity-v1.webp -crop 5040x940+2620+3260 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-dynamodb-accelerator-fidelity-qa
+          path: |
+            amazon-dynamodb-accelerator-fidelity-v1.webp
+            amazon-dynamodb-accelerator.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
