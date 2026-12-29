@@ -1,0 +1,40 @@
+name: Check alternate STS original asset keys
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-sts-alternate-assets.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Search likely alternate public original keys without modifying assets
+        run: |
+          set -euo pipefail
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+          fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          mkdir -p recovered
+          base=https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10
+          for path in sts.webp backlog/sts.webp backlog/aws-sts.webp aws-security-token-service.webp backlog/aws-security-token-service.webp 4k/aws-sts-v1.webp 8k/aws-sts-original-v1.webp; do
+            dest="recovered/${path//\//_}"
+            code=$(curl -sSL --max-time 20 -o "$dest" -w '%{http_code}' "$base/$path")
+            echo "CANDIDATE $path $code"
+            if [ "$code" = 200 ] && "$IM" "$dest" -format 'VALID %f %wx%h\n' info:; then
+              sha256sum "$dest"
+              "$IM" "$dest" -resize 1600x900 -quality 83 preview.jpg
+              base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+              break
+            fi
+            rm -f "$dest"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sts-alternate-source-recovery
+          path: recovered/
+          if-no-files-found: warn
+          retention-days: 14
