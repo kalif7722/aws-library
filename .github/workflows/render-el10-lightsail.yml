@@ -1,0 +1,46 @@
+name: Render Amazon Lightsail EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-lightsail.yml", "el10/lightsail-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/lightsail.webp' -o original.webp
+          echo '3de826268d38982ecb8aaf31acf8cb60f14a23d1116a37f90663240071d1c797  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/lightsail-render.mjs source.rgb lightsail.svg
+          inkscape lightsail.svg --export-filename=lightsail.png
+          cwebp -quiet -lossless -z 6 lightsail.png -o lightsail-fidelity-v1.webp
+          sha256sum lightsail-fidelity-v1.webp
+          webpinfo lightsail-fidelity-v1.webp
+          "$IM" lightsail-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" lightsail-fidelity-v1.webp -crop 3024x1520+1536+730 +repage -quality 90 closeup.jpg
+          "$IM" lightsail-fidelity-v1.webp -crop 5900x630+40+3460 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lightsail-fidelity-qa
+          path: |
+            lightsail-fidelity-v1.webp
+            lightsail.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
