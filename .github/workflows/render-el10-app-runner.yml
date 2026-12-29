@@ -1,0 +1,46 @@
+name: Render AWS App Runner EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-app-runner.yml", "el10/app-runner-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/app-runner.webp' -o original.webp
+          echo '193eb40647cf2fc2bf79248e8dabb2680cf5fd06e8c6037a2cde6ae9209d5f74  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/app-runner-render.mjs source.rgb app-runner.svg
+          inkscape app-runner.svg --export-filename=app-runner.png
+          cwebp -quiet -lossless -z 6 app-runner.png -o app-runner-fidelity-v1.webp
+          sha256sum app-runner-fidelity-v1.webp
+          webpinfo app-runner-fidelity-v1.webp
+          "$IM" app-runner-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" app-runner-fidelity-v1.webp -crop 2240x1500+3210+12 +repage -quality 90 closeup.jpg
+          "$IM" app-runner-fidelity-v1.webp -crop 4120x600+47+3720 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-runner-fidelity-qa
+          path: |
+            app-runner-fidelity-v1.webp
+            app-runner.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
