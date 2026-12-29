@@ -19,12 +19,12 @@ jobs:
           const {chromium}=require('playwright');
           (async()=>{const browser=await chromium.launch({headless:true});
           try {
-            for(const [slug,asset] of [['aws-codestar-legacy','aws-codestar']]) {
+            for(const [slug,asset] of [['aws-codestar-legacy','aws-codestar'],['aws-application-migration-service','aws-application-migration-service']]) {
               const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});let loaded=false;
-              page.on('response',r=>{if(r.url().includes('/el10/8k/'+asset+'-fidelity-v1.webp')&&r.ok())loaded=true});
+              page.on('response',r=>{if(r.url().includes('/el10/'))console.log('ASSET '+r.status()+' '+r.url());if(r.url().includes('/el10/8k/'+asset+'-fidelity-v1.webp')&&r.ok())loaded=true});
               const bar=page.locator('.aws-deepzoom-meta').first();
               for(let attempt=0;attempt<5;attempt++) {
-                await page.goto('https://aws-library.kalifs.workers.dev/services?service='+slug,{waitUntil:'domcontentloaded',timeout:45000});
+                await page.goto('https://aws-library.kalifs.workers.dev/services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                 try{await bar.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});break}catch(e){console.log('VIEWER_RETRY '+attempt+' '+(await page.locator('h1').first().innerText().catch(()=>'-'))+' '+(await bar.innerText().catch(()=>'-')));if(attempt===4){await page.screenshot({path:asset+'-diagnostic.jpg',fullPage:false});throw e}await page.waitForTimeout(15000)}
               }
               if(!loaded)throw Error('Expected lossless mapped request missing: '+asset);
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: aws-codestar-native-viewer-qa
+          name: codestar-mgn-native-viewer-qa
           path: "*.jpg"
           retention-days: 14
 
