@@ -1,0 +1,46 @@
+name: Render Amazon DynamoDB Streams EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-amazon-dynamodb-streams.yml", "el10/amazon-dynamodb-streams-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/database/amazon-dynamodb-streams.webp' -o original.webp
+          echo 'b236cd31a63a970d7aec7c64ce94bc732a960e31c5b0f0a9c0352539d590269f  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/amazon-dynamodb-streams-render.mjs source.rgb amazon-dynamodb-streams.svg
+          inkscape amazon-dynamodb-streams.svg --export-filename=amazon-dynamodb-streams.png
+          cwebp -quiet -lossless -z 6 amazon-dynamodb-streams.png -o amazon-dynamodb-streams-fidelity-v1.webp
+          sha256sum amazon-dynamodb-streams-fidelity-v1.webp
+          webpinfo amazon-dynamodb-streams-fidelity-v1.webp
+          "$IM" amazon-dynamodb-streams-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" amazon-dynamodb-streams-fidelity-v1.webp -crop 4310x1275+1760+448 +repage -quality 90 closeup.jpg
+          "$IM" amazon-dynamodb-streams-fidelity-v1.webp -crop 4138x1000+1718+1755 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-dynamodb-streams-fidelity-qa
+          path: |
+            amazon-dynamodb-streams-fidelity-v1.webp
+            amazon-dynamodb-streams.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
