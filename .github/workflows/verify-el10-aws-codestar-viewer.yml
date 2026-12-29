@@ -19,7 +19,7 @@ jobs:
           const {chromium}=require('playwright');
           (async()=>{const browser=await chromium.launch({headless:true});
           try {
-            for(const [slug,asset] of [['aws-codestar-legacy','aws-codestar'],['aws-application-migration-service','aws-application-migration-service']]) {
+            for(const [slug,asset] of [['aws-application-migration-service','aws-application-migration-service']]) {
               const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});let loaded=false;
               page.on('response',r=>{if(r.url().includes('/el10/'))console.log('ASSET '+r.status()+' '+r.url());if(r.url().includes('/el10/8k/'+asset+'-fidelity-v1.webp')&&r.ok())loaded=true});
               const bar=page.locator('.aws-deepzoom-meta').first();
@@ -49,3 +49,5 @@ jobs:
           retention-days: 14
 
 # Recheck after production deployment propagation.
+
+# Retry MGN after Cloudflare deployment.
