@@ -101,7 +101,7 @@ else if(k==='ebs'){path('M6 5h18 M7 8h16v17H7Z M10 25v2h10v-2',z,1.5);rect(9,10,
 else if(k==='efs'){path('M9 3H4v24h5 M21 3h5v24h-5 M11 10l4-5 4 5 M15 5v20 M11 20l4 5 4-5 M7 15h16',z,1.15)}
 else if(k==='elb'){ring(7,15,4);ring(22,6,4);ring(22,23,4);path('M11 15h5V6h2 M16 15v8h2',z,1.5)}
 else if(k==='iam'){path('M15 3l11 6v10q-3 7-11 9-8-2-11-9V9Z',z,1.3);ring(15,12,3);path('M10 21q0-5 5-5t5 5Z',z,1.2)}
-else if(k==='r53'){path('M4 6l11-3 11 3v13q-2 6-11 9-9-3-11-9Z M8 9l7-2 7 2v9q-2 5-7 7-5-2-7-7Z',z,1.3);path('M10 11h4v4h-4v4h4 M10 11v4 M16 11h4v8h-4 M16 15h4',z,.95)}
+else if(k==='r53'){path('M4 6l11-3 11 3v13q-2 6-11 9-9-3-11-9Z M8 9l7-2 7 2v9q-2 5-7 7-5-2-7-7Z',z,1.3);path('M14 11h-4v4h4v4h-4 M16 11h4v8h-4 M16 15h4',z,.95)}
 else if(k==='s3'){ellipse(14,7,9,3.5);path('M5 7l2 17q7 5 14 0l2-17 M17 15q7 5 10-1',z,1.25)}
 else if(k==='backup'){ring(15,15,10);ring(15,15,7);path('M15 7v8l4 3 M5 10l-2 5 5-1',z,1.3)}
 else if(k==='lock'||k==='kms'){rect(8,12,14,12,'none',1.5,z,1.3);path('M10 12V8q0-5 5-5t5 5v4 M15 16v4',z,1.4)}
