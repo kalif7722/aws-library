@@ -2,6 +2,7 @@
  * Compute Optimizer v8 and Resource Explorer v10 were verified against the uploaded lossless binaries.
  */
 export const el10UpgradeAssets: Record<string, string> = {
+  "/el10/inspector.webp": "/el10/8k/inspector-fidelity-v1.webp",
   "/el10/guardduty.webp": "/el10/8k/guardduty-fidelity-v1.webp",
   "/el10/secrets-manager.webp": "/el10/8k/secrets-manager-fidelity-v1.webp",
   "/el10/acm.webp": "/el10/8k/acm-fidelity-v1.webp",
