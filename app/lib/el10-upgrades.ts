@@ -77,6 +77,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/Cloud Financial Management/aws-cost-anomaly-detection.webp": "/el10/8k/aws-cost-anomaly-detection-fidelity-v2.webp",
   "/el10/savings-plans.webp": "/el10/8k/savings-plans-fidelity-v4.webp",
   "/el10/aws-security-agent.webp": "/el10/8k/aws-security-agent-fidelity-v1.webp",
+  "/el10/backlog/iam-access-analyzer.webp": "/el10/8k/iam-access-analyzer-fidelity-v1.webp",
+  "/el10/automated-forensics-orchestrator-ec2.webp": "/el10/8k/automated-forensics-orchestrator-ec2-fidelity-v1.webp",
+  "/el10/aws-private-certificate-authority.webp": "/el10/8k/aws-private-certificate-authority-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
