@@ -1,0 +1,32 @@
+name: Inspect DocumentDB original clipped footer and code at native source size
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-documentdb-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect exact original source without altering it
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 50 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/database/documentdb.webp' -o original.webp
+          echo '40e0bbf7344ead026d60232fabe89860954ae15fda747f953967bf6cf6d943a3  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -crop 2048x230+0+922 +repage -resize 3072x345 -quality 95 footer.jpg
+          "$IM" original.webp -crop 444x222+726+34 +repage -resize 888x444 -quality 95 document.jpg
+          "$IM" original.webp -crop 395x200+704+552 +repage -resize 790x400 -quality 95 code.jpg
+          for name in footer document code; do
+            base64 -w 3000 "$name.jpg" | sed "s/^/EL10_${name^^}_CHUNK /"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentdb-original-inspection
+          path: |
+            original.webp
+            footer.jpg
+            document.jpg
+            code.jpg
+          retention-days: 30
