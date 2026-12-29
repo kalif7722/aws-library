@@ -97,6 +97,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/compute/serverless-repository.webp": "/el10/8k/serverless-repository-fidelity-v1.webp",
   "/el10/compute/outposts.webp": "/el10/8k/outposts-fidelity-v1.webp",
   "/el10/compute/wavelength.webp": "/el10/8k/wavelength-fidelity-v1.webp",
+  "/el10/compute/amazon-workspaces-secure-browser.webp": "/el10/8k/amazon-workspaces-secure-browser-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
