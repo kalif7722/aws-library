@@ -1,0 +1,23 @@
+name: Recover missing or corrupt EL10 original keys
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/recover-el10-source-aliases.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Read only matching EL10 object names
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix el10/ --endpoint-url "$R2_ENDPOINT" --output json --query 'Contents[].[Key,Size]' | python3 -c 'import json,re,sys; rows=json.load(sys.stdin); p=re.compile(r"(auto.?scal|security.token|(^|[/_-])sts([/_.-]|$)|chatbot)",re.I); print("\n".join("SOURCE_KEY %s %s"%(k,s) for k,s in rows if p.search(k)))'
