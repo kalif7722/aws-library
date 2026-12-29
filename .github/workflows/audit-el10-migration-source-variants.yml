@@ -25,6 +25,8 @@ jobs:
       - name: Examine original MGN bottom panels without modifying source
         run: |
           set -euo pipefail
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 imagemagick
           curl -fsSL --max-time 45 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/migration/transform-mgn.webp' -o mgn.webp
           sha256sum mgn.webp
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
