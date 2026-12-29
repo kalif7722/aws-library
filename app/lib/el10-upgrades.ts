@@ -2,6 +2,7 @@
  * Compute Optimizer v8 and Resource Explorer v10 were verified against the uploaded lossless binaries.
  */
 export const el10UpgradeAssets: Record<string, string> = {
+  "/el10/network-firewall.webp": "/el10/8k/network-firewall-fidelity-v1.webp",
   "/el10/firewall-manager.webp": "/el10/8k/firewall-manager-fidelity-v1.webp",
   "/el10/shield.webp": "/el10/8k/shield-fidelity-v1.webp",
   "/el10/waf.webp": "/el10/8k/waf-fidelity-v1.webp",
