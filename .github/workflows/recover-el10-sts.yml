@@ -1,0 +1,44 @@
+name: Recover AWS STS original from Git history
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/recover-el10-sts.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          ref: 02ac22f785f246aa11e24f8514d477781753de9d
+          sparse-checkout: assets/el10/aws-sts.webp
+          sparse-checkout-cone-mode: false
+      - name: Inspect original from historical commit
+        run: |
+          set -euo pipefail
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+          fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          mkdir -p recovered
+          cp assets/el10/aws-sts.webp recovered/sts-02ac22.webp
+          git fetch --depth=1 origin 123b092582be8a27a07362e975ef0c537cc1084b
+          git show 123b092582be8a27a07362e975ef0c537cc1084b:assets/el10/aws-sts.webp > recovered/sts-123b09.webp
+          for f in recovered/*.webp; do
+            sha256sum "$f"
+            file "$f"
+            if "$IM" "$f" -format 'VALID %f %wx%h\n' info:; then
+              "$IM" "$f" -resize 1600x900 -quality 83 preview.jpg
+              base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+              break
+            fi
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aws-sts-original-recovery
+          path: recovered/
+          retention-days: 14
