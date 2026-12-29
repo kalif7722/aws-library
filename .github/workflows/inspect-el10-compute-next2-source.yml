@@ -1,0 +1,42 @@
+name: Recover Elastic Beanstalk, Batch and App Runner original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-compute-next2-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: elastic-beanstalk
+            sha: 521cfeb5a7d0383b54ef94517f8892f422442fc4b4f9f358462fdaa82a984f29
+          - service: batch
+            sha: cbf528c4bd9aac20b827fd8040cf2c50bf783f4fdf892d14124ded969e59cfe7
+          - service: app-runner
+            sha: 193eb40647cf2fc2bf79248e8dabb2680cf5fd06e8c6037a2cde6ae9209d5f74
+    steps:
+      - name: Source-matched container image inspection
+        env:
+          SVC: ${{ matrix.service }}
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/$SVC.webp" -o original.webp
+          echo "$EXPECTED  original.webp" | sha256sum -c -
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 original.webp | sed 's/^/EL10_ORIGINAL_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
