@@ -14,6 +14,7 @@ jobs:
           set -euo pipefail
           curl -fsSL --max-time 50 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/database/documentdb.webp' -o original.webp
           echo '40e0bbf7344ead026d60232fabe89860954ae15fda747f953967bf6cf6d943a3  original.webp' | sha256sum -c -
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 && sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 imagemagick; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           "$IM" original.webp -crop 2048x230+0+922 +repage -resize 3072x345 -quality 95 footer.jpg
           "$IM" original.webp -crop 444x222+726+34 +repage -resize 888x444 -quality 95 document.jpg
