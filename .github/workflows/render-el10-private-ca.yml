@@ -1,0 +1,43 @@
+name: Render Private CA EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-private-ca.yml", "el10/private-ca-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/backlog/private-ca.webp' -o original.webp
+          echo '5601055862afb719d2657cdb353641db9bb07e079da5c8924ae53dfd347cd677  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/private-ca-render.mjs source.rgb private-ca.svg
+          inkscape private-ca.svg --export-filename=private-ca.png
+          cwebp -quiet -lossless -z 6 private-ca.png -o private-ca-fidelity-v1.webp
+          sha256sum private-ca-fidelity-v1.webp
+          webpinfo private-ca-fidelity-v1.webp
+          "$IM" private-ca-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" private-ca-fidelity-v1.webp -crop 1800x900+1280+1450 +repage -quality 90 closeup.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: private-ca-fidelity-qa
+          path: |
+            private-ca-fidelity-v1.webp
+            private-ca.svg
+            preview.jpg
+            closeup.jpg
+          retention-days: 14
