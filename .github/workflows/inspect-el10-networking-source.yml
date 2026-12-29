@@ -1,0 +1,104 @@
+name: Inspect all Networking and Content Delivery branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-networking-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: api-gateway
+            source: /el10/networking/api-gateway.webp
+          - service: cloudfront
+            source: /el10/networking/cloudfront.webp
+          - service: cloud-map
+            source: /el10/networking/cloud-map.webp
+          - service: direct-connect
+            source: /el10/networking/direct-connect.webp
+          - service: elastic-load-balancing
+            source: /el10/networking/elastic-load-balancing.webp
+          - service: global-accelerator
+            source: /el10/networking/global-accelerator.webp
+          - service: privatelink
+            source: /el10/networking/privatelink.webp
+          - service: route-53
+            source: /el10/networking/route-53.webp
+          - service: transit-gateway
+            source: /el10/networking/transit-gateway.webp
+          - service: verified-access
+            source: /el10/networking/verified-access.webp
+          - service: vpc
+            source: /el10/networking/vpc.webp
+          - service: vpc-lattice
+            source: /el10/networking/vpc-lattice.webp
+          - service: site-to-site-vpn
+            source: /el10/networking/site-to-site-vpn.webp
+          - service: cloud-wan
+            source: /el10/networking/cloud-wan.webp
+          - service: client-vpn
+            source: /el10/networking/client-vpn.webp
+          - service: network-manager
+            source: /el10/networking/network-manager.webp
+          - service: vpc-ipam
+            source: /el10/networking/vpc-ipam.webp
+          - service: data-transfer-terminal
+            source: /el10/networking/data-transfer-terminal.webp
+          - service: integrated-private-wireless
+            source: /el10/networking/integrated-private-wireless.webp
+          - service: private-5g
+            source: /el10/networking/private-5g.webp
+          - service: aws-glue-databrew
+            source: /el10/analytics/aws-glue-databrew.webp
+          - service: amazon-vpc-ipam
+            source: /el10/networking/amazon-vpc-ipam.webp
+          - service: elastic-ip-addresses
+            source: /el10/networking/elastic-ip-addresses.webp
+          - service: route53-resolver-dns-firewall
+            source: /el10/networking/route53-resolver-dns-firewall.webp
+          - service: vpc-endpoints
+            source: /el10/networking/vpc-endpoints.webp
+          - service: vpc-flow-logs
+            source: /el10/networking/vpc-flow-logs.webp
+          - service: aws-network-access-analyzer
+            source: /el10/networking/aws-network-access-analyzer.webp
+          - service: nat-gateways
+            source: /el10/networking/nat-gateways.webp
+          - service: aws-internet-gateway
+            source: /el10/networking/aws-internet-gateway.webp
+          - service: egress-only-internet-gateway
+            source: /el10/networking/egress-only-internet-gateway.webp
+          - service: ec2-security-groups
+            source: /el10/networking/ec2-security-groups.webp
+          - service: network-acls
+            source: /el10/networking/network-acls.webp
+          - service: vpc-reachability-analyzer
+            source: /el10/networking/vpc-reachability-analyzer.webp
+          - service: vpc-peering
+            source: /el10/networking/vpc-peering.webp
+    steps:
+      - name: Decode exact Networking and Content Delivery original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
