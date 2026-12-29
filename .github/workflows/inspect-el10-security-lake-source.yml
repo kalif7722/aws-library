@@ -26,4 +26,6 @@ jobs:
             identify original.webp
             convert original.webp -resize 1600x900 -quality 83 preview.jpg
           fi
-          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -crop 160x115+20+930 +repage -resize 800x575 -quality 94 chart.jpg
+          base64 -w 3000 chart.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
