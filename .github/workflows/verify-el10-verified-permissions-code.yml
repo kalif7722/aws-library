@@ -23,6 +23,7 @@ jobs:
           actual=$(sha256sum staged/verified-permissions-fidelity-v2.webp | cut -d ' ' -f1)
           echo "ACTUAL_HASH $actual"
           test "$actual" = "$expected"
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           "$IM" staged/verified-permissions-fidelity-v2.webp -crop 1500x1250+25+1110 +repage -quality 94 code.jpg
           base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
