@@ -42,6 +42,8 @@ jobs:
             source: "/el10/backlog/private-ca.webp"
             upgrade: "/el10/8k/private-ca-fidelity-v1.webp"
     steps:
+      - name: Install image decoder
+        run: sudo apt-get update -qq && sudo apt-get install -y imagemagick
       - name: Compare original and current mapped artwork at equal display size
         env:
           SOURCE: ${{ matrix.source }}
