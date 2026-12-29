@@ -1,0 +1,32 @@
+name: Audit Transform MGN and SCT source variants
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/audit-el10-migration-source-variants.yml"]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: List source candidates without modifying R2
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix el10/ --endpoint-url "$R2_ENDPOINT" --query "Contents[?contains(Key, 'transform-mgn') || contains(Key, 'application-migration-service') || contains(Key, 'schema-conversion')].[Key,Size]" --output json
+      - name: Examine original MGN bottom panels without modifying source
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 45 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/migration/transform-mgn.webp' -o mgn.webp
+          sha256sum mgn.webp
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" mgn.webp -crop 2048x115+0+1037 +repage -resize 2048x115 -quality 96 bottom.jpg
+          base64 -w 3000 bottom.jpg | sed 's/^/EL10_BOTTOM_CHUNK /'
