@@ -1,0 +1,52 @@
+name: Recover remaining Compute branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-compute-last5-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: parallel-computing-service
+            source: /el10/backlog/parallel-computing-service.webp
+            sha: a7ce60f919d565af82aae5d66281ba02752709d524a9b32604899b9671d6d413
+          - service: aws-codestar
+            source: /el10/developer-tools/aws-codestar.webp
+            sha: a066c7c59c28c733e3b22a70045781ca7d51ac2149ed715a92ef7888c9c55f92
+          - service: aws-application-migration-service
+            source: /el10/migration/aws-application-migration-service.webp
+            sha: fc9cba94cdd28506638d276bdfcc1a15d7e0a4074455ab4bd869ffba76f320f0
+          - service: rosa
+            source: /el10/compute/rosa.webp
+            sha: 6302b1e3d5e3f5eefa0c800f919666c18e0fa1ce60a27d2a47d86bb6945a78b3
+          - service: amazon-eks-distro
+            source: /el10/compute/amazon-eks-distro.webp
+            sha: ca7ef489f86799688c9dfb2fd2e138c5fee16c2b23cdf91687790740a6cb3798
+    steps:
+      - name: Source-matched container image inspection
+        env:
+          SVC: ${{ matrix.service }}
+          EXPECTED: ${{ matrix.sha }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          echo "$EXPECTED  original.webp" | sha256sum -c -
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 original.webp | sed 's/^/EL10_ORIGINAL_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
