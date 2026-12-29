@@ -1,0 +1,46 @@
+name: Render AWS Application Migration Service EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-aws-application-migration-service.yml", "el10/aws-application-migration-service-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/migration/aws-application-migration-service.webp' -o original.webp
+          echo 'fc9cba94cdd28506638d276bdfcc1a15d7e0a4074455ab4bd869ffba76f320f0  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/aws-application-migration-service-render.mjs source.rgb aws-application-migration-service.svg
+          inkscape aws-application-migration-service.svg --export-filename=aws-application-migration-service.png
+          cwebp -quiet -lossless -z 6 aws-application-migration-service.png -o aws-application-migration-service-fidelity-v1.webp
+          sha256sum aws-application-migration-service-fidelity-v1.webp
+          webpinfo aws-application-migration-service-fidelity-v1.webp
+          "$IM" aws-application-migration-service-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" aws-application-migration-service-fidelity-v1.webp -crop 3500x1310+2825+385 +repage -quality 90 closeup.jpg
+          "$IM" aws-application-migration-service-fidelity-v1.webp -crop 1300x1100+2450+1725 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aws-application-migration-service-fidelity-qa
+          path: |
+            aws-application-migration-service-fidelity-v1.webp
+            aws-application-migration-service.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
