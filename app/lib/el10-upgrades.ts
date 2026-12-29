@@ -126,6 +126,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/database/rds.webp": "/el10/8k/rds-fidelity-v1.webp",
   "/el10/database/aurora.webp": "/el10/8k/aurora-fidelity-v1.webp",
   "/el10/database/dms.webp": "/el10/8k/dms-fidelity-v1.webp",
+  "/el10/database/dynamodb.webp": "/el10/8k/dynamodb-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
