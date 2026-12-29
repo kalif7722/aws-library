@@ -100,6 +100,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/compute/amazon-workspaces-secure-browser.webp": "/el10/8k/amazon-workspaces-secure-browser-fidelity-v1.webp",
   "/el10/compute/local-zones.webp": "/el10/8k/local-zones-fidelity-v1.webp",
   "/el10/backlog/parallel-computing-service.webp": "/el10/8k/parallel-computing-service-fidelity-v1.webp",
+  "/el10/compute/vmware-cloud.webp": "/el10/8k/vmware-cloud-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
