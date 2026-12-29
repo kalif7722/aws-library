@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "sourceCommit": "f60d501ba04942cd3823cd030054bc3797b103c2",
-  "status": "98/322 unique originals verified production at 100% zoom; Compute 20/25. CodeStar pending viewer. MGN, ROSA, EKS Distro final render review; Storage S3 reconstruction rendering.",
+  "status": "99/322 unique originals verified production at 100% zoom; Compute 21/25. MGN R2 verified, deployment pending. EKS Distro native QA passed, publish queued. ROSA final icon revision, S3/EBS rendering.",
   "source": "app/services/page.tsx and app/lib/el10-upgrades.ts, prior native viewer confirmations",
   "branchCounts": [
     {
@@ -25,7 +25,7 @@
     {
       "branch": "Compute & Containers",
       "images": 25,
-      "verifiedLive": 20,
+      "verifiedLive": 21,
       "verifiedR2ViewerPending": 1
     },
     {
@@ -55,8 +55,8 @@
     {
       "branch": "Developer Tools",
       "images": 23,
-      "verifiedLive": 0,
-      "verifiedR2ViewerPending": 1
+      "verifiedLive": 1,
+      "verifiedR2ViewerPending": 0
     },
     {
       "branch": "Analytics",
@@ -1293,7 +1293,12 @@
       "branches": [
         "Storage"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "source-fidelity-rework-awaiting-render-QA",
+      "sourceSha256": "739ac21a12335d093b2a0014d427a2ae229ebb88abc4984f3468e49a79bfcdbb",
+      "sourceInspectionRun": "52593596435",
+      "latestRefinedCommit": "dbc1f40a16f645b846ca2b2778fc959e2b810015",
+      "latestRefinedRenderRun": "52596129223",
+      "qa": "Original 24 panels, bucket policy, storage classes and lifecycle rebuilt; refined heading, table alignment and policy wrapping pending."
     },
     {
       "index": 69,
@@ -1302,7 +1307,12 @@
       "branches": [
         "Storage"
       ],
-      "status": "pending-fidelity-QA"
+      "status": "source-fidelity-rework-awaiting-render-QA",
+      "sourceSha256": "66ac846b2ee31292c056ab80177b676d2247504f3ecb47e0ce3964ef95917aae",
+      "sourceInspectionRun": "52593596435",
+      "latestRefinedCommit": "767a8fa866580eb876d67db41418d757bf171599",
+      "latestRefinedRenderRun": "52596572825",
+      "qa": "Original EBS 24 panels (including duplicate original limitations section) reconstructed; initial fit/native QA pending."
     },
     {
       "index": 70,
@@ -3273,17 +3283,19 @@
         "Compute & Containers",
         "Developer Tools"
       ],
-      "status": "verified-R2-viewer-pending",
+      "status": "verified-live",
       "sourceAudit": "Exact original source SHA256 confirmed, decoded 2048×1152 and fit preview recovered.",
       "sourceSha256": "a066c7c59c28c733e3b22a70045781ca7d51ac2149ed715a92ef7888c9c55f92",
       "sourceInspectionRun": "52587008693",
       "latestRefinedCommit": "4c8dbe5c5856877e1472c2e8c9883b26eaf179a4",
       "latestRefinedRenderRun": "52593292122",
-      "qa": "Footer spacing and exam clearance corrected, original red legacy emphasis restored; rerender pending QA.",
+      "qa": "Public SHA and native 100% viewer confirmed, despite later MGN failure in same workflow.",
       "asset": "/el10/8k/aws-codestar-fidelity-v1.webp",
       "sha256": "1b1a3106f225250e7f8a09063464ba6de6540875df4955bd74c339f4eda7fa52",
       "publishRun": "52593875644",
-      "mappingCommit": "2d282ef5825aef80bb87e6e4f68ffa5346b8a484"
+      "mappingCommit": "2d282ef5825aef80bb87e6e4f68ffa5346b8a484",
+      "viewerRun": "52595995421",
+      "renderQaRun": "52593292122"
     },
     {
       "index": 265,
@@ -3292,13 +3304,18 @@
       "branches": [
         "Compute & Containers"
       ],
-      "status": "source-fidelity-rework-awaiting-render-QA",
+      "status": "verified-R2-viewer-pending",
       "sourceAudit": "Exact original source SHA256 confirmed, decoded 2048×1152 and fit preview recovered.",
       "sourceSha256": "fc9cba94cdd28506638d276bdfcc1a15d7e0a4074455ab4bd869ffba76f320f0",
       "sourceInspectionRun": "52587008693",
       "latestRefinedCommit": "56a501fdcaf6a57b76e4e6655efb6e0b78ab664d",
       "latestRefinedRenderRun": "52592724689",
-      "qa": "Original panel fills and staging area icon repaired after first fit; rerender pending."
+      "qa": "Original panel fills and staging area icon repaired after first fit; rerender pending.",
+      "asset": "/el10/8k/aws-application-migration-service-fidelity-v1.webp",
+      "sha256": "377ef289250c70584d3efa3d5a8d7dcbfadf40bb0ec7b4ce1eb91f3f24bd9dd9",
+      "renderQaRun": "52592724689",
+      "publishRun": "52595721734",
+      "mappingCommit": "09071426a02e893bcf2320942a370b135e9f3579"
     },
     {
       "index": 266,
@@ -3650,9 +3667,9 @@
       "sourceAudit": "Exact original source SHA256 confirmed, decoded 2048×1152 and fit preview recovered.",
       "sourceSha256": "6302b1e3d5e3f5eefa0c800f919666c18e0fa1ce60a27d2a47d86bb6945a78b3",
       "sourceInspectionRun": "52587008693",
-      "latestRefinedCommit": "edf73f6173765b57b4b1ebea6c0c4ad23c0e6176",
+      "latestRefinedCommit": "8eac544c682651472e692411249b84df97bab208",
       "latestRefinedRenderRun": "52593365917",
-      "qa": "19 source panels with CLI and source-derived world map; original panel fills restored and bottom takeaway text spacing corrected."
+      "qa": "Native architecture crop corrected VPC, EBS, ELB, IAM and CloudWatch; latest Route 53 and account badge fix queued."
     },
     {
       "index": 298,
@@ -3840,13 +3857,14 @@
       "branches": [
         "Compute & Containers"
       ],
-      "status": "source-fidelity-rework-awaiting-render-QA",
+      "status": "source-fidelity-QA-passed-awaiting-public-verification",
       "sourceAudit": "Exact original source SHA256 confirmed, decoded 2048×1152 and fit preview recovered.",
       "sourceSha256": "ca7ef489f86799688c9dfb2fd2e138c5fee16c2b23cdf91687790740a6cb3798",
       "sourceInspectionRun": "52587008693",
-      "latestRefinedCommit": "07b38afed009211fd55744bc2563f107a8931059",
-      "latestRefinedRenderRun": "52593128643",
-      "qa": "16 source panels and takeaway, CLI, architecture and comparisons reconstructed; render in progress."
+      "latestRefinedCommit": "19e7fe40e7be1571094a5fd36bef6bf7e9edf280",
+      "latestRefinedRenderRun": "52595705027",
+      "qa": "Final fit and native code examples checked, font/line clipping corrected.",
+      "sha256": "4613287ebec70981a8c8e6e1ea26da477a63e993e77788fe052f54cfa88ded30"
     },
     {
       "index": 316,
