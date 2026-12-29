@@ -1,0 +1,42 @@
+name: Recover ECR, Fargate and Lambda original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-compute-next-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: ecr
+            sha: 31bf9edede10b46188558bf81c773eee4d8dc422e2e7e2303685daf814f2ce8f
+          - service: fargate
+            sha: b5580008ad19ae5b798f6992b883382e2ad27a9f88414482a9d1d4444da82c16
+          - service: lambda
+            sha: 7c05a527b7b3468fc1f15df362c86ca99bdce8baa5fd210ff1604b832851cb90
+    steps:
+      - name: Source-matched container image inspection
+        env:
+          SVC: ${{ matrix.service }}
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/$SVC.webp" -o original.webp
+          echo "$EXPECTED  original.webp" | sha256sum -c -
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 original.webp | sed 's/^/EL10_ORIGINAL_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
