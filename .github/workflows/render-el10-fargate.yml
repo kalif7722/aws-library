@@ -1,0 +1,46 @@
+name: Render AWS Fargate EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-fargate.yml", "el10/fargate-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/compute/fargate.webp' -o original.webp
+          echo 'b5580008ad19ae5b798f6992b883382e2ad27a9f88414482a9d1d4444da82c16  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/fargate-render.mjs source.rgb fargate.svg
+          inkscape fargate.svg --export-filename=fargate.png
+          cwebp -quiet -lossless -z 6 fargate.png -o fargate-fidelity-v1.webp
+          sha256sum fargate-fidelity-v1.webp
+          webpinfo fargate-fidelity-v1.webp
+          "$IM" fargate-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" fargate-fidelity-v1.webp -crop 4620x860+35+1404 +repage -quality 90 closeup.jpg
+          "$IM" fargate-fidelity-v1.webp -crop 1540x850+35+2280 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fargate-fidelity-qa
+          path: |
+            fargate-fidelity-v1.webp
+            fargate.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
