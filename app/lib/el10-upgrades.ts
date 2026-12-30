@@ -267,6 +267,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/sagemaker-processing.webp": "/el10/8k/sagemaker-processing-fidelity-v1.webp",
   "/el10/ai/sagemaker-unified-studio.webp": "/el10/8k/sagemaker-unified-studio-fidelity-v1.webp",
   "/el10/ai/titan.webp": "/el10/8k/titan-fidelity-v1.webp",
+  "/el10/ai/fraud-detector.webp": "/el10/8k/fraud-detector-fidelity-v1.webp",
+  "/el10/ai/amazon-devops-guru.webp": "/el10/8k/amazon-devops-guru-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
