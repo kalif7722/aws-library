@@ -305,6 +305,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/other-services/workspaces-applications.webp": "/el10/8k/workspaces-applications-fidelity-v1.webp",
   "/el10/other-services/aws-repost-private.webp": "/el10/8k/aws-repost-private-fidelity-v1.webp",
   "/el10/other-services/workspaces-core.webp": "/el10/8k/workspaces-core-fidelity-v1.webp",
+  "/el10/other-services/amazon-workspaces.webp": "/el10/8k/workspaces-fidelity-v1.webp",
+  "/el10/other-services/workspaces-thin-client.webp": "/el10/8k/workspaces-thin-client-fidelity-v1.webp",
+  "/el10/other-services/aws-device-farm.webp": "/el10/8k/device-farm-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
