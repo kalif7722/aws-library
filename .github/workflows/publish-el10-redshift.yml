@@ -1,0 +1,45 @@
+name: Publish approved Amazon Redshift EL10 asset
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/publish-el10-redshift.yml"]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: redshift-fidelity-qa
+          run-id: 52697077350
+          github-token: ${{ github.token }}
+          path: staged
+      - name: Upload exact QA-passed asset, verify public integrity
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ENDPOINT" && test -n "$R2_BUCKET"
+          expected=8bbc8f54bc31024a65652dd4840ca0e3472a21a0d0e0e9653cacacd79bf870b0
+          asset=staged/redshift-fidelity-v1.webp
+          echo "$expected  $asset" | sha256sum -c -
+          base=https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k
+          for name in redshift-fidelity-v1.webp redshift-original-v1.webp; do
+            status=$(curl -sSL --max-time 40 -o existing.webp -w '%{http_code}' "$base/$name")
+            case "$status" in
+              200) echo "$expected  existing.webp" | sha256sum -c - ;;
+              404) aws s3 cp "$asset" "s3://$R2_BUCKET/el10/8k/$name" --endpoint-url "$R2_ENDPOINT" --content-type image/webp --cache-control "public,max-age=31536000,immutable" --only-show-errors ;;
+              *) echo "Unexpected public response $status"; exit 1 ;;
+            esac
+            curl -fsSL --retry 2 --max-time 40 "$base/$name" -o verified.webp
+            echo "$expected  verified.webp" | sha256sum -c -
+            node -e 'const b=require("fs").readFileSync("verified.webp");let bits=b.readUInt32LE(21);let w=(bits&16383)+1,h=((bits>>>14)&16383)+1;if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,16)!=="WEBPVP8L"||b[20]!==47||w!==7680||h!==4320)process.exit(1);console.log("PUBLIC_VERIFIED "+process.argv[1]+" "+w+"x"+h+" VP8L")' "$name"
+          done
