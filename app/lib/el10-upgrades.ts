@@ -292,6 +292,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/appint-media/ivs.webp": "/el10/8k/ivs-fidelity-v1.webp",
   "/el10/other-services/appfabric.webp": "/el10/8k/appfabric-fidelity-v1.webp",
   "/el10/other-services/chime-sdk.webp": "/el10/8k/chime-sdk-fidelity-v1.webp",
+  "/el10/appint-media/amazon-ses.webp": "/el10/8k/amazon-ses-fidelity-v1.webp",
+  "/el10/other-services/connect-customer.webp": "/el10/8k/connect-customer-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
