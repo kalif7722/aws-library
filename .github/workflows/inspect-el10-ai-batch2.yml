@@ -1,0 +1,60 @@
+name: Inspect original AI EL10 batch 2
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-ai-batch2.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - svc: q-business
+            src: /el10/ai/q-business.webp
+          - svc: rekognition
+            src: /el10/ai/rekognition.webp
+          - svc: sagemaker-ai
+            src: /el10/ai/sagemaker-ai.webp
+          - svc: textract
+            src: /el10/ai/textract.webp
+          - svc: transcribe
+            src: /el10/ai/transcribe.webp
+          - svc: translate
+            src: /el10/ai/translate.webp
+          - svc: healthlake
+            src: /el10/ai/healthlake.webp
+          - svc: healthscribe
+            src: /el10/ai/healthscribe.webp
+          - svc: bedrock-agentcore
+            src: /el10/ai/bedrock-agentcore.webp
+          - svc: bedrock-knowledge-bases
+            src: /el10/ai/bedrock-knowledge-bases.webp
+          - svc: bedrock-prompt-management
+            src: /el10/ai/bedrock-prompt-management.webp
+          - svc: bedrock-prompt-flows
+            src: /el10/ai/bedrock-prompt-flows.webp
+    env:
+      SVC: ${{ matrix.svc }}
+      SRC: ${{ matrix.src }}
+    steps:
+      - name: Fetch exact source and export review preview
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 4000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-${{ matrix.svc }}
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 14
