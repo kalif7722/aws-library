@@ -56,7 +56,7 @@ function mi(x,y,w,h,hex=true){if(hex)path('M'+(x+w*.5)+' '+y+'L'+(x+w*.98)+' '+(
 function mr(b,c){trace(b,c,c===N?'dark':'color')}
 function mt(b,c){tileLogo([b[0]+2,b[1]+2,b[2]-4,b[3]-4],...b,c)}
 function mb(x,y,w,list,z=12.3,st=17,c=C){let yy=y;list.forEach(a=>{let ar=Array.isArray(a)?a:[a];circle(x,yy-4,2.7,c);ht(x+12,yy,w-12,ar,z,400,D,z*1.12);yy+=st+(ar.length-1)*z*1.12})}
-function ck2(x,y,w,list,z=12.4,st=17,c=GR,solid=false){let yy=y;list.forEach(a=>{let ar=Array.isArray(a)?a:[a];if(solid){circle(x,yy-4,7,c);path('M'+(x-3)+' '+(yy-4)+'l2 2 5-6',W,1.4)}else path('M'+(x-4)+' '+(yy-4)+'l3 3 6-8',c,2);ht(x+13,yy,w-13,ar,z,400,D,z*1.12);yy+=st+(ar.length-1)*z*1.12})}
+function ck2(x,y,w,list,z=12.4,st=17,c=GR,solid=false){let yy=y;list.forEach(a=>{let ar=Array.isArray(a)?a:[a];if(solid){circle(x,yy-4,sec>=21?4.5:7,c);path('M'+(x-3)+' '+(yy-4)+(sec>=21?'l2 2 3-4':'l2 2 5-6'),W,1.4)}else path('M'+(x-4)+' '+(yy-4)+'l3 3 6-8',c,2);ht(x+13,yy,w-13,ar,z,400,D,z*1.12);yy+=st+(ar.length-1)*z*1.12})}
 function mx(x,w,list,z=12.5){list.forEach(([b,c,t])=>{mr(b,c);ht(x,b[1]+b[3]*.65,w,t,z,400,D,z*1.12)})}
 function screen(x,y,w,h,c=N){rect(x,y,w,h,W,1,c,2);path('M'+(x+w*.5)+' '+(y+h)+'v'+h*.22+'m-'+w*.25+' 0h'+w*.5,c,2)}
 
