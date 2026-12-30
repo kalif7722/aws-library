@@ -256,6 +256,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/bedrock-agentcore.webp": "/el10/8k/bedrock-agentcore-fidelity-v1.webp",
   "/el10/ai/bedrock-prompt-management.webp": "/el10/8k/bedrock-prompt-management-fidelity-v1.webp",
   "/el10/ai/bedrock-prompt-flows.webp": "/el10/8k/bedrock-prompt-flows-fidelity-v1.webp",
+  "/el10/ai/bedrock-knowledge-bases.webp": "/el10/8k/bedrock-knowledge-bases-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
