@@ -1,0 +1,46 @@
+name: Render Amazon Redshift EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-redshift.yml", "el10/redshift-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/analytics/redshift.webp' -o original.webp
+          echo '558927d87493a08b217422ccf15e31e217994653d261cf3089ddc021159f1e68  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -resize 2048x1152! -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/redshift-render.mjs source.rgb vpc.svg
+          inkscape vpc.svg --export-filename=vpc.png
+          cwebp -quiet -lossless -z 6 vpc.png -o redshift-fidelity-v1.webp
+          sha256sum redshift-fidelity-v1.webp
+          webpinfo redshift-fidelity-v1.webp
+          "$IM" redshift-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" redshift-fidelity-v1.webp -crop 2630x1430+2520+576 +repage -quality 90 closeup.jpg
+          "$IM" redshift-fidelity-v1.webp -crop 1690x735+5975+3020 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: redshift-fidelity-qa
+          path: |
+            redshift-fidelity-v1.webp
+            vpc.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
