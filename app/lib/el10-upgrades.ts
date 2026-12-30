@@ -299,6 +299,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/amazon-pinpoint.webp": "/el10/8k/amazon-pinpoint-fidelity-v1.webp",
   "/el10/analytics/amazon-mwaa.webp": "/el10/8k/amazon-mwaa-analytics-fidelity-v1.webp",
   "/el10/appint-media/aws-app-mesh.webp": "/el10/8k/aws-app-mesh-fidelity-v1.webp",
+  "/el10/other-services/workmail.webp": "/el10/8k/workmail-fidelity-v1.webp",
+  "/el10/other-services/aws-managed-services.webp": "/el10/8k/aws-managed-services-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
