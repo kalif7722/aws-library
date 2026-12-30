@@ -152,6 +152,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/networking/elastic-load-balancing.webp": "/el10/8k/elastic-load-balancing-fidelity-v1.webp",
   "/el10/networking/global-accelerator.webp": "/el10/8k/global-accelerator-fidelity-v1.webp",
   "/el10/networking/privatelink.webp": "/el10/8k/privatelink-fidelity-v1.webp",
+  "/el10/networking/transit-gateway.webp": "/el10/8k/transit-gateway-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
