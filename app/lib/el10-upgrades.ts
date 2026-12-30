@@ -170,6 +170,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/networking/elastic-ip-addresses.webp": "/el10/8k/elastic-ip-addresses-fidelity-v1.webp",
   "/el10/networking/route53-resolver-dns-firewall.webp": "/el10/8k/route53-resolver-dns-firewall-fidelity-v1.webp",
   "/el10/networking/vpc-endpoints.webp": "/el10/8k/vpc-endpoints-fidelity-v1.webp",
+  "/el10/networking/vpc-flow-logs.webp": "/el10/8k/vpc-flow-logs-fidelity-v1.webp",
+  "/el10/networking/nat-gateways.webp": "/el10/8k/nat-gateways-fidelity-v1.webp",
+  "/el10/networking/aws-network-access-analyzer.webp": "/el10/8k/aws-network-access-analyzer-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
