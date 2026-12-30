@@ -248,6 +248,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/q-business.webp": "/el10/8k/q-business-fidelity-v1.webp",
   "/el10/ai/rekognition.webp": "/el10/8k/rekognition-fidelity-v1.webp",
   "/el10/ai/transcribe.webp": "/el10/8k/transcribe-fidelity-v1.webp",
+  "/el10/ai/sagemaker-ai.webp": "/el10/8k/sagemaker-ai-fidelity-v1.webp",
+  "/el10/ai/textract.webp": "/el10/8k/textract-fidelity-v1.webp",
+  "/el10/ai/translate.webp": "/el10/8k/translate-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
