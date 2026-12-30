@@ -1,0 +1,68 @@
+name: Verify AI batch 1 and Q Business EL10 viewer at native zoom
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/verify-el10-ai-batch1-independent-viewers.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: amazon-kendra
+            asset: kendra
+          - slug: amazon-polly
+            asset: polly
+          - slug: amazon-partyrock
+            asset: partyrock
+          - slug: amazon-personalize
+            asset: personalize
+          - slug: amazon-q-business
+            asset: q-business
+    env:
+      SERVICE_SLUG: ${{ matrix.slug }}
+      ASSET_SLUG: ${{ matrix.asset }}
+    steps:
+      - name: Verify live viewer controls and native dimensions
+        run: |
+          set -euo pipefail
+          npm install playwright
+          npx playwright install --with-deps chromium
+          cat > verify.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const browser=await chromium.launch({headless:true});
+          try {
+            for(const [slug,asset] of [[process.env.SERVICE_SLUG,process.env.ASSET_SLUG]]) {
+              const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});let loaded=false;
+              page.on('response',r=>{if(r.url().includes('/el10/'))console.log('ASSET '+r.status()+' '+r.url());if(r.url().includes('/el10/8k/'+asset+'-fidelity-v1.webp')&&r.ok())loaded=true});
+              const bar=page.locator('.aws-deepzoom-meta').first();
+              for(let attempt=0;attempt<8;attempt++) {
+                await page.goto('https://aws-library.kalifs.workers.dev/services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
+                try{await bar.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});break}catch(e){console.log('VIEWER_RETRY '+attempt+' '+(await page.locator('h1').first().innerText().catch(()=>'-'))+' '+(await bar.innerText().catch(()=>'-')));if(attempt===7){await page.screenshot({path:asset+'-diagnostic.jpg',fullPage:false});throw e}await page.waitForTimeout(25000)}
+              }
+              if(!loaded)throw Error('Expected lossless mapped request missing: '+asset);
+              const frame=page.locator('.aws-deepzoom-frame').first();
+              await frame.screenshot({path:asset+'-fit.jpg',type:'jpeg',quality:85});
+              await frame.getByRole('button',{name:'1:1',exact:true}).click();
+              await bar.getByText('100%',{exact:true}).waitFor({timeout:15000});
+              await page.waitForTimeout(450);
+              await frame.screenshot({path:asset+'-native.jpg',type:'jpeg',quality:88});
+              console.log('NATIVE_VIEWER_VERIFIED '+slug+' '+(await bar.innerText()).replace(/\n/g,' '));
+              await page.close();
+            }
+          } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-batch1-independent-${{ matrix.asset }}-native-viewer-qa
+          path: "*.jpg"
+          retention-days: 14
+
+# Retry after successful production deployment.
