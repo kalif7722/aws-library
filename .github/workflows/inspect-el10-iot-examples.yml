@@ -1,0 +1,25 @@
+name: Inspect IoT Core, Device Defender and Device Management source examples
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-iot-examples.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [iot-core, device-defender, device-management]
+    steps:
+      - name: Inspect original examples at enhanced view
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/iot/${{ matrix.slug }}.webp" -o original.webp
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          w=$("$IM" original.webp -format "%w" info:"); h=$("$IM" original.webp -format "%h" info:")
+          "$IM" original.webp -crop "${w}x$((h*45/100))+0+$((h*24/100))" +repage -resize 3200x -quality 93 mid.jpg
+          "$IM" original.webp -crop "${w}x$((h*35/100))+0+$((h*65/100))" +repage -resize 3200x -quality 93 bottom.jpg
+          base64 -w 3000 mid.jpg | sed 's/^/EL10_SOURCE_MID_CHUNK /'
+          base64 -w 3000 bottom.jpg | sed 's/^/EL10_SOURCE_BOTTOM_CHUNK /'
