@@ -281,6 +281,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/appint-media/mq.webp": "/el10/8k/mq-fidelity-v1.webp",
   "/el10/appint-media/appflow.webp": "/el10/8k/appflow-fidelity-v1.webp",
   "/el10/appint-media/step-functions.webp": "/el10/8k/step-functions-fidelity-v1.webp",
+  "/el10/appint-media/b2b-data-interchange.webp": "/el10/8k/b2b-data-interchange-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
