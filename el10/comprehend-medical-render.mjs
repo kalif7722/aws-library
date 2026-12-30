@@ -100,6 +100,7 @@ function dfGraph(x,y,w,h,labels=true){path('M'+x+' '+y+'v'+h+'h'+w,'#a7b6c4',.7)
 function smallTile(b,c){let [x,y,w,h]=b;rect(x,y,w,h,c,3);tr([x+3,y+3,w-6,h-6],'#fff','wline',[x+3,y+3,w-6,h-6])}
 
 
+{
 const CBLUE='#0876be',CCYAN='#03a5be',CG='#008d61',CP='#5825bd',CM='#de257a',CR='#d73356',CO='#d97c0b',CY='#c39003',CD='#112c46',CT='#078e89';
 function ch(x,y,w,h,n,t,c){sec=n;sectionHeader=true;rect(x,y,w,h,'#fbfdfe',3,'#d6e7eb',.8);rect(x,y,w,34,c,3);rect(x,y,35,34,c===CBLUE?'#15b5e4':c===CG?'#31d09b':c===CP?'#8456e8':c===CM?'#f561a7':c===CY?'#f5bf34':c===CR?'#f66578':c===CT?'#1ac2b0':'#f4a83b');ic(x+6,y+23,23,String(n),18,700,'#fff');it(x+42,y+23,w-47,t,16,700,'#fff');sectionHeader=false}
 function cx(x,y,w,a,z=12.1,b=500,c=CD,lh=z*1.17){it(x,y,w,a,z,b,c,lh)}
@@ -136,3 +137,5 @@ mh(1285,592,307,202,16,'Compared to General NLP',MP);mt(1290,623,297,170,[.25,.3
 mh(10,802,628,92,17,'Exam Tips (AWS Certification)',MM);tr([26,836,50,38],MM);ck(93,838,535,['Know key APIs: DetectEntitiesV2, InferICD10CM, InferRxNorm, and batch job APIs.','Remember it can detect PHI and is HIPAA eligible (BAA required).','Understand supported medical vocabularies (ICD-10-CM, RxNorm, SNOMED CT).','Know real-time vs batch use cases.','Look for keywords: clinical text, medical entities, PHI, medical coding.'],11.2,12.1,MM);
 mh(646,802,796,92,18,'Key Takeaways',MO);tr([660,829,56,57],MO);ck(735,838,480,['Amazon Comprehend Medical uses NLP and ML to extract medical information from clinical text.','It detects medical entities, PHI, and infers ICD-10-CM and RxNorm codes.','Supports real-time and asynchronous batch processing.','Secure, scalable, and HIPAA eligible.','Ideal for healthcare, life sciences, and clinical analytics use cases.'],10.9,12.1,MGreen);rect(1217,810,217,79,'#fff2d7',4,'#ecc783');cx(1227,828,158,['Unstructured clinical text','contains valuable insights.','Amazon Comprehend Medical','helps you unlock them — securely,','accurately, and at scale.'],11,500,CD,13);tr([1388,827,37,33],MBlue);sec=0;cc(1447,830,146,['BETTER DATA.','HEALTHIER PEOPLE.','A BRIGHTER TOMORROW.'],12.1,700,CD,16);path('M1481 882l84 -9',MO,2);
 fs.writeFileSync(process.argv[3],'<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 1600 900">'+finalText()+'</svg>');
+
+}
