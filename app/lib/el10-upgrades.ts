@@ -274,6 +274,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/amazon-lookout-for-vision.webp": "/el10/8k/amazon-lookout-for-vision-fidelity-v1.webp",
   "/el10/ai/amazon-mechanical-turk.webp": "/el10/8k/amazon-mechanical-turk-fidelity-v1.webp",
   "/el10/ai/amazon-codeguru-security.webp": "/el10/8k/amazon-codeguru-security-fidelity-v1.webp",
+  "/el10/ai/amazon-q-business-apps.webp": "/el10/8k/amazon-q-business-apps-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
