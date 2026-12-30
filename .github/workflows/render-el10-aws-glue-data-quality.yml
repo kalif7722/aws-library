@@ -14,7 +14,7 @@ jobs:
       - name: Install deterministic renderer
         run: |
           sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
-          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35 qrencode zbar-tools
       - name: Render original fidelity at native 8K
         run: |
           set -euo pipefail
@@ -28,6 +28,8 @@ jobs:
           cwebp -quiet -lossless -z 6 vpc.png -o aws-glue-data-quality-fidelity-v1.webp
           sha256sum aws-glue-data-quality-fidelity-v1.webp
           webpinfo aws-glue-data-quality-fidelity-v1.webp
+          "$IM" aws-glue-data-quality-fidelity-v1.webp -crop 330x330+6980+3930 +repage qr.png
+          zbarimg --quiet --raw qr.png | grep -Fx 'https://aws.amazon.com/glue/data-quality/'
           "$IM" aws-glue-data-quality-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
           "$IM" aws-glue-data-quality-fidelity-v1.webp -crop 1480x1300+2630+410 +repage -quality 90 closeup.jpg
           "$IM" aws-glue-data-quality-fidelity-v1.webp -crop 2400x1280+2850+1740 +repage -quality 90 code.jpg
