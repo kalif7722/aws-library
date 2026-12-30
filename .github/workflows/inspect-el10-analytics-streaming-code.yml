@@ -13,6 +13,8 @@ jobs:
       matrix:
         slug: [data-firehose, kinesis, kinesis-data-streams, kinesis-video-streams, managed-flink, msk]
     steps:
+      - name: Install image inspection utility
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
       - name: Inspect lower source visual from public original
         run: |
           curl -fsSL --max-time 60 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/analytics/${{ matrix.slug }}.webp" -o original.webp
