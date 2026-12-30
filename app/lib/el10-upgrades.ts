@@ -223,6 +223,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/amazon-quick-sight.webp": "/el10/8k/amazon-quick-sight-fidelity-v1.webp",
   "/el10/iot/iot-core.webp": "/el10/8k/iot-core-fidelity-v1.webp",
   "/el10/iot/device-defender.webp": "/el10/8k/device-defender-fidelity-v1.webp",
+  "/el10/iot/device-management.webp": "/el10/8k/device-management-fidelity-v1.webp",
+  "/el10/iot/expresslink.webp": "/el10/8k/expresslink-fidelity-v1.webp",
+  "/el10/iot/fleetwise.webp": "/el10/8k/fleetwise-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
