@@ -145,6 +145,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/migration/migration-evaluator.webp": "/el10/8k/migration-evaluator-fidelity-v1.webp",
   "/el10/migration/migration-hub.webp": "/el10/8k/migration-hub-fidelity-v1.webp",
   "/el10/migration/transform-mgn.webp": "/el10/8k/transform-mgn-fidelity-v1.webp",
+  "/el10/networking/api-gateway.webp": "/el10/8k/api-gateway-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
