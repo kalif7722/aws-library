@@ -1,0 +1,80 @@
+name: Inspect all Developer Tools branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-developer-tools-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: infrastructure-composer
+            source: /el10/developer-tools/infrastructure-composer.webp
+          - service: cloudshell
+            source: /el10/developer-tools/cloudshell.webp
+          - service: codeartifact
+            source: /el10/developer-tools/codeartifact.webp
+          - service: codebuild
+            source: /el10/developer-tools/codebuild.webp
+          - service: codecommit
+            source: /el10/developer-tools/codecommit.webp
+          - service: codedeploy
+            source: /el10/developer-tools/codedeploy.webp
+          - service: codepipeline
+            source: /el10/developer-tools/codepipeline.webp
+          - service: codeconnections
+            source: /el10/developer-tools/codeconnections.webp
+          - service: corretto
+            source: /el10/developer-tools/corretto.webp
+          - service: aws-fault-injection-service
+            source: /el10/aws-fault-injection-service.webp
+          - service: q-developer
+            source: /el10/developer-tools/q-developer.webp
+          - service: x-ray
+            source: /el10/developer-tools/x-ray.webp
+          - service: kiro
+            source: /el10/ai/kiro.webp
+          - service: aws-cdk
+            source: /el10/aws-cdk.webp
+          - service: aws-tools-sdk
+            source: /el10/aws-tools-sdk.webp
+          - service: aws-cli
+            source: /el10/aws-cli.webp
+          - service: codeguru
+            source: /el10/developer-tools/codeguru.webp
+          - service: aws-devops-agent
+            source: /el10/developer-tools/aws-devops-agent.webp
+          - service: amazon-q
+            source: /el10/ai/amazon-q.webp
+          - service: strands-agents
+            source: /el10/developer-tools/strands-agents.webp
+          - service: aws-sam
+            source: /el10/developer-tools/aws-sam.webp
+          - service: aws-cloudformation-guard
+            source: /el10/developer-tools/aws-cloudformation-guard.webp
+    steps:
+      - name: Decode exact Developer Tools original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
