@@ -1,0 +1,46 @@
+name: Render Amazon Mechanical Turk EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-amazon-mechanical-turk.yml", "el10/amazon-mechanical-turk-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/ai/amazon-mechanical-turk.webp' -o original.webp
+          echo 'c2e8cab36144c476b24c3ab8acf8f95c4a111a4b892ded1796ebd427f6804176  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -resize 2048x1152! -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/amazon-mechanical-turk-render.mjs source.rgb vpc.svg
+          inkscape vpc.svg --export-filename=vpc.png
+          cwebp -quiet -lossless -z 6 vpc.png -o amazon-mechanical-turk-fidelity-v1.webp
+          sha256sum amazon-mechanical-turk-fidelity-v1.webp
+          webpinfo amazon-mechanical-turk-fidelity-v1.webp
+          "$IM" amazon-mechanical-turk-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" amazon-mechanical-turk-fidelity-v1.webp -crop 2110x1150+3770+425 +repage -quality 90 closeup.jpg
+          "$IM" amazon-mechanical-turk-fidelity-v1.webp -crop 1630x1020+4030+1610 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: amazon-mechanical-turk-fidelity-qa
+          path: |
+            amazon-mechanical-turk-fidelity-v1.webp
+            vpc.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
