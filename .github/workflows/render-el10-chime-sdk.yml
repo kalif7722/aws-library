@@ -1,0 +1,46 @@
+name: Render Amazon Chime SDK EL10 QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/render-el10-chime-sdk.yml", "el10/chime-sdk-render.mjs"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install deterministic renderer
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+      - name: Render original fidelity at native 8K
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/other-services/chime-sdk.webp' -o original.webp
+          echo 'fcf9ee9d3e1fe7030eb3d4e6d794a40f742dba9947fa9808a1883d4ca150b5ac  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -resize 2048x1152! -alpha off -depth 8 rgb:source.rgb
+          test "$(wc -c < source.rgb)" -eq 7077888
+          node el10/chime-sdk-render.mjs source.rgb vpc.svg
+          inkscape vpc.svg --export-filename=vpc.png
+          cwebp -quiet -lossless -z 6 vpc.png -o chime-sdk-fidelity-v1.webp
+          sha256sum chime-sdk-fidelity-v1.webp
+          webpinfo chime-sdk-fidelity-v1.webp
+          "$IM" chime-sdk-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
+          "$IM" chime-sdk-fidelity-v1.webp -crop 2840x1110+35+1320 +repage -quality 90 closeup.jpg
+          "$IM" chime-sdk-fidelity-v1.webp -crop 2630x520+2300+3680 +repage -quality 90 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+          base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chime-sdk-fidelity-qa
+          path: |
+            chime-sdk-fidelity-v1.webp
+            vpc.svg
+            preview.jpg
+            closeup.jpg
+            code.jpg
+          retention-days: 14
