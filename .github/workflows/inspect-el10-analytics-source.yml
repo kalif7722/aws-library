@@ -1,0 +1,80 @@
+name: Inspect all Analytics branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-analytics-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: athena
+            source: /el10/analytics/athena.webp
+          - service: datazone
+            source: /el10/analytics/datazone.webp
+          - service: emr
+            source: /el10/analytics/emr.webp
+          - service: finspace
+            source: /el10/analytics/finspace.webp
+          - service: kinesis
+            source: /el10/analytics/kinesis.webp
+          - service: data-firehose
+            source: /el10/analytics/data-firehose.webp
+          - service: kinesis-data-streams
+            source: /el10/analytics/kinesis-data-streams.webp
+          - service: kinesis-video-streams
+            source: /el10/analytics/kinesis-video-streams.webp
+          - service: managed-flink
+            source: /el10/analytics/managed-flink.webp
+          - service: msk
+            source: /el10/analytics/msk.webp
+          - service: opensearch-service
+            source: /el10/analytics/opensearch-service.webp
+          - service: opensearch-serverless
+            source: /el10/analytics/opensearch-serverless.webp
+          - service: redshift
+            source: /el10/analytics/redshift.webp
+          - service: redshift-serverless
+            source: /el10/analytics/redshift-serverless.webp
+          - service: clean-rooms
+            source: /el10/analytics/clean-rooms.webp
+          - service: data-exchange
+            source: /el10/analytics/data-exchange.webp
+          - service: entity-resolution
+            source: /el10/analytics/entity-resolution.webp
+          - service: glue
+            source: /el10/analytics/glue.webp
+          - service: lake-formation
+            source: /el10/analytics/lake-formation.webp
+          - service: amazon-appstream-2
+            source: /el10/compute/amazon-appstream-2.webp
+          - service: aws-glue-data-quality
+            source: /el10/analytics/aws-glue-data-quality.webp
+          - service: amazon-quick-sight
+            source: /el10/ai/amazon-quick-sight.webp
+    steps:
+      - name: Decode exact Analytics original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 && sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
