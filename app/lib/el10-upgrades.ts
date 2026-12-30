@@ -288,6 +288,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/appint-media/medialive.webp": "/el10/8k/medialive-fidelity-v1.webp",
   "/el10/appint-media/mediaconvert.webp": "/el10/8k/mediaconvert-fidelity-v1.webp",
   "/el10/appint-media/mediapackage.webp": "/el10/8k/mediapackage-fidelity-v1.webp",
+  "/el10/appint-media/mediatailor.webp": "/el10/8k/mediatailor-fidelity-v1.webp",
+  "/el10/appint-media/ivs.webp": "/el10/8k/ivs-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
