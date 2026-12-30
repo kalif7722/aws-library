@@ -14,7 +14,7 @@ jobs:
       - name: Install deterministic renderer
         run: |
           sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20
-          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape imagemagick potrace webp fonts-liberation fonts-urw-base35
+          sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 inkscape librsvg2-bin imagemagick potrace webp fonts-liberation fonts-urw-base35
       - name: Render original fidelity at native 8K
         run: |
           set -euo pipefail
@@ -24,7 +24,7 @@ jobs:
           "$IM" original.webp -resize 2048x1152! -alpha off -depth 8 rgb:source.rgb
           test "$(wc -c < source.rgb)" -eq 7077888
           node el10/aws-lambda-at-edge-render.mjs source.rgb vpc.svg
-          inkscape vpc.svg --export-filename=vpc.png
+          rsvg-convert -w 7680 -h 4320 vpc.svg -o vpc.png
           cwebp -quiet -lossless -z 6 vpc.png -o aws-lambda-at-edge-fidelity-v1.webp
           sha256sum aws-lambda-at-edge-fidelity-v1.webp
           webpinfo aws-lambda-at-edge-fidelity-v1.webp
