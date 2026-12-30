@@ -1,0 +1,21 @@
+name: Inspect Analytics streaming original code examples
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-analytics-streaming-code.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: [data-firehose, kinesis, kinesis-data-streams, kinesis-video-streams, managed-flink, msk]
+    steps:
+      - name: Inspect lower source visual from public original
+        run: |
+          curl -fsSL --max-time 60 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/analytics/${{ matrix.slug }}.webp" -o original.webp
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -crop 2048x370+0+782 +repage -resize 3072x555 -quality 95 code.jpg
+          base64 -w 3000 code.jpg | sed 's/^/EL10_SOURCE_CODE_CHUNK /'
