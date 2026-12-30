@@ -296,6 +296,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/other-services/connect-customer.webp": "/el10/8k/connect-customer-fidelity-v1.webp",
   "/el10/backlog/swf.webp": "/el10/8k/swf-fidelity-v1.webp",
   "/el10/amazon-elastic-transcoder.webp": "/el10/8k/amazon-elastic-transcoder-fidelity-v1.webp",
+  "/el10/amazon-pinpoint.webp": "/el10/8k/amazon-pinpoint-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
