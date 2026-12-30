@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: amazon-connect-customer-fidelity-qa
+          name: connect-customer-fidelity-qa
           run-id: 52763441059
           github-token: ${{ github.token }}
           path: staged
@@ -29,10 +29,10 @@ jobs:
           set -euo pipefail
           test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ENDPOINT" && test -n "$R2_BUCKET"
           expected=08ba0894e94f1b093c3933ee6fff71d937bd06cf7175fdb0ac6d0b01a946137f
-          asset=staged/amazon-connect-customer-fidelity-v1.webp
+          asset=staged/connect-customer-fidelity-v1.webp
           echo "$expected  $asset" | sha256sum -c -
           base=https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/8k
-          for name in amazon-connect-customer-fidelity-v1.webp amazon-connect-customer-original-v1.webp; do
+          for name in connect-customer-fidelity-v1.webp connect-customer-original-v1.webp; do
             status=$(curl -sSL --max-time 40 -o existing.webp -w '%{http_code}' "$base/$name")
             case "$status" in
               200) echo "$expected  existing.webp" | sha256sum -c - ;;
