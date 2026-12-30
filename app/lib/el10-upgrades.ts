@@ -304,6 +304,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/appint-media/aws-lambda-at-edge.webp": "/el10/8k/aws-lambda-at-edge-fidelity-v1.webp",
   "/el10/other-services/workspaces-applications.webp": "/el10/8k/workspaces-applications-fidelity-v1.webp",
   "/el10/other-services/aws-repost-private.webp": "/el10/8k/aws-repost-private-fidelity-v1.webp",
+  "/el10/other-services/workspaces-core.webp": "/el10/8k/workspaces-core-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
