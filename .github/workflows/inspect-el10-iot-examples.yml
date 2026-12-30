@@ -17,6 +17,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --max-time 60 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/iot/${{ matrix.slug }}.webp" -o original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq -o Acquire::Retries=2 && sudo apt-get install -y -qq imagemagick; fi
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           w=$("$IM" original.webp -format "%w" info:); h=$("$IM" original.webp -format "%h" info:)
           "$IM" original.webp -crop "${w}x$((h*45/100))+0+$((h*24/100))" +repage -resize 3200x -quality 93 mid.jpg
