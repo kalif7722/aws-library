@@ -160,6 +160,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/networking/site-to-site-vpn.webp": "/el10/8k/site-to-site-vpn-fidelity-v1.webp",
   "/el10/networking/cloud-wan.webp": "/el10/8k/cloud-wan-fidelity-v1.webp",
   "/el10/networking/network-manager.webp": "/el10/8k/network-manager-fidelity-v1.webp",
+  "/el10/networking/client-vpn.webp": "/el10/8k/client-vpn-fidelity-v1.webp",
+  "/el10/networking/vpc-ipam.webp": "/el10/8k/vpc-ipam-fidelity-v1.webp",
+  "/el10/networking/data-transfer-terminal.webp": "/el10/8k/data-transfer-terminal-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
