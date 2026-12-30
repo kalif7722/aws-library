@@ -1,0 +1,19 @@
+name: Inspect DevOps Agent exact source detail
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-devops-agent-source-detail.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decode original source detail
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/developer-tools/aws-devops-agent.webp' -o original.webp
+          echo '69da006db0728f3b5c802e6d0aa2d72570b494da68727b8c8d6eed0c6e16296c  original.webp' | sha256sum -c -
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -crop 375x192+1380+960 +repage -resize 1500x768 -quality 95 detail.jpg
+          base64 -w 3000 detail.jpg | sed 's/^/EL10_SOURCE_DETAIL_CHUNK /'
