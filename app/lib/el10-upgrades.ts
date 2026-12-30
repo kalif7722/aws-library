@@ -178,6 +178,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/networking/egress-only-internet-gateway.webp": "/el10/8k/egress-only-internet-gateway-fidelity-v1.webp",
   "/el10/networking/network-acls.webp": "/el10/8k/network-acls-fidelity-v1.webp",
   "/el10/networking/vpc-reachability-analyzer.webp": "/el10/8k/vpc-reachability-analyzer-fidelity-v1.webp",
+  "/el10/networking/vpc-peering.webp": "/el10/8k/vpc-peering-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
