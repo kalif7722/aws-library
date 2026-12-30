@@ -369,7 +369,7 @@ mt(539,614,282,'Create an egress-only internet gateway:',13.1,700,DNN);flcode(53
 mt(539,663,282,'Describe your EIGWs:',13.1,700,DNN);flcode(538,668,285,21,['aws ec2 describe-egress-only-internet-gateways'],10.9);
 mt(539,707,282,'Delete an EIGW:',13.1,700,DNN);flcode(538,713,285,31,['aws ec2 delete-egress-only-internet-gateway \\','--egress-only-internet-gateway-id eigw-xxxxxxx'],10.7);
 eigh(842,569,284,179,12,'API Example',DNG);mt(849,611,271,'CreateEgressOnlyInternetGateway',12.5,700,DNN);
-flcode(848,620,270,52,['POST /','{','  "Action": "CreateEgressOnlyInternetGateway",','  "Version": "2016-11-15"','}'],8.3);mt(849,686,271,'Response (truncated):',11.3,700,DNN);flcode(848,690,270,54,['{','  "EgressOnlyInternetGateway": {','    "EgressOnlyInternetGatewayId": "eigw-xxxxxxx"','  }','}'],8.1);
+flcode(848,620,270,52,['POST /','{','  "Action": "CreateEgressOnlyInternetGateway",','  "Version": "2016-11-15"','}'],7.8);mt(849,686,271,'Response (truncated):',11.3,700,DNN);flcode(848,690,270,54,['{','  "EgressOnlyInternetGateway": {','    "EgressOnlyInternetGatewayId": "eigw-xxxxxxx"','  }','}'],7.0);
 eigh(1136,569,230,179,13,'Pricing',DNP);
 dnicon([1148,606,29,31],DNT);mt(1186,618,173,['Charged per hour for each EIGW','in your VPC (regional pricing).'],12.2,400,DNN,15);
 dnb(1152,658,205,['No additional data processing charges.',['Significantly lower cost than a','NAT gateway.'],['Check the latest pricing on the','AWS Pricing page.']],12.6,21);
