@@ -182,6 +182,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/developer-tools/infrastructure-composer.webp": "/el10/8k/infrastructure-composer-fidelity-v1.webp",
   "/el10/developer-tools/cloudshell.webp": "/el10/8k/cloudshell-fidelity-v1.webp",
   "/el10/developer-tools/codeartifact.webp": "/el10/8k/codeartifact-fidelity-v1.webp",
+  "/el10/developer-tools/codecommit.webp": "/el10/8k/codecommit-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
