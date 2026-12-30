@@ -311,6 +311,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/other-services/aws-amplify.webp": "/el10/8k/amplify-fidelity-v1.webp",
   "/el10/other-services/amazon-location-service.webp": "/el10/8k/location-service-fidelity-v1.webp",
   "/el10/other-services/amazon-gamelift-servers.webp": "/el10/8k/gamelift-servers-fidelity-v1.webp",
+  "/el10/other-services/amazon-managed-blockchain.webp": "/el10/8k/managed-blockchain-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
