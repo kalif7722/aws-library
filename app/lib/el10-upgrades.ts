@@ -236,6 +236,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/iot/iot-events.webp": "/el10/8k/iot-events-fidelity-v1.webp",
   "/el10/analytics/amazon-quick.webp": "/el10/8k/amazon-quick-fidelity-v1.webp",
   "/el10/ai/augmented-ai.webp": "/el10/8k/augmented-ai-fidelity-v1.webp",
+  "/el10/ai/nova.webp": "/el10/8k/nova-fidelity-v1.webp",
+  "/el10/ai/bedrock.webp": "/el10/8k/bedrock-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
