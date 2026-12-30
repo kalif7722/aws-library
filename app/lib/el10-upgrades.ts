@@ -206,6 +206,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/analytics/kinesis.webp": "/el10/8k/kinesis-fidelity-v1.webp",
   "/el10/analytics/data-firehose.webp": "/el10/8k/data-firehose-fidelity-v1.webp",
   "/el10/analytics/msk.webp": "/el10/8k/msk-fidelity-v1.webp",
+  "/el10/analytics/kinesis-data-streams.webp": "/el10/8k/kinesis-data-streams-fidelity-v1.webp",
   "/el10/analytics/kinesis-video-streams.webp": "/el10/8k/kinesis-video-streams-fidelity-v1.webp",
   "/el10/analytics/managed-flink.webp": "/el10/8k/managed-flink-fidelity-v1.webp",
 };
