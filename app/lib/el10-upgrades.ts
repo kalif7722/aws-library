@@ -193,6 +193,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/developer-tools/x-ray.webp": "/el10/8k/x-ray-fidelity-v1.webp",
   "/el10/ai/kiro.webp": "/el10/8k/kiro-fidelity-v1.webp",
   "/el10/aws-cli.webp": "/el10/8k/aws-cli-fidelity-v1.webp",
+  "/el10/developer-tools/codeguru.webp": "/el10/8k/codeguru-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
