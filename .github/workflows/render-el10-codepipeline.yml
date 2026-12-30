@@ -31,6 +31,8 @@ jobs:
           "$IM" codepipeline-fidelity-v1.webp -resize 1600x900 -quality 85 preview.jpg
           "$IM" codepipeline-fidelity-v1.webp -crop 3250x1070+35+1055 +repage -quality 90 closeup.jpg
           "$IM" codepipeline-fidelity-v1.webp -crop 1020x1240+3635+1200 +repage -quality 90 code.jpg
+          "$IM" original.webp -crop 155x170+970+465 +repage -resize 620x680 -quality 95 source-code.jpg
+          base64 -w 3000 source-code.jpg | sed 's/^/EL10_SOURCE_CODE_CHUNK /'
           base64 -w 3000 code.jpg | sed 's/^/EL10_CODE_CHUNK /'
           base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
           base64 -w 3000 closeup.jpg | sed 's/^/EL10_CLOSEUP_CHUNK /'
