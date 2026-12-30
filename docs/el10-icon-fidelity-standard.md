@@ -1,0 +1,8 @@
+# EL10 icon fidelity acceptance standard
+
+- Keep the original infographic panel geometry, educational content, icon position, category colors, visuals and examples. Never replace an icon with a generic glyph of a different meaning.
+- For real AWS service architecture symbols, reference the AWS-approved architecture icon package (https://aws.amazon.com/architecture/icons/). Prefer its native vector artwork wherever the same service/version and shape match the original. For a legacy or stylized original, preserve that style and its recognizable silhouette instead of silently changing the icon family.
+- Reconstruct non-AWS symbols as clean vector linework using consistent stroke weights, recognizable silhouettes, balanced internal spacing and the original color. No threshold-traced blobs, accidental solid fills, malformed letters, or raster text embedded in icons.
+- Compare each changed icon with the original at fit and native 100% (7680 × 4320); inspect small repeated related-service icons, service logo, arrows, flow nodes, screenshots and legend symbols. Rework any visibly malformed or mismatched icon before release; do not certify pixel identity when icons have been redrawn.
+- Check chart data and legend colors, readable and consistent typography, and panel boundaries; retain screenshots/photos from source where a vector reconstruction would invent detail. Record any unavoidable source-derived raster content or inferred text in the QA ledger.
+- Publish verified lossless WebP to R2, verify public hash and VP8L, update production mapping only after approval criteria pass, and validate OpenSeadragon at native 100%. Missing/corrupt originals must be explicitly documented and left unmodified.
