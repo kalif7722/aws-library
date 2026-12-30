@@ -262,6 +262,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/sagemaker-ground-truth.webp": "/el10/8k/sagemaker-ground-truth-fidelity-v1.webp",
   "/el10/ai/sagemaker-jumpstart.webp": "/el10/8k/sagemaker-jumpstart-fidelity-v1.webp",
   "/el10/ai/sagemaker-model-monitor.webp": "/el10/8k/sagemaker-model-monitor-fidelity-v1.webp",
+  "/el10/ai/sagemaker-model-registry.webp": "/el10/8k/sagemaker-model-registry-fidelity-v1.webp",
+  "/el10/ai/sagemaker-neo.webp": "/el10/8k/sagemaker-neo-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
