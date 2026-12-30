@@ -1,0 +1,31 @@
+name: Recover exact original artwork for AWS CDK and Tools SDK
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/recover-el10-cdk-sdk-source.yml"]
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Read-only exact-source recovery
+        run: |
+          set -euo pipefail
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix el10/ --endpoint-url "$R2_ENDPOINT" --query 'Contents[?contains(Key, `cdk`) || contains(Key, `tools-sdk`) || contains(Key, `tools-and-sdk`) || contains(Key, `development-kit`)].[Key,Size]' --output json
+          sudo apt-get update -qq && sudo apt-get install -y -qq webp python3-pil
+          for slug in aws-cdk aws-tools-sdk; do
+            curl -fsSL --retry 2 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/$slug.webp" -o "$slug.webp"
+            file "$slug.webp"; wc -c "$slug.webp"; sha256sum "$slug.webp"
+            xxd -l 64 "$slug.webp"
+            dwebp "$slug.webp" -o "$slug.png" || true
+            /usr/bin/python3 -c "from PIL import Image; p='$slug.webp'; im=Image.open(p); im.load(); print('PIL',p,im.size); im.convert('RGB').resize((1600,900)).save('$slug.jpg',quality=90)" || true
+            if test -f "$slug.jpg"; then base64 -w 3000 "$slug.jpg" | sed "s/^/EL10_$slug-PREVIEW_CHUNK /"; fi
+          done
