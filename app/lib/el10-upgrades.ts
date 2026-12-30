@@ -240,6 +240,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/bedrock.webp": "/el10/8k/bedrock-fidelity-v1.webp",
   "/el10/ai/comprehend.webp": "/el10/8k/comprehend-fidelity-v1.webp",
   "/el10/ai/comprehend-medical.webp": "/el10/8k/comprehend-medical-fidelity-v1.webp",
+  "/el10/ai/lex.webp": "/el10/8k/lex-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
