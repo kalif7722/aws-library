@@ -213,6 +213,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/analytics/opensearch-serverless.webp": "/el10/8k/opensearch-serverless-fidelity-v1.webp",
   "/el10/analytics/redshift.webp": "/el10/8k/redshift-fidelity-v1.webp",
   "/el10/analytics/redshift-serverless.webp": "/el10/8k/redshift-serverless-fidelity-v1.webp",
+  "/el10/analytics/clean-rooms.webp": "/el10/8k/clean-rooms-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
