@@ -100,6 +100,7 @@ function dfGraph(x,y,w,h,labels=true){path('M'+x+' '+y+'v'+h+'h'+w,'#a7b6c4',.7)
 function smallTile(b,c){let [x,y,w,h]=b;rect(x,y,w,h,c,3);tr([x+3,y+3,w-6,h-6],'#fff','wline',[x+3,y+3,w-6,h-6])}
 
 
+{
 const CBLUE='#0876be',CCYAN='#03a5be',CG='#008d61',CP='#5825bd',CM='#de257a',CR='#d73356',CO='#d97c0b',CY='#c39003',CD='#112c46',CT='#078e89';
 function ch(x,y,w,h,n,t,c){sec=n;sectionHeader=true;rect(x,y,w,h,'#fbfdfe',3,'#d6e7eb',.8);rect(x,y,w,34,c,3);rect(x,y,35,34,c===CBLUE?'#15b5e4':c===CG?'#31d09b':c===CP?'#8456e8':c===CM?'#f561a7':c===CY?'#f5bf34':c===CR?'#f66578':c===CT?'#1ac2b0':'#f4a83b');ic(x+6,y+23,23,String(n),18,700,'#fff');it(x+42,y+23,w-47,t,16,700,'#fff');sectionHeader=false}
 function cx(x,y,w,a,z=12.1,b=500,c=CD,lh=z*1.17){it(x,y,w,a,z,b,c,lh)}
@@ -131,3 +132,5 @@ cf(1132,680,250,194,[1141,684,22,22],'Exam Tips',CR,3);let exam=[['Know the key 
 cf(1390,680,202,194,[1398,684,22,22],'Key Takeaways',CG,4);ck(1401,726,183,[['Amazon Comprehend makes','NLP easy and scalable.'],['Provides pre-built and custom models','for a wide range of text analysis tasks.'],['Supports real-time and async/batch','data processing.'],['Helps extract valuable insights, improve','customer experiences, and enable','smarter applications.'],['Understand its features, pricing,','limitations and how it compares with','Comprehend Medical and Textract','for the AWS exam.']],10.4,13.1);
 sec=0;rect(0,878,1600,22,CD,0);cc(460,893,680,'Amazon Comprehend – Unlock the meaning in your text.',13,700,'#ffbf2c');cx(1327,893,270,'Natural language. Real business value. On AWS.',12,500,'#ffc247');
 fs.writeFileSync(process.argv[3],'<svg xmlns="http://www.w3.org/2000/svg" width="7680" height="4320" viewBox="0 0 1600 900">'+finalText()+'</svg>');
+
+}
