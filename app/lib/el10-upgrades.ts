@@ -164,6 +164,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/networking/vpc-ipam.webp": "/el10/8k/vpc-ipam-fidelity-v1.webp",
   "/el10/networking/data-transfer-terminal.webp": "/el10/8k/data-transfer-terminal-fidelity-v1.webp",
   "/el10/networking/integrated-private-wireless.webp": "/el10/8k/integrated-private-wireless-fidelity-v1.webp",
+  "/el10/networking/private-5g.webp": "/el10/8k/private-5g-fidelity-v1.webp",
+  "/el10/analytics/aws-glue-databrew.webp": "/el10/8k/aws-glue-databrew-fidelity-v1.webp",
+  "/el10/networking/amazon-vpc-ipam.webp": "/el10/8k/amazon-vpc-ipam-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
