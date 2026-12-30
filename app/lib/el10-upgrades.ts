@@ -211,6 +211,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/analytics/managed-flink.webp": "/el10/8k/managed-flink-fidelity-v1.webp",
   "/el10/analytics/opensearch-service.webp": "/el10/8k/opensearch-service-fidelity-v1.webp",
   "/el10/analytics/opensearch-serverless.webp": "/el10/8k/opensearch-serverless-fidelity-v1.webp",
+  "/el10/analytics/redshift.webp": "/el10/8k/redshift-fidelity-v1.webp",
+  "/el10/analytics/redshift-serverless.webp": "/el10/8k/redshift-serverless-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
