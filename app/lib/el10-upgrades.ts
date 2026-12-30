@@ -226,6 +226,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/iot/device-management.webp": "/el10/8k/device-management-fidelity-v1.webp",
   "/el10/iot/expresslink.webp": "/el10/8k/expresslink-fidelity-v1.webp",
   "/el10/iot/fleetwise.webp": "/el10/8k/fleetwise-fidelity-v1.webp",
+  "/el10/iot/greengrass.webp": "/el10/8k/greengrass-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
