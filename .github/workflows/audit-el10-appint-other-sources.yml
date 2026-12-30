@@ -1,0 +1,116 @@
+name: Audit remaining Application Integration and Other service originals
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/audit-el10-appint-other-sources.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - index: 181
+            source: /el10/appint-media/appsync.webp
+          - index: 182
+            source: /el10/appint-media/sns.webp
+          - index: 183
+            source: /el10/appint-media/sqs.webp
+          - index: 184
+            source: /el10/appint-media/mq.webp
+          - index: 185
+            source: /el10/appint-media/appflow.webp
+          - index: 186
+            source: /el10/appint-media/step-functions.webp
+          - index: 187
+            source: /el10/appint-media/mwaa.webp
+          - index: 188
+            source: /el10/appint-media/b2b-data-interchange.webp
+          - index: 189
+            source: /el10/appint-media/deadline-cloud.webp
+          - index: 190
+            source: /el10/appint-media/mediaconnect.webp
+          - index: 191
+            source: /el10/appint-media/mediaconvert.webp
+          - index: 192
+            source: /el10/appint-media/medialive.webp
+          - index: 193
+            source: /el10/appint-media/mediapackage.webp
+          - index: 194
+            source: /el10/appint-media/mediatailor.webp
+          - index: 195
+            source: /el10/appint-media/ivs.webp
+          - index: 196
+            source: /el10/other-services/appfabric.webp
+          - index: 197
+            source: /el10/other-services/chime-sdk.webp
+          - index: 198
+            source: /el10/other-services/connect-customer.webp
+          - index: 199
+            source: /el10/appint-media/amazon-ses.webp
+          - index: 200
+            source: /el10/other-services/workmail.webp
+          - index: 201
+            source: /el10/other-services/aws-managed-services.webp
+          - index: 202
+            source: /el10/other-services/aws-repost-private.webp
+          - index: 203
+            source: /el10/other-services/workspaces-applications.webp
+          - index: 204
+            source: /el10/other-services/amazon-workspaces.webp
+          - index: 205
+            source: /el10/other-services/workspaces-core.webp
+          - index: 206
+            source: /el10/other-services/workspaces-thin-client.webp
+          - index: 208
+            source: /el10/other-services/aws-amplify.webp
+          - index: 209
+            source: /el10/other-services/aws-device-farm.webp
+          - index: 210
+            source: /el10/other-services/amazon-location-service.webp
+          - index: 211
+            source: /el10/other-services/amazon-managed-blockchain.webp
+          - index: 212
+            source: /el10/other-services/amazon-gamelift-servers.webp
+          - index: 213
+            source: /el10/other-services/amazon-braket.webp
+          - index: 214
+            source: /el10/other-services/aws-ground-station.webp
+          - index: 225
+            source: /el10/backlog/swf.webp
+          - index: 226
+            source: /el10/backlog/app-studio.webp
+          - index: 227
+            source: /el10/backlog/supply-chain.webp
+          - index: 228
+            source: /el10/backlog/wickr.webp
+          - index: 252
+            source: /el10/amazon-elastic-transcoder.webp
+          - index: 253
+            source: /el10/amazon-pinpoint.webp
+          - index: 275
+            source: /el10/analytics/amazon-mwaa.webp
+          - index: 276
+            source: /el10/aws-marketplace.webp
+          - index: 308
+            source: /el10/appint-media/aws-app-mesh.webp
+          - index: 316
+            source: /el10/appint-media/aws-lambda-at-edge.webp
+    env:
+      SOURCE_PATH: ${{ matrix.source }}
+      SOURCE_INDEX: ${{ matrix.index }}
+    steps:
+      - name: Fetch original and capture exact source metadata
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 2 --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev${SOURCE_PATH}" -o original.webp
+          sha256sum original.webp
+          file original.webp
+          if command -v magick >/dev/null; then IM=magick; elif command -v convert >/dev/null; then IM=convert; else sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; IM=convert; fi
+          "$IM" original.webp -format 'SOURCE_DIMENSIONS %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900! -quality 90 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_SOURCE_CHUNK /'
