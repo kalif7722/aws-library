@@ -276,6 +276,10 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/amazon-codeguru-security.webp": "/el10/8k/amazon-codeguru-security-fidelity-v1.webp",
   "/el10/ai/amazon-q-business-apps.webp": "/el10/8k/amazon-q-business-apps-fidelity-v1.webp",
   "/el10/appint-media/appsync.webp": "/el10/8k/appsync-fidelity-v1.webp",
+  "/el10/appint-media/sns.webp": "/el10/8k/sns-fidelity-v1.webp",
+  "/el10/appint-media/sqs.webp": "/el10/8k/sqs-fidelity-v1.webp",
+  "/el10/appint-media/mq.webp": "/el10/8k/mq-fidelity-v1.webp",
+  "/el10/appint-media/appflow.webp": "/el10/8k/appflow-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
