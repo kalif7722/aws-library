@@ -19,7 +19,7 @@ jobs:
           const {chromium}=require('playwright');
           (async()=>{const browser=await chromium.launch({headless:true});
           try {
-            for(const [slug,asset] of [['internet-gateways','aws-internet-gateway'],['security-groups','ec2-security-groups']]) {
+            for(const [slug,asset] of [['internet-gateways','aws-internet-gateway'],['amazon-ec2-security-groups','ec2-security-groups']]) {
               const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});let loaded=false;
               page.on('response',r=>{if(r.url().includes('/el10/'))console.log('ASSET '+r.status()+' '+r.url());if(r.url().includes('/el10/8k/'+asset+'-fidelity-v1.webp')&&r.ok())loaded=true});
               const bar=page.locator('.aws-deepzoom-meta').first();
