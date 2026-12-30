@@ -1,0 +1,62 @@
+name: Inspect all Internet of Things branch original EL10 artwork
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-iot-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - service: iot-core
+            source: /el10/iot/iot-core.webp
+          - service: device-defender
+            source: /el10/iot/device-defender.webp
+          - service: device-management
+            source: /el10/iot/device-management.webp
+          - service: expresslink
+            source: /el10/iot/expresslink.webp
+          - service: fleetwise
+            source: /el10/iot/fleetwise.webp
+          - service: greengrass
+            source: /el10/iot/greengrass.webp
+          - service: sitewise
+            source: /el10/iot/sitewise.webp
+          - service: twinmaker
+            source: /el10/iot/twinmaker.webp
+          - service: partner-device-catalog
+            source: /el10/iot/partner-device-catalog.webp
+          - service: freertos
+            source: /el10/iot/freertos.webp
+          - service: aws-iot-things-graph
+            source: /el10/aws-iot-things-graph.webp
+          - service: aws-iot-1-click
+            source: /el10/aws-iot-1-click.webp
+          - service: iot-events
+            source: /el10/iot/iot-events.webp
+    steps:
+      - name: Decode exact Internet of Things original and record SHA256
+        env:
+          SVC: ${{ matrix.service }}
+          SRC: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --max-time 40 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev$SRC" -o original.webp
+          sha256sum original.webp
+          if ! command -v magick >/dev/null && ! command -v convert >/dev/null; then sudo apt-get update -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 && sudo apt-get install -y -qq -o Acquire::Retries=2 -o Acquire::http::Timeout=20 imagemagick; fi
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          "$IM" original.webp -format 'SOURCE %f %wx%h\n' info:
+          "$IM" original.webp -resize 1600x900 -quality 86 preview.jpg
+          base64 -w 3000 preview.jpg | sed 's/^/EL10_PREVIEW_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.service }}-el10-original
+          path: |
+            original.webp
+            preview.jpg
+          retention-days: 30
