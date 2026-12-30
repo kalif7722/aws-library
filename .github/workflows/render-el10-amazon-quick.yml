@@ -23,6 +23,8 @@ jobs:
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
           "$IM" original.webp -resize 2048x1152! -alpha off -depth 8 rgb:source.rgb
           test "$(wc -c < source.rgb)" -eq 7077888
+          "$IM" original.webp -resize 2048x1152! -crop 1024x110+19+1016 +repage -resize 200% -quality 96 source-code.jpg
+          base64 -w 3000 source-code.jpg | sed 's/^/EL10_SOURCE_CODE_CHUNK /'
           node el10/amazon-quick-render.mjs source.rgb vpc.svg
           inkscape vpc.svg --export-filename=vpc.png
           cwebp -quiet -lossless -z 6 vpc.png -o amazon-quick-fidelity-v1.webp
