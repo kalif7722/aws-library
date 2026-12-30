@@ -317,6 +317,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/backlog/supply-chain.webp": "/el10/8k/supply-chain-fidelity-v1.webp",
   "/el10/other-services/amazon-braket.webp": "/el10/8k/braket-fidelity-v1.webp",
   "/el10/backlog/wickr.webp": "/el10/8k/wickr-fidelity-v1.webp",
+  "/el10/aws-marketplace.webp": "/el10/8k/marketplace-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
