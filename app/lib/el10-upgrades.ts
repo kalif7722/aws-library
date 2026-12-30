@@ -254,6 +254,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/ai/healthlake.webp": "/el10/8k/healthlake-fidelity-v1.webp",
   "/el10/ai/healthscribe.webp": "/el10/8k/healthscribe-fidelity-v1.webp",
   "/el10/ai/bedrock-agentcore.webp": "/el10/8k/bedrock-agentcore-fidelity-v1.webp",
+  "/el10/ai/bedrock-prompt-management.webp": "/el10/8k/bedrock-prompt-management-fidelity-v1.webp",
+  "/el10/ai/bedrock-prompt-flows.webp": "/el10/8k/bedrock-prompt-flows-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
