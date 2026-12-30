@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "sourceCommit": "f60d501ba04942cd3823cd030054bc3797b103c2",
-  "status": "140/322 verified live; 2 more Migration replacements public and mapped, awaiting production viewer; all 34 remaining Networking sources decoded, API Gateway renderer started.",
+  "status": "142/322 verified live; Migration & Transfer 9/10 with corrupt SCT source exception; API Gateway 8K public/mapped pending viewer; CloudFront and Cloud Map renders pending QA.",
   "source": "app/services/page.tsx and app/lib/el10-upgrades.ts, prior native viewer confirmations",
   "branchCounts": [
     {
@@ -43,14 +43,14 @@
     {
       "branch": "Migration & Transfer",
       "images": 10,
-      "verifiedLive": 7,
-      "verifiedR2ViewerPending": 2
+      "verifiedLive": 9,
+      "verifiedR2ViewerPending": 0
     },
     {
       "branch": "Networking & Content Delivery",
       "images": 35,
       "verifiedLive": 1,
-      "verifiedR2ViewerPending": 0
+      "verifiedR2ViewerPending": 1
     },
     {
       "branch": "Developer Tools",
@@ -80,7 +80,7 @@
       "branch": "Application Integration & Media",
       "images": 24,
       "verifiedLive": 1,
-      "verifiedR2ViewerPending": 0
+      "verifiedR2ViewerPending": 1
     },
     {
       "branch": "Other Services",
@@ -1917,18 +1917,19 @@
       "branches": [
         "Migration & Transfer"
       ],
-      "status": "verified-R2-awaiting-live-viewer",
+      "status": "verified-live",
       "sourceInspectionRun": "52632718027",
       "sourceAudit": "R2 source audit 52636273949 confirms only exact 515270-byte Transform MGN original; native bottom-edge crop shows all visible bottom panel text recoverable, despite cropped gauge artwork. Rebuild visible source without inventing content.",
       "sourceSha256": "0980d5fc70136b73b7b8ef386273ccb0fc9b2e3b5d531c31e0ab154f33b43282",
       "latestRefinedCommit": "9a2db4f4b139aa73061f3310bbac6e2f46217b0d",
       "latestRefinedRenderRun": "52639966797",
-      "qa": "Fit and native architecture/crowded text inspected; corrected connector and clipping issues. Redrawn glyphs approximate originals rather than pixel identical. Both public aliases checksum and lossless VP8L 7680x4320 confirmed. Awaiting production viewer verification.",
+      "qa": "Fit and native architecture/crowded text inspected; corrected connector and clipping issues. Redrawn glyphs approximate originals rather than pixel identical. Both public aliases checksum and lossless VP8L 7680x4320 confirmed. Production 100% native resolution and correct asset requests verified.",
       "renderQaRun": "52639966797",
       "publishRun": "52640907067",
       "sha256": "f3aaf801fe7671035b98d99be707ba21159ab3277efc6d92412bbd0f0aaa280b",
       "asset": "/el10/8k/transform-mgn-fidelity-v1.webp",
-      "mappingCommit": "4eee11229145b76e87987f42477bd8fb0d6a00f1"
+      "mappingCommit": "4eee11229145b76e87987f42477bd8fb0d6a00f1",
+      "viewerRun": "52641918865"
     },
     {
       "index": 98,
@@ -1937,18 +1938,19 @@
       "branches": [
         "Migration & Transfer"
       ],
-      "status": "verified-R2-awaiting-live-viewer",
+      "status": "verified-live",
       "sourceInspectionRun": "52632718027",
       "sourceAudit": "Mapped original successfully decoded in Migration & Transfer branch audit; reconstruction pending.",
       "sourceSha256": "fe7489e95551acf053734bdfe609f23ba5f01ea8327329b78d648a5a1b6d4317",
       "latestRefinedCommit": "1a451d6aa824f04865a279c217ed598b8b8626b2",
       "latestRefinedRenderRun": "52639059666",
-      "qa": "Fit and native architecture/crowded text inspected; corrected connector and clipping issues. Redrawn glyphs approximate originals rather than pixel identical. Both public aliases checksum and lossless VP8L 7680x4320 confirmed. Awaiting production viewer verification.",
+      "qa": "Fit and native architecture/crowded text inspected; corrected connector and clipping issues. Redrawn glyphs approximate originals rather than pixel identical. Both public aliases checksum and lossless VP8L 7680x4320 confirmed. Production 100% native resolution and correct asset requests verified.",
       "renderQaRun": "52639059666",
       "publishRun": "52640101969",
       "sha256": "d851f84b3968b2e752928f54abafc1f57908dc5f8299cceb9669ad2fded305a7",
       "asset": "/el10/8k/migration-hub-fidelity-v1.webp",
-      "mappingCommit": "4eee11229145b76e87987f42477bd8fb0d6a00f1"
+      "mappingCommit": "4eee11229145b76e87987f42477bd8fb0d6a00f1",
+      "viewerRun": "52641918865"
     },
     {
       "index": 99,
@@ -1979,13 +1981,18 @@
         "Networking & Content Delivery",
         "Application Integration & Media"
       ],
-      "status": "source-fidelity-rework-awaiting-render-QA",
+      "status": "verified-R2-awaiting-live-viewer",
       "sourceInspectionRun": "52639543126",
       "sourceAudit": "Exact original decoded successfully in complete Networking branch audit; individual reconstruction pending.",
       "sourceSha256": "3c1d84463858da201a42bb8bb511bc8302020fbae2fac07749a857eea21287e6",
-      "latestRefinedCommit": "171967b5938629674a7541158dbf7c52f1c8eaf5",
-      "latestRefinedRenderRun": "52640730235",
-      "qa": "Native source reconstruction of 24 panels first render queued; needs visual QA."
+      "latestRefinedCommit": "28758d70037119d50a386bc7ce5e9318c2060771",
+      "latestRefinedRenderRun": "52642057167",
+      "qa": "All 24 original panels reconstructed, fit and native architecture/HTTP input-output examples inspected. Corrected HTTP method colors, table icon spacing, labels and monospace code. Icons are clean vector approximations, not pixel identical. Both public aliases 7680×4320 VP8L SHA verified; viewer check pending.",
+      "renderQaRun": "52642057167",
+      "publishRun": "52642645352",
+      "sha256": "94d61591e74a10d3bad0853a50a55276a8723ecbbc54947b1c42720003c45a39",
+      "asset": "/el10/8k/api-gateway-fidelity-v1.webp",
+      "mappingCommit": "6b2e69f0ab04184a191c9b33a4d1607b672abde4"
     },
     {
       "index": 101,
@@ -1994,10 +2001,13 @@
       "branches": [
         "Networking & Content Delivery"
       ],
-      "status": "pending-fidelity-QA",
+      "status": "source-fidelity-rework-awaiting-render-QA",
       "sourceInspectionRun": "52639543126",
       "sourceAudit": "Exact original decoded successfully in complete Networking branch audit; individual reconstruction pending.",
-      "sourceSha256": "42304ed735d1779a254e882e03ae5666e48fbbaf22a8dcf12ea42d0ab9a841c9"
+      "sourceSha256": "42304ed735d1779a254e882e03ae5666e48fbbaf22a8dcf12ea42d0ab9a841c9",
+      "latestRefinedCommit": "1017d1a0919c1f66434efc829045a55a72548dae",
+      "latestRefinedRenderRun": "52642761790",
+      "qa": "Original 25-panel reconstruction first render, source palette-traced geographic artwork. Second render corrects table clipping, logs spacing and original labels; awaiting visual QA."
     },
     {
       "index": 102,
@@ -2006,10 +2016,13 @@
       "branches": [
         "Networking & Content Delivery"
       ],
-      "status": "pending-fidelity-QA",
+      "status": "source-fidelity-rework-awaiting-render-QA",
       "sourceInspectionRun": "52639543126",
       "sourceAudit": "Exact original decoded successfully in complete Networking branch audit; individual reconstruction pending.",
-      "sourceSha256": "8dc4478065d80e9ceb8ff1f3461c5077b883c07332931ac6b4e4459f3a8bc1fe"
+      "sourceSha256": "8dc4478065d80e9ceb8ff1f3461c5077b883c07332931ac6b4e4459f3a8bc1fe",
+      "latestRefinedCommit": "3774df8012febaf371a0f4cf9ee55c24f783daa2",
+      "latestRefinedRenderRun": "52642508540",
+      "qa": "Original 26-panel reconstruction first render; pending QA."
     },
     {
       "index": 103,
@@ -4659,5 +4672,5 @@
     "sourceAliasRun": "52566490508",
     "nextContainerSourceRun": "52566541181"
   },
-  "nextReviewBatch": "Finish Migration viewer verification; review API Gateway; reconstruct CloudFront, Cloud Map, Direct Connect and Elastic Load Balancing."
+  "nextReviewBatch": "API Gateway live viewer, CloudFront second render, Cloud Map first render, Direct Connect and Elastic Load Balancing reconstruction."
 }
