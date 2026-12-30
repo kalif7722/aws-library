@@ -168,6 +168,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/analytics/aws-glue-databrew.webp": "/el10/8k/aws-glue-databrew-fidelity-v1.webp",
   "/el10/networking/amazon-vpc-ipam.webp": "/el10/8k/amazon-vpc-ipam-fidelity-v1.webp",
   "/el10/networking/elastic-ip-addresses.webp": "/el10/8k/elastic-ip-addresses-fidelity-v1.webp",
+  "/el10/networking/route53-resolver-dns-firewall.webp": "/el10/8k/route53-resolver-dns-firewall-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
