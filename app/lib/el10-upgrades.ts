@@ -220,6 +220,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/analytics/lake-formation.webp": "/el10/8k/lake-formation-fidelity-v1.webp",
   "/el10/analytics/aws-glue-data-quality.webp": "/el10/8k/aws-glue-data-quality-fidelity-v1.webp",
   "/el10/compute/amazon-appstream-2.webp": "/el10/8k/amazon-appstream-2-fidelity-v1.webp",
+  "/el10/ai/amazon-quick-sight.webp": "/el10/8k/amazon-quick-sight-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
