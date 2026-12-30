@@ -329,7 +329,7 @@ rect(0,0,1600,77,'#122c44',0);
 trace([21,8,69,51],white,'white',21,8,69,51);trace([21,8,69,51],DNO,'color',21,8,69,51);
 mt(118,27,312,'Learn  |  Practice  |  Build  |  Get Certified',14,400,white);mt(118,52,310,'Real Skills for a Cloud Career',14,400,white);
 mc(500,44,600,'VPC Flow Logs',45,700,white);mc(452,67,696,'O B S E R V E   •   T R O U B L E S H O O T   •   I M P R O V E   •   S E C U R E   Y O U R  N E T W O R K S',13.4,700,white);
-dnicon([1218,21,49,37],DNB);mt(1286,29,186,'Visibility',15,700,white);mt(1286,46,182,['Leads to','A More Secure Cloud'],15.2,700,'#73d1f5',17);path('M1475 16v50','#4f91ac',1);mt(1500,23,94,['Build','Monitor','Secure'],14,700,white,14);mt(1500,67,94,'with AWS',14,700,'#ffb83e');
+path('M1232 57Q1218 57 1218 45Q1218 34 1228 32Q1230 22 1240 22Q1252 22 1254 33Q1265 31 1267 43Q1270 57 1258 57Z','#2e9cf1',2.3);mt(1286,29,186,'Visibility',15,700,white);mt(1286,46,182,['Leads to','A More Secure Cloud'],15.2,700,'#73d1f5',17);path('M1475 16v50','#4f91ac',1);mt(1500,23,94,['Build','Monitor','Secure'],14,700,white,14);mt(1500,67,94,'with AWS',14,700,'#ffb83e');
 flhead(11,82,300,258,1,'What are VPC Flow Logs?', '#168037');
 mt(22,132,283,['VPC Flow Logs is a feature of Amazon VPC','that captures information about the IP traffic','going to and from network interfaces in your VPC.'],13.6,700,DNN,16);
 rect(21,178,281,115,'#e4f5e6',6);mt(31,199,222,'Flow logs help you with:',13.8,700,'#145426');
@@ -341,7 +341,7 @@ rect(434,191,174,117,'#dceefd',5,'#7cb5db');rect(454,197,46,15,DNB,2);mc(454,208
 dnicon([343,212,36,38],DNN);mc(328,264,67,['Client','(Internet or VPC)'],12.1,700,DNN,13);arrow(390,227,500,227,DNN);arrow(500,241,390,241,DNN);mt(430,261,70,'Traffic in/out',11.8,700,DNN);
 path('M610 233h81',DNN,1.4);for(let i=0;i<12;i++)rect(615+i*6.6,232,3.1,2,white,0);arrow(680,233,691,233,DNN);mc(622,219,67,'Flow log data',11.7,700,DNN);
 rect(695,137,171,188,'#fff',6,'#9ba8b0',1);
-exactBucket([706,148,37,40],'#158d27');mt(752,163,106,['Amazon S3','(long-term storage)'],12.5,700,DNN,15);dnicon([705,210,39,41],DNP,true);mt(752,226,106,['Amazon CloudWatch Logs','(real-time analysis)'],11.8,700,DNN,15);dnicon([705,271,39,40],DNM,true);mt(752,286,106,['Amazon OpenSearch','Service (log analytics)'],12.1,700,DNN,15);
+exactBucket([706,148,37,40],'#158d27');mt(752,163,106,['Amazon S3','(long-term storage)'],12.5,700,DNN,15);dnicon([705,210,39,41],DNP,true);mt(752,226,106,['Amazon CloudWatch','Logs (real-time analysis)'],12.5,700,DNN,15);dnicon([705,271,39,40],DNM,true);mt(752,286,106,['Amazon OpenSearch','Service (log analytics)'],12.5,700,DNN,15);
 flhead(887,82,384,258,3,'Flow Log Record Format',DNO);
 mt(896,123,366,['Each flow log record is a space-separated line with multiple fields.','You can choose the format (default or custom).'],12.1,400,DNN,13);flcode(895,142,367,37,['2 123456789012 eni-0abc123def4567890 10.0.1.10 52.95.110.1','443 54321 6 10 840 1697049273 1697049333 ACCEPT OK'],10.1);
 hubgrid(896,183,365,[['Field (example)','Description'],['version','Flow log version (2 or 3)'],['interface-id','Network interface ID (ENI)'],['srcaddr / dstaddr','Source and destination IP addresses'],['srcport / dstport','Source and destination ports'],['protocol','IANA protocol number (6 = TCP, 17 = UDP)'],['packets / bytes','Number of packets and bytes'],['start / end','Flow start and end time (Unix timestamp)'],['action','ACCEPT or REJECT'],['log-status','OK, NODATA, SKIPDATA, etc.']],[.35,.65],[17,14.5,14.5,14.5,14.5,14.5,14.5,14.5,14.5,14.5],11.6);
