@@ -234,6 +234,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/aws-iot-things-graph.webp": "/el10/8k/aws-iot-things-graph-fidelity-v1.webp",
   "/el10/aws-iot-1-click.webp": "/el10/8k/aws-iot-1-click-fidelity-v1.webp",
   "/el10/iot/iot-events.webp": "/el10/8k/iot-events-fidelity-v1.webp",
+  "/el10/analytics/amazon-quick.webp": "/el10/8k/amazon-quick-fidelity-v1.webp",
+  "/el10/ai/augmented-ai.webp": "/el10/8k/augmented-ai-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
