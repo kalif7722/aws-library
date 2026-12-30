@@ -197,6 +197,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/developer-tools/aws-devops-agent.webp": "/el10/8k/aws-devops-agent-fidelity-v1.webp",
   "/el10/ai/amazon-q.webp": "/el10/8k/amazon-q-fidelity-v1.webp",
   "/el10/developer-tools/strands-agents.webp": "/el10/8k/strands-agents-fidelity-v1.webp",
+  "/el10/developer-tools/aws-sam.webp": "/el10/8k/aws-sam-fidelity-v1.webp",
+  "/el10/developer-tools/aws-cloudformation-guard.webp": "/el10/8k/aws-cloudformation-guard-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
