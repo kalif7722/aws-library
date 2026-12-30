@@ -21,7 +21,7 @@ jobs:
           curl -fsSL --max-time 60 'https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/analytics/kinesis-video-streams.webp' -o original.webp
           echo '11353d178a5d2a08209f25efea0f39901fe69fb44cf8926a01df089626a4439a  original.webp' | sha256sum -c -
           if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
-          "$IM" original.webp -alpha off -depth 8 rgb:source.rgb
+          "$IM" original.webp -resize 2048x1152! -alpha off -depth 8 rgb:source.rgb
           test "$(wc -c < source.rgb)" -eq 7077888
           node el10/kinesis-video-streams-render.mjs source.rgb vpc.svg
           inkscape vpc.svg --export-filename=vpc.png
