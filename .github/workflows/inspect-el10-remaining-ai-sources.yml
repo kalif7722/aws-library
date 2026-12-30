@@ -1,0 +1,35 @@
+name: Inspect remaining AI EL10 exact originals
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-el10-remaining-ai-sources.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ["titan","fraud-detector","amazon-devops-guru","amazon-lookout-for-equipment","amazon-lookout-for-metrics","amazon-lookout-for-vision","amazon-mechanical-turk","amazon-codeguru-security","amazon-q-business-apps"]
+    env:
+      SLUG: ${{ matrix.slug }}
+    steps:
+      - name: Decode exact source and emit reference
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq -o Acquire::Retries=2
+          sudo apt-get install -y -qq imagemagick webp
+          curl -fsSL --max-time 60 "https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/el10/ai/$SLUG.webp" -o original.webp
+          sha256sum original.webp
+          if command -v magick >/dev/null; then IM=magick; else IM=convert; fi
+          identify original.webp
+          "$IM" original.webp -resize 1600x900 -quality 90 original.jpg
+          base64 -w 3000 original.jpg | sed 's/^/EL10_ORIGINAL_CHUNK /'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-${{ matrix.slug }}
+          path: |
+            original.webp
+            original.jpg
+          retention-days: 14
