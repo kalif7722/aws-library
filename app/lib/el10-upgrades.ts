@@ -185,6 +185,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/developer-tools/codecommit.webp": "/el10/8k/codecommit-fidelity-v1.webp",
   "/el10/developer-tools/codebuild.webp": "/el10/8k/codebuild-fidelity-v1.webp",
   "/el10/developer-tools/codedeploy.webp": "/el10/8k/codedeploy-fidelity-v1.webp",
+  "/el10/developer-tools/corretto.webp": "/el10/8k/corretto-fidelity-v1.webp",
+  "/el10/developer-tools/codeconnections.webp": "/el10/8k/codeconnections-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
