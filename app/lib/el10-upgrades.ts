@@ -203,6 +203,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/analytics/datazone.webp": "/el10/8k/datazone-fidelity-v1.webp",
   "/el10/analytics/emr.webp": "/el10/8k/emr-fidelity-v1.webp",
   "/el10/analytics/finspace.webp": "/el10/8k/finspace-fidelity-v1.webp",
+  "/el10/analytics/kinesis.webp": "/el10/8k/kinesis-fidelity-v1.webp",
+  "/el10/analytics/data-firehose.webp": "/el10/8k/data-firehose-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
