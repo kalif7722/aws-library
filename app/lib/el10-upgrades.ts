@@ -173,6 +173,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/networking/vpc-flow-logs.webp": "/el10/8k/vpc-flow-logs-fidelity-v1.webp",
   "/el10/networking/nat-gateways.webp": "/el10/8k/nat-gateways-fidelity-v1.webp",
   "/el10/networking/aws-network-access-analyzer.webp": "/el10/8k/aws-network-access-analyzer-fidelity-v1.webp",
+  "/el10/networking/aws-internet-gateway.webp": "/el10/8k/aws-internet-gateway-fidelity-v1.webp",
+  "/el10/networking/ec2-security-groups.webp": "/el10/8k/ec2-security-groups-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
