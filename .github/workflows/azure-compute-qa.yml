@@ -1,4 +1,4 @@
-name: Final PostgreSQL and MySQL fidelity refinement QA
+name: Azure App Configuration native fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-postgresql-flexible-server
-            renderer: azure-database-for-postgresql-flexible-server-render.mjs
-            hash: c37b2112e8651e38e81128acb3ba7c66d811fb296dde0c163d3d55d1c5fbe7ad
-          - slug: azure-database-for-mysql-flexible-server
-            renderer: azure-database-for-mysql-flexible-server-render.mjs
-            hash: 7cc893f815c2c436c383bb517f005f3e9075fc44937bcec5cd50354069251587
+          - slug: app-configuration
+            renderer: app-configuration-render.mjs
+            hash: ad17c533d6bf32134712359af5cbb8b37110fcbc9c43ba2e880bec89903cdf7b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-database-for-postgresql-flexible-server':[(643,153,1022,510),(1038,133,1249,510),(269,687,627,860),(1269,751,1592,860)],
-            'azure-database-for-mysql-flexible-server':[(598,361,873,524),(10,531,548,748),(554,531,1059,748),(1065,531,1590,748)]
+            'app-configuration':[(790,113,1099,382),(15,391,603,639),(613,391,1097,639),(1013,647,1585,868)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
