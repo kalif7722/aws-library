@@ -1,4 +1,4 @@
-name: Verify live Azure VM Image Builder 8K
+name: Verify live Azure Kubernetes Service 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-vm-image-builder
-            label: Azure VM Image Builder
-            asset: azure-vm-image-builder
+          - slug: azure-kubernetes-service
+            label: Azure Kubernetes Service (AKS)
+            asset: azure-kubernetes-service
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 267db834e96831f8cb95708174e63731b5fecd19
+          ref: 7ecce0a81a0c93b1109ff66eb63e6fb0cf751f64
           sparse-checkout: |
             app/services
             app/azure-services
