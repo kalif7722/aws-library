@@ -1,4 +1,4 @@
-name: Verify MySQL production viewer
+name: Verify SQL Database and Managed Instance production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-mysql
-            label: Azure Database for MySQL
-            asset: azure-database-for-mysql
+          - slug: azure-sql-database
+            label: Azure SQL Database
+            asset: azure-sql-database
+          - slug: azure-sql-managed-instance
+            label: Azure SQL Managed Instance
+            asset: azure-sql-managed-instance
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: bc5f75e4282af64eb8d2342c63e59f1f67868002
+          ref: aa10c0d4129a5a3fb90d24c8d778d7509143ebab
           sparse-checkout: |
             app/services
             app/azure-services
