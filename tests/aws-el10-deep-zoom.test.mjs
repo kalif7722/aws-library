@@ -624,3 +624,13 @@ test('Azure Traffic Manager uses exclusive verified 8K mapping', () => {
 test('Azure Automanage uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-automanage.webp'], '/azure/8k/azure-automanage-fidelity-v1.webp');
 });
+
+
+test('Azure Resource Mover uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-resource-mover.webp'], '/azure/8k/azure-resource-mover-fidelity-v1.webp');
+});
+
+
+test('Update management center uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-update-management-center.webp'], '/azure/8k/update-management-center-fidelity-v1.webp');
+});
