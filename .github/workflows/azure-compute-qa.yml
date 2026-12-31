@@ -1,4 +1,4 @@
-name: Database Migration Service and corrected Redis MariaDB native 8K QA
+name: PostgreSQL Flexible Server and DMS corrected native QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-managed-redis
-            renderer: azure-managed-redis-render.mjs
-            hash: e7d59184f53a1e31ce51e970249953bad69644765e72e0b3457632254e620732
-          - slug: azure-database-for-mariadb
-            renderer: azure-database-for-mariadb-render.mjs
-            hash: 548291259f633d6b0b628b33a069e2594f0b8b00690cb1fa970e5d950f620a89
           - slug: azure-database-migration-service
             renderer: azure-database-migration-service-render.mjs
             hash: 2e60fbd8ca9390e5e0016edd3b45f41621c0b57a13034172d0fd8e6d25043f99
+          - slug: azure-database-for-postgresql-flexible-server
+            renderer: azure-database-for-postgresql-flexible-server-render.mjs
+            hash: c37b2112e8651e38e81128acb3ba7c66d811fb296dde0c163d3d55d1c5fbe7ad
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,9 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-managed-redis':[(1099,359,1592,622),(544,632,824,872),(564,359,852,622),(1340,632,1592,872)],
-            'azure-database-for-mariadb':[(269,354,1056,717),(539,103,796,345),(1065,354,1331,572),(622,727,1350,865)],
-            'azure-database-migration-service':[(838,84,1172,301),(302,308,1000,525),(1007,308,1592,525),(977,710,1592,863)]
+            'azure-database-migration-service':[(838,84,1172,301),(302,308,1000,525),(1007,308,1592,525),(977,710,1592,863)],
+            'azure-database-for-postgresql-flexible-server':[(643,153,1022,510),(1038,133,1249,510),(269,687,627,860),(1269,489,1592,745)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
