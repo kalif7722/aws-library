@@ -1,4 +1,4 @@
-name: Azure Arc final fidelity QA
+name: Azure IoT Edge detailed equipment fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-arc
-            renderer: azure-arc-render.mjs
-            hash: 09c89fbef2977f3f3443fe8d729a4186f90a33fe75cc5f08faa2c955b21833a2
+          - slug: azure-iot-edge
+            renderer: azure-iot-edge-render.mjs
+            hash: 34ad917ab9164dc1502257c58c2199c940486c72d77a57b2c72e29657417efa9
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-arc':[(5,82,640,278),(646,82,1272,278),(610,475,1321,688),(1141,695,1595,869)]
+            'azure-iot-edge':[(4,95,228,403),(910,95,1132,403),(1365,409,1595,678),(4,685,336,883)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
