@@ -279,3 +279,8 @@ test('App Configuration uses exclusive verified 8K mapping', () => {
 test('Azure DevOps uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/developer-tools/azure-devops.webp'], '/azure/8k/azure-devops-fidelity-v1.webp');
 });
+
+
+test('Azure DevTest Labs uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/azure-devtest-labs.webp'], '/azure/8k/azure-devtest-labs-fidelity-v1.webp');
+});
