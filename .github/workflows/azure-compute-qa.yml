@@ -1,4 +1,4 @@
-name: Azure DevTest Labs native QA
+name: Final App Configuration and DevOps fidelity correction QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-devtest-labs
-            renderer: azure-devtest-labs-render.mjs
-            hash: 7e82cbad549bc0b316986eaf3b28b7fe13a93f4007ef3f1c12ec52f0a104cdc7
+          - slug: app-configuration
+            renderer: app-configuration-render.mjs
+            hash: ad17c533d6bf32134712359af5cbb8b37110fcbc9c43ba2e880bec89903cdf7b
+          - slug: azure-devops
+            renderer: azure-devops-render.mjs
+            hash: 37886679a239c8f51730f751325cd13f0825f6d2a2d76585ce83f3408acea923
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-devtest-labs':[(790,95,1359,352),(5,359,540,613),(546,359,1341,613),(1051,618,1594,829)]
+            'app-configuration':[(790,113,1099,382),(15,391,603,639),(613,391,1097,639),(1013,647,1585,868)],
+            'azure-devops':[(905,90,1595,336),(5,343,756,551),(763,343,1595,551),(807,710,1595,876)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
