@@ -219,3 +219,13 @@ test('Azure Database for PostgreSQL uses exclusive verified 8K mapping', () => {
 test('Azure Database for MySQL uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-database-for-mysql.webp'], '/azure/8k/azure-database-for-mysql-fidelity-v1.webp');
 });
+
+
+test('Azure SQL Database uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-sql-database.webp'], '/azure/8k/azure-sql-database-fidelity-v1.webp');
+});
+
+
+test('Azure SQL Managed Instance uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-sql-managed-instance.webp'], '/azure/8k/azure-sql-managed-instance-fidelity-v1.webp');
+});

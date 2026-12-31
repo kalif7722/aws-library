@@ -397,6 +397,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/databases/azure-cosmos-db.webp": "/azure/8k/azure-cosmos-db-fidelity-v1.webp",
   "/azure/databases/azure-database-for-postgresql.webp": "/azure/8k/azure-database-for-postgresql-fidelity-v1.webp",
   "/azure/databases/azure-database-for-mysql.webp": "/azure/8k/azure-database-for-mysql-fidelity-v1.webp",
+  "/azure/databases/azure-sql-database.webp": "/azure/8k/azure-sql-database-fidelity-v1.webp",
+  "/azure/databases/azure-sql-managed-instance.webp": "/azure/8k/azure-sql-managed-instance-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
