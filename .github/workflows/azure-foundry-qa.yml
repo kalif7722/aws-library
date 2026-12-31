@@ -1,4 +1,4 @@
-name: Azure Foundry EL10 fidelity QA
+name: Azure first batch EL10 fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -7,9 +7,22 @@ permissions:
   contents: read
 jobs:
   qa:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: microsoft-foundry
+            renderer: azure-foundry-render.mjs
+            hash: 770b38de7308f048e1473bc6704e53685eedf2fdcfc5da5f702149143e8f58ee
+          - slug: azure-ai-bot-service
+            renderer: azure-ai-bot-service-render.mjs
+            hash: fe9e1e895147804e4cc5f92976e7fb98c7206da83d04e541ca85734610055294
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      SLUG: ${{ matrix.slug }}
+      RENDERER: ${{ matrix.renderer }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
@@ -23,20 +36,21 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/ai-machine-learning/microsoft-foundry.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
-          echo "770b38de7308f048e1473bc6704e53685eedf2fdcfc5da5f702149143e8f58ee  source.webp" | sha256sum -c -
+          aws s3 cp "s3://$R2_BUCKET/azure/ai-machine-learning/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           done
           python3 -c 'from PIL import Image; Image.open("source.webp").convert("RGB").tobytes(); open("source.rgb","wb").write(Image.open("source.webp").convert("RGB").tobytes())'
-          node el10/azure-foundry-render.mjs source.rgb master.svg icons
+          node el10/$RENDERER source.rgb master.svg icons
           inkscape master.svg --export-filename=output.png
-          cwebp -lossless -z 6 output.png -o qa/azure-microsoft-foundry-fidelity-v1.webp
+          cwebp -lossless -z 6 output.png -o qa/$SLUG-fidelity-v1.webp
           sha256sum qa/*.webp
           python3 - <<'PY'
           from PIL import Image
           import base64
           from pathlib import Path
+          import os
           im=Image.open('qa/azure-microsoft-foundry-fidelity-v1.webp').convert('RGB')
           assert im.size==(7680,4320)
           source=Image.open('source.webp').convert('RGB')
@@ -50,5 +64,5 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: azure-foundry-fidelity-qa
+          name: ${{ matrix.slug }}-fidelity-qa
           path: qa/
