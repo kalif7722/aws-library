@@ -299,3 +299,23 @@ test('Azure Pipelines uses exclusive verified 8K mapping', () => {
 test('Visual Studio uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/developer-tools/visual-studio.webp'], '/azure/8k/visual-studio-fidelity-v1.webp');
 });
+
+
+test('Visual Studio Code uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/visual-studio-code.webp'], '/azure/8k/visual-studio-code-fidelity-v1.webp');
+});
+
+
+test('Azure App Testing uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/azure-app-testing.webp'], '/azure/8k/azure-app-testing-fidelity-v1.webp');
+});
+
+
+test('Microsoft Dev Box uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/microsoft-dev-box.webp'], '/azure/8k/microsoft-dev-box-fidelity-v1.webp');
+});
+
+
+test('Azure Deployment Environments uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/azure-deployment-environments.webp'], '/azure/8k/azure-deployment-environments-fidelity-v1.webp');
+});
