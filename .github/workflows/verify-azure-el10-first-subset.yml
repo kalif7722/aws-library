@@ -1,4 +1,4 @@
-name: Verify final Security production viewers
+name: Verify Archive Storage production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,14 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-key-vault
-            label: Azure Key Vault
-            asset: azure-key-vault
-            branch: Security
-          - slug: microsoft-azure-attestation
-            label: Microsoft Azure Attestation
-            asset: microsoft-azure-attestation
-            branch: Security
+          - slug: archive-storage
+            label: Archive Storage
+            asset: archive-storage
+            branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
       BRANCH: ${{ matrix.branch }}
@@ -29,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c72f3af6d62e767967dd26afa27f8c0126842a97
+          ref: 5546a5016c1f79543345ce2a55d3a7073de8ae56
           sparse-checkout: |
             app/services
             app/azure-services
