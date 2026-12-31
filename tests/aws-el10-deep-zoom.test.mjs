@@ -92,7 +92,7 @@ test('minimap is hidden by default, can be toggled without recreating viewer, an
 });
 
 test('Azure QA-approved first subset maps exact service sources to versioned 8K assets', () => {
-  for (const slug of ['microsoft-foundry','azure-ai-bot-service','azure-ai-search']) {
+  for (const slug of ['microsoft-foundry','azure-ai-bot-service','azure-ai-search','azure-databricks','azure-machine-learning']) {
     assert.equal(map['/azure/ai-machine-learning/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
   }
   assert.match(azure, /const exclusiveUpgrade = Boolean\(upgradedImagePath\)/);
