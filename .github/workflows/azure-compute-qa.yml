@@ -1,4 +1,4 @@
-name: Azure Sphere original fidelity QA retry
+name: Azure Maps architecture symbol fidelity final QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-sphere
-            renderer: azure-sphere-render.mjs
-            hash: ef96257196a9f8c4c41c51a1a72df6e48b4aeef76c78448c3a25a96c81c9795e
+          - slug: azure-maps
+            renderer: azure-maps-render.mjs
+            hash: 9d66082f93f34e9213fcda77eb0eb7d32a13df1ef33044c08a48ff42eca0dc5a
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-sphere':[(12,90,639,270),(647,278,1272,462),(939,470,1588,665),(634,674,1588,858)]
+            'azure-maps':[(273,90,800,334),(5,345,527,582),(542,591,1330,778),(5,784,1483,892)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
