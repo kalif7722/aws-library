@@ -1,4 +1,4 @@
-name: Backup Blueprints Lighthouse final icon geometry QA
+name: Azure Migrate original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-backup
-            renderer: azure-backup-render.mjs
-            hash: 1bd84278e2817d95ddedd237c40fc997289939f0acc92d4bf186e558aeae88a1
-          - slug: azure-blueprints
-            renderer: azure-blueprints-render.mjs
-            hash: fb59cbbc76a378433158ed6fbe54de89a7236ce1668740177af7c38ffa50bcd5
-          - slug: azure-lighthouse
-            renderer: azure-lighthouse-render.mjs
-            hash: d566f44b637a812f8fffe9efb5dfc41ca1e3e7615f3c66f01e99dc1af3b260fe
+          - slug: azure-migrate
+            renderer: azure-migrate-render.mjs
+            hash: 53bc042f641fc76193d6232c6d7c0229610d80f27da33ce58740066e58f0ddfa
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,9 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-backup':[(8,109,637,318),(645,327,1275,536),(645,545,1316,710),(8,716,637,873)],
-            'azure-blueprints':[(10,94,655,294),(604,305,1265,495),(300,505,945,699),(10,709,623,890)],
-            'azure-lighthouse':[(10,95,602,282),(610,95,1256,282),(610,486,1316,683),(888,694,1592,864)]
+            'azure-migrate':[(6,65,635,278),(645,287,1277,487),(6,683,635,870),(965,683,1595,870)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
