@@ -1,4 +1,4 @@
-name: Verify Hybrid Azure Local production viewer
+name: Verify Stack Hub and Operator Service Manager production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-local
-            label: Azure Local
-            asset: azure-local
+          - slug: azure-stack-hub
+            label: Azure Stack Hub
+            asset: azure-stack-hub
+          - slug: azure-operator-service-manager
+            label: Azure Operator Service Manager
+            asset: azure-operator-service-manager
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7001c15c30ea3395a34ab67e0e46598c9db3be6a
+          ref: 5c4adbf0f18fb8229e99f5595de50fe5a5128b44
           sparse-checkout: |
             app/services
             app/azure-services
