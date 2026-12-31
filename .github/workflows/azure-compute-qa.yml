@@ -1,4 +1,4 @@
-name: SQL Server Azure VM corrective symbol QA
+name: Static Web Apps 8K fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: sql-server-on-azure-virtual-machines
-            renderer: sql-server-on-azure-virtual-machines-render.mjs
-            hash: c717e86e9f4469a34231ad07d4ad06f13cfc8bf6d3cd8a8080e94f00fa15ff84
+          - slug: static-web-apps
+            renderer: static-web-apps-render.mjs
+            hash: dd24f8d471ded0a6b32f2632a87beb68d7c031804c1717e12fcb4c7ee426318e
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'sql-server-on-azure-virtual-machines':[(980,118,1155,292),(564,345,739,560),(9,800,184,891),(1127,778,1302,892)],
+            'static-web-apps':[(803,124,978,310),(162,361,337,548),(579,353,754,565),(323,745,498,876)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
