@@ -1,4 +1,4 @@
-name: IoT Operations symbol refinement and Windows for IoT QA
+name: Azure Maps and Notification Hubs symbol correction QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-iot-operations
-            renderer: azure-iot-operations-render.mjs
-            hash: c58deb97b114b087ec0c1875b6ccb2b5b29f4823cc9b816fcdb6a0996afd93a2
-          - slug: windows-for-iot
-            renderer: windows-for-iot-render.mjs
-            hash: badf679fe2f6176a6decc68796a4750446fad14510152819d8de461df5d842f1
+          - slug: azure-maps
+            renderer: azure-maps-render.mjs
+            hash: 9d66082f93f34e9213fcda77eb0eb7d32a13df1ef33044c08a48ff42eca0dc5a
+          - slug: notification-hubs
+            renderer: notification-hubs-render.mjs
+            hash: 3ae29afe492acbb1293c425f0a5feb4df7eed4894c5d843f3810833a7a701a1f
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-iot-operations':[(645,72,955,285),(1277,491,1592,678),(8,687,322,871),(1277,687,1592,871)],
-            'windows-for-iot':[(9,82,531,314),(539,551,1328,755),(9,761,538,878),(545,761,1415,878)]
+            'azure-maps':[(273,90,800,334),(5,345,527,582),(542,591,1330,778),(5,784,1483,892)],
+            'notification-hubs':[(962,91,1594,295),(644,300,956,510),(962,515,1594,703),(326,300,640,510)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
