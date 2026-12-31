@@ -14,6 +14,12 @@ jobs:
       matrix:
         index: [0, 1, 2, 3, 4]
     env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
       INDEX: ${{ matrix.index }}
     steps:
       - uses: actions/checkout@v4
@@ -24,13 +30,12 @@ jobs:
       - name: Retrieve exact source and inspection preview
         run: |
           python - <<'PY'
-          import json,os,hashlib,io,urllib.request,urllib.parse,base64
+          import json,os,hashlib,io,subprocess,base64
           from PIL import Image
           row=json.load(open('docs/azure-el10-fidelity-inventory.json'))['rows'][int(os.environ['INDEX'])]
           for path in row['candidates']:
               try:
-                  url='https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev'+urllib.parse.quote(path,safe='/')
-                  with urllib.request.urlopen(url,timeout=35) as response: raw=response.read()
+                  raw=subprocess.check_output(['aws','s3','cp','s3://'+os.environ['R2_BUCKET']+path,'-','--endpoint-url',os.environ['R2_ENDPOINT'],'--only-show-errors'],stderr=subprocess.STDOUT,timeout=45)
                   im=Image.open(io.BytesIO(raw));im.load()
                   print('SOURCE',path,im.size,hashlib.sha256(raw).hexdigest(),flush=True)
                   open('original.webp','wb').write(raw)
