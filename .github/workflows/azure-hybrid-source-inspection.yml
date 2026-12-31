@@ -1,0 +1,68 @@
+name: Inspect original Azure hybrid and multicloud EL10 assets
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-hybrid-source-inspection.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-arc
+            hash: 09c89fbef2977f3f3443fe8d729a4186f90a33fe75cc5f08faa2c955b21833a2
+          - slug: azure-expressroute
+            hash: 953d6730a2a6b66822e87a9f039b19bc871bc80e8dcc9a938c86820673155ad3
+          - slug: azure-iot-edge
+            hash: 34ad917ab9164dc1502257c58c2199c940486c72d77a57b2c72e29657417efa9
+          - slug: microsoft-sentinel
+            hash: ec010aaf1f7629fb8dca4ef422f22ab2f306a7704c492b98bdbde8d38db2c7c8
+          - slug: microsoft-defender-for-cloud
+            hash: d9568a63a3db982aa6220c95fb886111ece90b2ac0c8dc3a78d2f3cc100a83ed
+          - slug: azure-local
+            hash: 6acc0c57c411be52dfbeee25a1afe6d2a58af82ed44748ffa990385fa7c0a65f
+          - slug: azure-stack-hub
+            hash: 81dccc1b3db966510dded27a09f8da9bbb9a02990777ff35ecad843f46deaf8b
+          - slug: azure-stack-edge
+            hash: 8fb4832b69591247135d54113de88ab19708073d284b5ad92799a82c849d1b73
+          - slug: azure-operator-service-manager
+            hash: d888b053afc8dfb919c1b511a7c286feebefff286c7d638892f750ea67405506
+          - slug: azure-operator-nexus
+            hash: 183c6a62057b99f32ce96e0ad8811f1a3ecdafe0fe74952de876d82df3da1658
+          - slug: azure-storage-mover
+            hash: 936cef45837c8bdaa55ad766484ca9bfa24490e9cdc196e0fdf2f8eb85724119
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SLUG: ${{ matrix.slug }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Recover exact mapped source and create review evidence
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET/azure/hybrid-multicloud/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import base64,io
+          im=Image.open('source.webp').convert('RGB')
+          print('SOURCE_SIZE', im.size)
+          def emit(name, image):
+            o=io.BytesIO()
+            image.save(o,format='JPEG',quality=92)
+            s=base64.b64encode(o.getvalue()).decode()
+            for i in range(0,len(s),16000):
+              print('AZ_'+name+'_CHUNK '+s[i:i+16000])
+          emit('SOURCE',im.resize((1600,900),Image.Resampling.LANCZOS))
+          for i,(x,y) in enumerate([(0,0),(1,0),(0,1),(1,1)]):
+            w,h=im.size
+            emit('QUAD'+str(i),im.crop((x*w//2,y*h//2,(x+1)*w//2,(y+1)*h//2)))
+          PY
