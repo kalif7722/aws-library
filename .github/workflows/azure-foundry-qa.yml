@@ -1,4 +1,4 @@
-name: Azure Phi header and Content Understanding QA
+name: Azure Content Understanding and Speech fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: phi-open-models
-            renderer: phi-open-models-render.mjs
-            hash: 6c244f49d0cffc5646020d63529653f3b0c82c9df857a0487810267f39738e68
           - slug: azure-content-understanding-in-foundry-tools
             renderer: azure-content-understanding-in-foundry-tools-render.mjs
             hash: 674fbe5c8a69f276f77f635a4b5fa75b2050c51e9e8d207e1a1bacf813aa8819
+          - slug: azure-speech-in-foundry-tools
+            renderer: azure-speech-in-foundry-tools-render.mjs
+            hash: d1039befb30e83019ce26a3c71f5f72d6b9fdbe369ba2c002a6fc4624d516dd1
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,6 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-speech-in-foundry-tools':[(995,112,1170,240),(617,405,792,542),(612,613,787,735),(18,207,193,312)],
             'azure-content-understanding-in-foundry-tools':[(991,126,1166,245),(560,441,735,555),(17,204,192,305),(617,700,792,801)],
             'phi-open-models':[(1100,6,1275,88),(785,548,960,649),(560,686,735,770),(1325,436,1500,560)],
             'azure-ai-immersive-reader':[(579,126,754,240),(1289,129,1464,242),(500,641,675,766),(1252,642,1427,766)],
