@@ -1,4 +1,4 @@
-name: Cosmos DB for MongoDB original colors and code syntax QA
+name: PostgreSQL original design native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-cosmos-db
-            renderer: azure-cosmos-db-render.mjs
-            hash: b4ddc8e614261f0e6a35817a16a69b1ec721b551962ed50ef643ddbde67d0a3c
+          - slug: azure-database-for-postgresql
+            renderer: azure-database-for-postgresql-render.mjs
+            hash: ba78c58c55f9086865af1263e1b307fd6981d2c3e8fee14d4235dc190f93a6a1
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-cosmos-db':[(0,0,810,107),(778,109,1122,395),(9,405,287,649),(294,405,870,649)],
+            'azure-database-for-postgresql':[(5,104,247,390),(718,104,1127,390),(341,397,616,627),(1037,633,1593,863)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
