@@ -1,4 +1,4 @@
-name: Diagnose Azure Disk Storage production viewer
+name: Verify Elastic SAN and Storage Accounts production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-disk-storage
-            label: Azure Disk Storage
-            asset: azure-disk-storage
+          - slug: azure-elastic-san
+            label: Azure Elastic SAN
+            asset: azure-elastic-san
+            branch: Storage
+          - slug: storage-accounts
+            label: Storage Accounts
+            asset: storage-accounts
             branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 359d72814910fd54fd100360c52a0058fd4b5650
+          ref: 22544d9e6276d3f033bba875ca1e7e79349f0cb4
           sparse-checkout: |
             app/services
             app/azure-services
@@ -55,9 +59,9 @@ jobs:
                 page.setDefaultTimeout(20000);
                 const frame=page.locator('.aws-deepzoom-frame').first(),host=frame.locator('.aws-deepzoom-host'),nav=host.locator('.navigator').first(),meta=frame.locator('.aws-deepzoom-meta');
                 const show=frame.getByRole('button',{name:'Show minimap',exact:true}),hide=frame.getByRole('button',{name:'Hide minimap',exact:true});
-                let seen=[];page.on('requestfailed',r=>console.log('FAILED_RESOURCE',r.url(),r.failure()));page.on('pageerror',e=>console.log('PAGE_ERROR',String(e)));
+                let seen=[];
                 page.on('response',res=>{if(res.status()===200&&res.url().includes('/azure/8k/'))seen.push(res.url())});
-                for(let attempt=0;attempt<3;attempt++){
+                for(let attempt=0;attempt<12;attempt++){
                   try{
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
@@ -69,11 +73,11 @@ jobs:
                     if(!(await selected.isVisible())){await target.waitFor({timeout:10000});await target.click();}
                     await selected.waitFor({timeout:15000});
                     await show.waitFor({timeout:15000});
-                    await page.waitForTimeout(5000);console.log('VIEWER_DIAGNOSTIC',await meta.allTextContents(),await host.count(),await page.locator('.viewer-head').allTextContents(),await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/azure/')).map(e=>[e.name,e.duration,e.transferSize])));await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:30000});
+                    await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
                     assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
-                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'URL',page.url(), 'TITLE',await page.title(),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===2)throw e;await page.waitForTimeout(25000);}
+                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'URL',page.url(), 'TITLE',await page.title(),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===11)throw e;await page.waitForTimeout(25000);}
                 }
                 let css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
                 assert.equal(await host.getAttribute('data-navigator-visible'),'false');
