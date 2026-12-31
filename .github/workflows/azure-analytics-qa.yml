@@ -1,4 +1,4 @@
-name: Azure Analytics Power BI Embedded and HDInsight refinement QA
+name: Azure Analytics PBI HDInsight and Graph Data Connect QA
 on:
   push:
     branches: [el10-release-verification]
@@ -17,6 +17,9 @@ jobs:
           - slug: azure-hdinsight
             renderer: azure-hdinsight-render.mjs
             hash: 9ebcac5fc65709b913fbda869f4d7ba23175d19219d959c1ec35481a9cb70554
+          - slug: microsoft-graph-data-connect
+            renderer: microsoft-graph-data-connect-render.mjs
+            hash: 1c2cfaa04e8857d4b52ffe3e4befc8b8f0932abe1d7e066ed24bc5d2a4e48288
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,6 +60,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'microsoft-graph-data-connect':[(514,128,689,380),(1317,454,1492,649),(626,713,801,861),(885,128,1060,374)],
             'power-bi-embedded':[(514,131,689,353),(505,485,680,670),(1307,500,1482,628),(1363,304,1538,371)],
             'azure-hdinsight':[(603,129,778,337),(1252,476,1427,659),(579,718,754,866),(961,495,1136,637)],
             'azure-event-hubs':[(641,153,788,340),(753,420,928,585),(1107,649,1282,777),(1342,420,1517,582)],
