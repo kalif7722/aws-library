@@ -323,6 +323,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/ai-machine-learning/azure-ai-search.webp": "/azure/8k/azure-ai-search-fidelity-v1.webp",
   "/azure/ai-machine-learning/azure-databricks.webp": "/azure/8k/azure-databricks-fidelity-v1.webp",
   "/azure/ai-machine-learning/azure-machine-learning.webp": "/azure/8k/azure-machine-learning-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-open-datasets.webp": "/azure/8k/azure-open-datasets-fidelity-v1.webp",
+  "/azure/ai-machine-learning/foundry-tools.webp": "/azure/8k/foundry-tools-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-ai-video-indexer.webp": "/azure/8k/azure-ai-video-indexer-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
