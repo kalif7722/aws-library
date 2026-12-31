@@ -434,6 +434,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/hybrid-multicloud/azure-iot-edge.webp": "/azure/8k/azure-iot-edge-fidelity-v1.webp",
   "/azure/hybrid-multicloud/microsoft-sentinel.webp": "/azure/8k/microsoft-sentinel-fidelity-v1.webp",
   "/azure/hybrid-multicloud/microsoft-defender-for-cloud.webp": "/azure/8k/microsoft-defender-for-cloud-fidelity-v1.webp",
+  "/azure/hybrid-multicloud/azure-expressroute.webp": "/azure/8k/azure-expressroute-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

@@ -404,3 +404,8 @@ test('Microsoft Sentinel uses exclusive verified 8K mapping', () => {
 test('Microsoft Defender for Cloud uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/hybrid-multicloud/microsoft-defender-for-cloud.webp'], '/azure/8k/microsoft-defender-for-cloud-fidelity-v1.webp');
 });
+
+
+test('Azure ExpressRoute uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-expressroute.webp'], '/azure/8k/azure-expressroute-fidelity-v1.webp');
+});
