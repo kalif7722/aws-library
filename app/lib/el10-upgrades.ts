@@ -487,6 +487,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/networking/azure-bastion.webp": "/azure/8k/azure-bastion-fidelity-v1.webp",
   "/azure/networking/azure-ddos-protection.webp": "/azure/8k/azure-ddos-protection-fidelity-v1.webp",
   "/azure/networking/azure-dns.webp": "/azure/8k/azure-dns-fidelity-v1.webp",
+  "/azure/networking/azure-firewall.webp": "/azure/8k/azure-firewall-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

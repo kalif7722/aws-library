@@ -669,3 +669,8 @@ test('Azure DDoS Protection uses exclusive verified 8K mapping', () => {
 test('Azure DNS uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-dns.webp'], '/azure/8k/azure-dns-fidelity-v1.webp');
 });
+
+
+test('Azure Firewall uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-firewall.webp'], '/azure/8k/azure-firewall-fidelity-v1.webp');
+});
