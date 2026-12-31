@@ -1,4 +1,4 @@
-name: Azure Pipelines final footer spacing QA
+name: Azure App Testing fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-pipelines
-            renderer: azure-pipelines-render.mjs
-            hash: ce6692cfde4b92999ee183ab91787e611233e1ccfca31b9239240f752d82a18b
+          - slug: azure-app-testing
+            renderer: azure-app-testing-render.mjs
+            hash: dd379d7fdb1cf96b46f833aa0e8e92d371420ebee18bd5f7f0c97e6bade527bb
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-pipelines':[(0,0,906,334),(310,339,877,600),(10,605,1251,794),(10,799,1590,896)]
+            'azure-app-testing':[(6,101,764,303),(770,101,1594,303),(282,310,963,540),(6,546,1594,894)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
