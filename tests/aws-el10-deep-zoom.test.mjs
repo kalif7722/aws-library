@@ -754,3 +754,8 @@ test('Azure App Configuration uses exclusive verified 8K mapping', () => {
 test('Microsoft Defender External Attack Surface Management uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/security/microsoft-defender-external-attack-surface-management.webp'], '/azure/8k/microsoft-defender-external-attack-surface-management-fidelity-v1.webp');
 });
+
+
+test('Azure Cloud HSM uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/security/azure-cloud-hsm.webp'], '/azure/8k/azure-cloud-hsm-fidelity-v1.webp');
+});
