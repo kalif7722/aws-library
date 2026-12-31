@@ -1,4 +1,4 @@
-name: Azure Kubernetes Service native 8K fidelity QA
+name: Azure VM Image Builder final native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-kubernetes-service
-            renderer: azure-kubernetes-service-render.mjs
-            hash: 7dc0eddcd1ec82fba328c8e1e6522e54258cbce872d72ab5ec50fa704f4c2afc
+          - slug: azure-vm-image-builder
+            renderer: vm-image-builder-render.mjs
+            hash: 1bbc4b24f70611adb3bd66535041d549ffc05b1814d00690dfe3d45d4773b89b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-kubernetes-service':[(372,80,796,309),(410,314,796,529),(802,314,1212,529),(1111,717,1592,880)],
+            'azure-vm-image-builder':[(238,90,539,378),(1067,90,1335,378),(254,386,542,647),(834,655,1594,850)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
