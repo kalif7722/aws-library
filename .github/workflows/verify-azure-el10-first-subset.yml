@@ -1,4 +1,4 @@
-name: Verify PostgreSQL production viewer
+name: Verify MySQL production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-postgresql
-            label: Azure Database for PostgreSQL
-            asset: azure-database-for-postgresql
+          - slug: azure-database-for-mysql
+            label: Azure Database for MySQL
+            asset: azure-database-for-mysql
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b2780241af411a00dfe959403950373c64203c61
+          ref: bc5f75e4282af64eb8d2342c63e59f1f67868002
           sparse-checkout: |
             app/services
             app/azure-services
