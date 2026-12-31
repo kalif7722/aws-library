@@ -1,0 +1,108 @@
+name: Management and governance exact source evidence
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-governance-source-evidence.yml"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - slug: azure-copilot
+            source: /azure/management-and-governance/azure-copilot.webp
+            hash: 697e9325a4c4965247fc365c8f8ac705e78d3bae6cb24798748a8add0e0b6d1a
+          - slug: automation
+            source: /azure/management-and-governance/automation.webp
+            hash: 276c6c161e402ccec5ebc139f8b3f5f7884c55f7deee025685e31d7e17a6390c
+          - slug: azure-advisor
+            source: /azure/management-and-governance/azure-advisor.webp
+            hash: 6f0597a9c21a20ccde292316d50d659e423e6381c559cce1e9ab40cc79dfdf7e
+          - slug: defender-external-attack-surface-management
+            source: /azure/management-and-governance/defender-external-attack-surface-management.webp
+            hash: 37dcd4df4e1d96d7581e5eb53af1ecc8f928f83fc2944105495599de9b5f418b
+          - slug: azure-backup
+            source: /azure/management-and-governance/azure-backup.webp
+            hash: 1bd84278e2817d95ddedd237c40fc997289939f0acc92d4bf186e558aeae88a1
+          - slug: azure-blueprints
+            source: /azure/management-and-governance/azure-blueprints.webp
+            hash: fb59cbbc76a378433158ed6fbe54de89a7236ce1668740177af7c38ffa50bcd5
+          - slug: azure-lighthouse
+            source: /azure/management-and-governance/azure-lighthouse.webp
+            hash: d566f44b637a812f8fffe9efb5dfc41ca1e3e7615f3c66f01e99dc1af3b260fe
+          - slug: azure-managed-applications
+            source: /azure/management-and-governance/azure-managed-applications.webp
+            hash: 4479b9d5aefe7d64588de58d3205c99ba9981d52c697572a61a1d163c9cede8b
+          - slug: azure-migrate
+            source: /azure/management-and-governance/azure-migrate.webp
+            hash: 53bc042f641fc76193d6232c6d7c0229610d80f27da33ce58740066e58f0ddfa
+          - slug: azure-policy
+            source: /azure/management-and-governance/azure-policy.webp
+            hash: 58efddc5cfbf70828de43c447b35e6aa5a8d83597a8a0a7e3015e3e1c357af4a
+          - slug: azure-resource-manager
+            source: /azure/management-and-governance/azure-resource-manager.webp
+            hash: a9db7ecf55e21a1f27c0573fe0850cc1532bbc94281f91bad711113f534f5f7d
+          - slug: azure-resource-manager-templates
+            source: /azure/management-and-governance/azure-resource-manager-templates.webp
+            hash: dab10aba69f9d5d2ba3efb89b952747155eef766758c63b7ac06bf9b3100c5d9
+          - slug: azure-site-recovery
+            source: /azure/management-and-governance/azure-site-recovery.webp
+            hash: b1178dd36bd5f3d24158f0ba17a840489c0eeaf419f91a35fcfb5db913938890
+          - slug: cloud-shell
+            source: /azure/management-and-governance/azure-cloud-shell.webp
+            hash: 2241e23d95d5804e9f61f0fca7595e7c4558f7c1698faa8ab6ea4faf5614cb5c
+          - slug: microsoft-cost-management
+            source: /azure/management-and-governance/microsoft-cost-management.webp
+            hash: d18ade2632a471c4f5d49f1745986f25826a37aa6432dc5171cc8f554a35537f
+          - slug: azure-network-watcher
+            source: /azure/management-and-governance/azure-network-watcher.webp
+            hash: 81a15827332dce0f3ef12e0eb87eee619854aa0c0dd4f04786310fe0e0eefc9d
+          - slug: azure-traffic-manager
+            source: /azure/management-and-governance/azure-traffic-manager.webp
+            hash: c1f779a95e47ad159b4ebbd393809890d8da429d42666704b3666ebc18bae124
+          - slug: azure-automanage
+            source: /azure/management-and-governance/azure-automanage.webp
+            hash: f4d67a9cc0ca0e67c00c4a89b2464eff46500fba0355af50dc44a950879b3307
+          - slug: azure-resource-mover
+            source: /azure/management-and-governance/azure-resource-mover.webp
+            hash: e991e989b3a4c799214b302d6fdba0f7e25b34a041b14b6ce354d21f906f1282
+          - slug: update-management-center
+            source: /azure/management-and-governance/azure-update-management-center.webp
+            hash: a3aaf1984f0c5e746e0d1623aa6e2186e2acd2b73317051ff88ae145a7ec7709
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SLUG: ${{ matrix.slug }}
+      SOURCE: ${{ matrix.source }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Recover exact source and record visual evidence
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import base64,io
+          im=Image.open('source.webp').convert('RGB')
+          print('SOURCE_VERIFIED', im.size)
+          w,h=im.size
+          imgs={'SOURCE':im.resize((1600,900),Image.Resampling.LANCZOS)}
+          for i in range(4):
+            x,y=(i%2)*w//2,(i//2)*h//2
+            imgs['QUAD'+str(i)]=im.crop((x,y,x+w//2,y+h//2))
+          for n,img in imgs.items():
+            buf=io.BytesIO()
+            img.save(buf,format='JPEG',quality=94)
+            s=base64.b64encode(buf.getvalue()).decode()
+            for i in range(0,len(s),16000):print('AZ_'+n+'_CHUNK '+s[i:i+16000])
+          PY
