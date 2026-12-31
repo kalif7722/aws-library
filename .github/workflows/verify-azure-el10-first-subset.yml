@@ -1,4 +1,4 @@
-name: Verify Planetary Computer and Foundry Observability production viewer
+name: Verify final four Azure AI branch production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 00f56bab7b4ee6f32dd6f688cbf8bb1ae48a4b03
+          ref: 13a8d8bc6254a644dc258b8293621fd8fae8ea35
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['microsoft-planetary-computer-pro','Microsoft Planetary Computer Pro'],['observability-in-foundry-control-plane','Observability in Foundry Control Plane']];
+          const items=[['azure-sre-agent','Azure SRE Agent'],['azure-vision-in-foundry-tools','Azure Vision in Foundry Tools'],['foundry-iq','Foundry IQ'],['foundry-control-plane','Foundry Control Plane']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
