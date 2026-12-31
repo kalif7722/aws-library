@@ -1,4 +1,4 @@
-name: Verify Integration production viewers
+name: Verify Energy Data Services production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,18 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: event-grid
-            label: Event Grid
-            asset: event-grid
-          - slug: logic-apps
-            label: Logic Apps
-            asset: logic-apps
-          - slug: service-bus
-            label: Service Bus
-            asset: service-bus
-          - slug: azure-web-pubsub
-            label: Azure Web PubSub
-            asset: azure-web-pubsub
+          - slug: microsoft-energy-data-services
+            label: Microsoft Energy Data Services
+            asset: microsoft-energy-data-services
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -32,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 847aaa01c656e0fedec0160a19d9a185326e3e36
+          ref: 9c3c3c65a1838e6bd12957090a33bf7443cf7c3c
           sparse-checkout: |
             app/services
             app/azure-services
