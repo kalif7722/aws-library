@@ -1,4 +1,4 @@
-name: Visual Studio corrected icon and font QA
+name: SDKs corrected language logo fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: visual-studio
-            renderer: visual-studio-render.mjs
-            hash: 793312c23ccefbffced093596175ee7f60651c6b759b30ba13b95b56209ffd16
+          - slug: sdks
+            renderer: sdks-render.mjs
+            hash: 0058eccadfa880a756e2cec04e98b79df1319b5e6c130cf0ee3b79fb02ee254e
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'visual-studio':[(6,74,285,319),(855,74,1594,319),(290,325,983,560),(884,566,1594,743)]
+            'sdks':[(4,87,506,376),(1339,87,1594,376),(4,383,794,650),(4,657,1594,871)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
