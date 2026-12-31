@@ -476,6 +476,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/management-and-governance/azure-cloud-shell.webp": "/azure/8k/cloud-shell-fidelity-v1.webp",
   "/azure/management-and-governance/microsoft-cost-management.webp": "/azure/8k/microsoft-cost-management-fidelity-v1.webp",
   "/azure/management-and-governance/azure-network-watcher.webp": "/azure/8k/azure-network-watcher-fidelity-v1.webp",
+  "/azure/management-and-governance/azure-traffic-manager.webp": "/azure/8k/azure-traffic-manager-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

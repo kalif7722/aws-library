@@ -614,3 +614,8 @@ test('Microsoft Cost Management uses exclusive verified 8K mapping', () => {
 test('Azure Network Watcher uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-network-watcher.webp'], '/azure/8k/azure-network-watcher-fidelity-v1.webp');
 });
+
+
+test('Azure Traffic Manager uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-traffic-manager.webp'], '/azure/8k/azure-traffic-manager-fidelity-v1.webp');
+});
