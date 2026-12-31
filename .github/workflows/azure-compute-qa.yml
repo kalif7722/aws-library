@@ -1,4 +1,4 @@
-name: IoT Hub final source typography and diagram QA
+name: IoT Operations original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-iot-hub
-            renderer: azure-iot-hub-render.mjs
-            hash: 55cc57d46b9d682e139e66293c37a11a747337c33621ab071c3da54c5cde3979
+          - slug: azure-iot-operations
+            renderer: azure-iot-operations-render.mjs
+            hash: c58deb97b114b087ec0c1875b6ccb2b5b29f4823cc9b816fcdb6a0996afd93a2
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-iot-hub':[(1259,79,1596,256),(928,262,1257,455),(874,461,1233,691),(917,697,1299,872)]
+            'azure-iot-operations':[(331,72,636,285),(1277,491,1592,678),(8,687,325,871),(1278,687,1592,871)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
