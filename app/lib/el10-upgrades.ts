@@ -329,6 +329,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/ai-machine-learning/azure-ai-custom-vision.webp": "/azure/8k/azure-ai-custom-vision-fidelity-v1.webp",
   "/azure/ai-machine-learning/data-science-virtual-machines.webp": "/azure/8k/data-science-virtual-machines-fidelity-v1.webp",
   "/azure/ai-machine-learning/azure-language-in-foundry-tools.webp": "/azure/8k/azure-language-in-foundry-tools-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-translator-in-foundry-tools.webp": "/azure/8k/azure-translator-in-foundry-tools-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-openai-in-foundry-models.webp": "/azure/8k/azure-openai-in-foundry-models-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
