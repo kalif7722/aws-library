@@ -1,4 +1,4 @@
-name: Final App Configuration and DevOps fidelity correction QA
+name: Azure Pipelines fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: app-configuration
-            renderer: app-configuration-render.mjs
-            hash: ad17c533d6bf32134712359af5cbb8b37110fcbc9c43ba2e880bec89903cdf7b
-          - slug: azure-devops
-            renderer: azure-devops-render.mjs
-            hash: 37886679a239c8f51730f751325cd13f0825f6d2a2d76585ce83f3408acea923
+          - slug: azure-pipelines
+            renderer: azure-pipelines-render.mjs
+            hash: ce6692cfde4b92999ee183ab91787e611233e1ccfca31b9239240f752d82a18b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'app-configuration':[(790,113,1099,382),(15,391,603,639),(613,391,1097,639),(1013,647,1585,868)],
-            'azure-devops':[(905,90,1595,336),(5,343,756,551),(763,343,1595,551),(807,710,1595,876)]
+            'azure-pipelines':[(909,110,1590,334),(310,339,877,600),(881,339,1590,600),(320,605,1251,896)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
