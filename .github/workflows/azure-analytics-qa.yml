@@ -1,4 +1,4 @@
-name: Azure Analytics batch 1 native layout and Data Factory QA
+name: Azure Analytics Data Lake Storage Data Share and Stream Analytics QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-analysis-services
-            renderer: azure-analysis-services-render.mjs
-            hash: 2638a0847ea61749cb771c31e9d1b6ace63b5c4561de83ed9d08c94ba36d6ac2
-          - slug: azure-data-explorer
-            renderer: azure-data-explorer-render.mjs
-            hash: 780ab22cd9ce1f24e57024cb5b40b1f56f33bce9302e30753e3748b5c63dde79
-          - slug: azure-data-factory
-            renderer: azure-data-factory-render.mjs
-            hash: 961ab184896052e6f830fd689dda56abdd5e76e61efe5707adc4aa08b79ae404
+          - slug: azure-data-lake-storage
+            renderer: azure-data-lake-storage-render.mjs
+            hash: aabf7b16a9bcdaf36311cce6358a5914f8f8b2133f9193a4727c6595e1b67f6d
+          - slug: azure-data-share
+            renderer: azure-data-share-render.mjs
+            hash: 8b72a8d54bb4e6ff22fc69a284368649fdddad5fd299345a6341f70ca8d4eb99
+          - slug: azure-stream-analytics
+            renderer: azure-stream-analytics-render.mjs
+            hash: 8c22c51af12fedfca5c233e3a70ce9bf1547bd348f50f89839ed0058fba45095
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,6 +60,9 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-data-lake-storage':[(522,153,697,331),(405,650,580,757),(10,800,185,878),(575,416,750,564)],
+            'azure-data-share':[(592,129,767,343),(935,616,1110,732),(321,777,496,868),(987,128,1162,335)],
+            'azure-stream-analytics':[(518,128,693,338),(798,416,973,558),(1132,629,1307,775),(1354,128,1529,326)],
             'azure-data-factory':[(612,128,787,336),(1108,129,1283,328),(75,805,250,897),(862,636,1037,760)],
             'azure-analysis-services':[(520,129,695,338),(837,134,1012,330),(1181,639,1356,777),(920,814,1095,898)],
             'azure-data-explorer':[(589,137,764,328),(749,493,924,589),(576,645,751,753),(11,798,186,884)],
