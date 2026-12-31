@@ -1,4 +1,4 @@
-name: Verify three IoT production viewers
+name: Verify final IoT production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-iot-operations
-            label: Azure IoT Operations
-            asset: azure-iot-operations
-          - slug: notification-hubs
-            label: Notification Hubs
-            asset: notification-hubs
-          - slug: windows-for-iot
-            label: Windows for IoT
-            asset: windows-for-iot
+          - slug: azure-maps
+            label: Azure Maps
+            asset: azure-maps
+          - slug: azure-sphere
+            label: Azure Sphere
+            asset: azure-sphere
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e676b5f90cd4892e4db371978c86aa8aa1e0a83f
+          ref: 9c08a7f71b63bff98a85c28dc6ac912b2970267b
           sparse-checkout: |
             app/services
             app/azure-services
