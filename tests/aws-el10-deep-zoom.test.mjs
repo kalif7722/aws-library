@@ -244,3 +244,8 @@ test('Azure Managed Redis uses exclusive verified 8K mapping', () => {
 test('Azure Database for MariaDB uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-database-for-mariadb.webp'], '/azure/8k/azure-database-for-mariadb-fidelity-v1.webp');
 });
+
+
+test('Azure Database Migration Service uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-database-migration-service.webp'], '/azure/8k/azure-database-migration-service-fidelity-v1.webp');
+});

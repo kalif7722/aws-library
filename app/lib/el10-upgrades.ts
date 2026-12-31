@@ -402,6 +402,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/databases/azure-cache-for-redis.webp": "/azure/8k/azure-cache-for-redis-fidelity-v1.webp",
   "/azure/databases/azure-managed-redis.webp": "/azure/8k/azure-managed-redis-fidelity-v1.webp",
   "/azure/databases/azure-database-for-mariadb.webp": "/azure/8k/azure-database-for-mariadb-fidelity-v1.webp",
+  "/azure/databases/azure-database-migration-service.webp": "/azure/8k/azure-database-migration-service-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
