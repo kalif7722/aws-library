@@ -1,4 +1,4 @@
-name: Verify live Spring Apps and Cloud Services 8K
+name: Verify live VMware, Linux and SQL VM 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-spring-apps
-            label: Azure Spring Apps
-            asset: azure-spring-apps
-          - slug: cloud-services
-            label: Cloud Services
-            asset: azure-cloud-services
+          - slug: azure-vmware-solution
+            label: Azure VMware Solution
+            asset: azure-vmware-solution
+          - slug: linux-virtual-machines
+            label: Linux Virtual Machines
+            asset: linux-virtual-machines
+          - slug: sql-server-on-azure-virtual-machines
+            label: SQL Server on Azure Virtual Machines
+            asset: sql-server-on-azure-virtual-machines
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b6e0d50ee57867e1930eeb7aed144bc2f45f4420
+          ref: 71efd385c8e5ed0a1b84e1230fc59c800fe72c38
           sparse-checkout: |
             app/services
             app/azure-services
