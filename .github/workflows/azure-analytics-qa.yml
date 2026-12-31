@@ -1,4 +1,4 @@
-name: Azure Analytics PBI HDInsight and Graph Data Connect QA
+name: Azure Chaos Studio native QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: power-bi-embedded
-            renderer: power-bi-embedded-render.mjs
-            hash: f67e106b3feb2e993d9a09a881b57185507487c429d3003f23703d0ad8f53c8f
-          - slug: azure-hdinsight
-            renderer: azure-hdinsight-render.mjs
-            hash: 9ebcac5fc65709b913fbda869f4d7ba23175d19219d959c1ec35481a9cb70554
-          - slug: microsoft-graph-data-connect
-            renderer: microsoft-graph-data-connect-render.mjs
-            hash: 1c2cfaa04e8857d4b52ffe3e4befc8b8f0932abe1d7e066ed24bc5d2a4e48288
+          - slug: azure-chaos-studio
+            renderer: azure-chaos-studio-render.mjs
+            hash: 1cadd9af3af42d84ee9d7ba1c6f2f614f2be620cb064b38d578fcc07f4d07fcf
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,6 +54,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
             'microsoft-graph-data-connect':[(514,128,689,380),(1317,454,1492,649),(626,713,801,861),(885,128,1060,374)],
             'power-bi-embedded':[(514,131,689,353),(505,485,680,670),(1307,500,1482,628),(1363,304,1538,371)],
             'azure-hdinsight':[(603,129,778,337),(1252,476,1427,659),(579,718,754,866),(961,495,1136,637)],
