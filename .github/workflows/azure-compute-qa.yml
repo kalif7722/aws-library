@@ -1,4 +1,4 @@
-name: Visual Studio Code fidelity QA
+name: Azure Pipelines final footer spacing QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: visual-studio-code
-            renderer: visual-studio-code-render.mjs
-            hash: 5e85181dc7b56aa0cf7ac0dd2ad587d30d704f1d066b042a43b9d4ae520f8bde
+          - slug: azure-pipelines
+            renderer: azure-pipelines-render.mjs
+            hash: ce6692cfde4b92999ee183ab91787e611233e1ccfca31b9239240f752d82a18b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'visual-studio-code':[(792,118,1591,413),(8,423,611,664),(618,423,1591,664),(9,674,1591,889)]
+            'azure-pipelines':[(0,0,906,334),(310,339,877,600),(10,605,1251,794),(10,799,1590,896)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
