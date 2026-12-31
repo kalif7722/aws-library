@@ -704,3 +704,8 @@ test('Azure Virtual Network Manager uses exclusive verified 8K mapping', () => {
 test('Azure NAT Gateway uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-nat-gateway.webp'], '/azure/8k/azure-nat-gateway-fidelity-v1.webp');
 });
+
+
+test('Azure Load Balancer uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-load-balancer.webp'], '/azure/8k/azure-load-balancer-fidelity-v1.webp');
+});
