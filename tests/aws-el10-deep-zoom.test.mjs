@@ -154,3 +154,8 @@ test('Azure VM Image Builder uses the reviewed exclusive 8K path', () => { asser
 
 
 test('Azure Kubernetes Service uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-kubernetes-service.webp'], '/azure/8k/azure-kubernetes-service-fidelity-v1.webp'); });
+
+
+test('Azure Functions uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/compute/azure-functions.webp'], '/azure/8k/azure-functions-fidelity-v1.webp');
+});
