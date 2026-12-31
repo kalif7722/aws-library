@@ -414,3 +414,13 @@ test('Azure ExpressRoute uses exclusive verified 8K mapping', () => {
 test('Azure Local uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/hybrid-multicloud/azure-local.webp'], '/azure/8k/azure-local-fidelity-v1.webp');
 });
+
+
+test('Azure Stack Hub uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-stack-hub.webp'], '/azure/8k/azure-stack-hub-fidelity-v1.webp');
+});
+
+
+test('Azure Operator Service Manager uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-operator-service-manager.webp'], '/azure/8k/azure-operator-service-manager-fidelity-v1.webp');
+});
