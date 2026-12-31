@@ -361,6 +361,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/analytics/power-bi-embedded.webp": "/azure/8k/power-bi-embedded-fidelity-v1.webp",
   "/azure/analytics/azure-hdinsight.webp": "/azure/8k/azure-hdinsight-fidelity-v1.webp",
   "/azure/analytics/microsoft-graph-data-connect.webp": "/azure/8k/microsoft-graph-data-connect-fidelity-v1.webp",
+  "/azure/analytics/azure-chaos-studio.webp": "/azure/8k/azure-chaos-studio-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
