@@ -1,4 +1,4 @@
-name: Verify second Management and Governance production viewers
+name: Verify third Management and Governance production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,18 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-copilot
-            label: Azure Copilot
-            asset: azure-copilot
-          - slug: azure-backup
-            label: Azure Backup
-            asset: azure-backup
-          - slug: azure-blueprints
-            label: Azure Blueprints
-            asset: azure-blueprints
-          - slug: azure-lighthouse
-            label: Azure Lighthouse
-            asset: azure-lighthouse
+          - slug: azure-managed-applications
+            label: Azure Managed Applications
+            asset: azure-managed-applications
+          - slug: azure-migrate
+            label: Azure Migrate
+            asset: azure-migrate
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -32,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3754c76e162e5f0a9a8a367791f98795c8d6740e
+          ref: 3223dfcd1c9fec47f664fc49dda225e0b0d71c4c
           sparse-checkout: |
             app/services
             app/azure-services
