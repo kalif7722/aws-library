@@ -1,0 +1,58 @@
+name: Publish verified Azure EL10 first subset
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/publish-azure-el10-first-subset.yml"]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  publish:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: microsoft-foundry
+            hash: be781c66476ee843f342d0ff6259fdbc275351aae2e131a26cc2e0b142f6a4e0
+          - slug: azure-ai-bot-service
+            hash: d70717d0124577ad4980088c810c14a471c940d8c6bc69fcc6ccc3f8f4cf43cc
+          - slug: azure-ai-search
+            hash: 6b95a4176ec6d46c3d3f7d51cc8543b5fad17f513b2146e1e4ae3787a9de0295
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SLUG: ${{ matrix.slug }}
+      EXPECTED: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.slug }}-fidelity-qa
+          run-id: 52920135399
+          github-token: ${{ github.token }}
+          path: staged
+      - name: Publish reviewed exact SHA and validate public lossless bytes
+        run: |
+          set -euo pipefail
+          test -n "$AWS_ACCESS_KEY_ID" && test -n "$AWS_SECRET_ACCESS_KEY" && test -n "$R2_ENDPOINT" && test -n "$R2_BUCKET"
+          name="$SLUG-fidelity-v1.webp"
+          asset="staged/$name"
+          key="azure/8k/$name"
+          echo "$EXPECTED  $asset" | sha256sum -c -
+          if aws s3api head-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$R2_ENDPOINT" > /dev/null 2> head-error.txt; then
+            aws s3 cp "s3://$R2_BUCKET/$key" existing.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+            echo "$EXPECTED  existing.webp" | sha256sum -c -
+          elif grep -Eq '404|Not Found|NoSuchKey' head-error.txt; then
+            aws s3 cp "$asset" "s3://$R2_BUCKET/$key" --endpoint-url "$R2_ENDPOINT" --content-type image/webp --cache-control "public,max-age=31536000,immutable" --only-show-errors
+          else cat head-error.txt; exit 1; fi
+          aws s3 cp "s3://$R2_BUCKET/$key" verified-s3.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$EXPECTED  verified-s3.webp" | sha256sum -c -
+          url="https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev/$key"
+          curl -fsSL --retry 3 --retry-all-errors --max-time 60 "$url" -o verified.webp
+          echo "$EXPECTED  verified.webp" | sha256sum -c -
+          node -e 'const b=require("fs").readFileSync("verified.webp");let bits=b.readUInt32LE(21);let w=(bits&16383)+1,h=((bits>>>14)&16383)+1;if(b.toString("ascii",0,4)!=="RIFF"||b.toString("ascii",8,16)!=="WEBPVP8L"||b[20]!==47||w!==7680||h!==4320)process.exit(1);console.log("PUBLIC_VERIFIED "+process.argv[1]+" "+w+"x"+h+" VP8L")' "$url"
