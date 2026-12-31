@@ -1,4 +1,4 @@
-name: Azure Test Plans original-matched fidelity QA
+name: Azure Repos and Test Plans native QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,6 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - slug: azure-repos
+            renderer: azure-repos-render.mjs
+            hash: 6439af5f197e4df71c59310f40a0a304040e8b064a844602bf7ceac646abf180
           - slug: azure-test-plans
             renderer: azure-test-plans-render.mjs
             hash: 6f9e8a32482ad17f54cf4342420b957c854a04dcb3141b064dbda680ff869961
@@ -57,6 +60,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-repos':[(769,99,1047,396),(1052,99,1349,396),(331,401,601,667),(1015,671,1326,872)],
             'azure-test-plans':[(755,97,1068,395),(302,405,581,688),(1327,405,1593,688),(1006,696,1321,870)]
           }
           names=['fit','original']
