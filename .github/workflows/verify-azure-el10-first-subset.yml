@@ -1,4 +1,4 @@
-name: Verify SQL Database and Managed Instance production viewer
+name: Verify Cache for Redis production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-sql-database
-            label: Azure SQL Database
-            asset: azure-sql-database
-          - slug: azure-sql-managed-instance
-            label: Azure SQL Managed Instance
-            asset: azure-sql-managed-instance
+          - slug: azure-cache-for-redis
+            label: Azure Cache for Redis
+            asset: azure-cache-for-redis
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: aa10c0d4129a5a3fb90d24c8d778d7509143ebab
+          ref: 5e6a289c7ff1dfe5d652de4da28bfac70943cd01
           sparse-checkout: |
             app/services
             app/azure-services
