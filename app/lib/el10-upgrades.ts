@@ -447,6 +447,10 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/identity/microsoft-entra-external-id.webp": "/azure/8k/microsoft-entra-external-id-fidelity-v1.webp",
   "/azure/integration/api-management.webp": "/azure/8k/api-management-fidelity-v1.webp",
   "/azure/integration/azure-health-data-services.webp": "/azure/8k/azure-health-data-services-fidelity-v1.webp",
+  "/azure/integration/event-grid.webp": "/azure/8k/event-grid-fidelity-v1.webp",
+  "/azure/integration/logic-apps.webp": "/azure/8k/logic-apps-fidelity-v1.webp",
+  "/azure/integration/service-bus.webp": "/azure/8k/service-bus-fidelity-v1.webp",
+  "/azure/integration/azure-web-pubsub.webp": "/azure/8k/azure-web-pubsub-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

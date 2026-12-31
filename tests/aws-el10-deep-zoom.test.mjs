@@ -469,3 +469,23 @@ test('API Management uses exclusive verified 8K mapping', () => {
 test('Azure Health Data Services uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/integration/azure-health-data-services.webp'], '/azure/8k/azure-health-data-services-fidelity-v1.webp');
 });
+
+
+test('Event Grid uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/event-grid.webp'], '/azure/8k/event-grid-fidelity-v1.webp');
+});
+
+
+test('Logic Apps uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/logic-apps.webp'], '/azure/8k/logic-apps-fidelity-v1.webp');
+});
+
+
+test('Service Bus uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/service-bus.webp'], '/azure/8k/service-bus-fidelity-v1.webp');
+});
+
+
+test('Azure Web PubSub uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/azure-web-pubsub.webp'], '/azure/8k/azure-web-pubsub-fidelity-v1.webp');
+});
