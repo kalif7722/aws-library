@@ -1,4 +1,4 @@
-name: Verify Bastion production viewer
+name: Verify DNS and DDoS production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-bastion
-            label: Azure Bastion
-            asset: azure-bastion
+          - slug: azure-ddos-protection
+            label: Azure DDoS Protection
+            asset: azure-ddos-protection
+            branch: Networking
+          - slug: azure-dns
+            label: Azure DNS
+            asset: azure-dns
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 340633f22c91780accd19111570a6c2ab4fc6914
+          ref: 75a1e921558235ad9b6caa8a4f0f8c2cb2461e0f
           sparse-checkout: |
             app/services
             app/azure-services
