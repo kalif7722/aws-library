@@ -127,3 +127,6 @@ test('Azure checks each source alias for a verified exclusive EL10 upgrade', () 
   assert.match(azure, /imageCandidates\.map\(\(path\) => el10UpgradeAssets\[path\]\)\.find\(Boolean\)/);
   assert.equal(map['/azure/compute/azure-linux-virtual-machines.webp'], map['/azure/compute/linux-virtual-machines.webp']);
 });
+
+
+test('Azure Batch uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-batch.webp'], '/azure/8k/azure-batch-fidelity-v1.webp'); });
