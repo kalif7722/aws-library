@@ -1,4 +1,4 @@
-name: Verify Private Link production viewer
+name: Verify Virtual Network production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-private-link
-            label: Azure Private Link
-            asset: azure-private-link
+          - slug: azure-virtual-network
+            label: Azure Virtual Network
+            asset: azure-virtual-network
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 654760423b09467b77e2a6723c3260cce3a28644
+          ref: c04699129ac74ea5eae6d386b5ad3b7585dade04
           sparse-checkout: |
             app/services
             app/azure-services
