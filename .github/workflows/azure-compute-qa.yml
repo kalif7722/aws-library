@@ -1,4 +1,4 @@
-name: Azure Stack Edge fidelity QA
+name: Azure Stack Hub detailed equipment fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-edge
-            renderer: azure-stack-edge-render.mjs
-            hash: 8fb4832b69591247135d54113de88ab19708073d284b5ad92799a82c849d1b73
+          - slug: azure-stack-hub
+            renderer: azure-stack-hub-render.mjs
+            hash: 81dccc1b3db966510dded27a09f8da9bbb9a02990777ff35ecad843f46deaf8b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-stack-edge':[(6,89,320,331),(6,340,320,549),(325,340,639,549),(644,555,1276,732)]
+            'azure-stack-hub':[(293,87,615,304),(950,87,1290,304),(656,516,961,712),(620,720,946,874)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
