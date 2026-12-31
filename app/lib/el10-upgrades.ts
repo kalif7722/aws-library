@@ -376,6 +376,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/compute/sql-server-on-azure-virtual-machines.webp": "/azure/8k/sql-server-on-azure-virtual-machines-fidelity-v1.webp",
   "/azure/compute/azure-linux-virtual-machines.webp": "/azure/8k/linux-virtual-machines-fidelity-v1.webp",
   "/azure/compute/azure-batch.webp": "/azure/8k/azure-batch-fidelity-v1.webp",
+  "/azure/compute/static-web-apps.webp": "/azure/8k/static-web-apps-fidelity-v1.webp",
+  "/azure/compute/azure-virtual-machine-scale-sets.webp": "/azure/8k/azure-virtual-machine-scale-sets-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

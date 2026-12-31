@@ -130,3 +130,9 @@ test('Azure checks each source alias for a verified exclusive EL10 upgrade', () 
 
 
 test('Azure Batch uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-batch.webp'], '/azure/8k/azure-batch-fidelity-v1.webp'); });
+
+
+test('Azure Static Web Apps and VMSS use reviewed exclusive 8K paths', () => {
+  assert.equal(map['/azure/compute/static-web-apps.webp'], '/azure/8k/static-web-apps-fidelity-v1.webp');
+  assert.equal(map['/azure/compute/azure-virtual-machine-scale-sets.webp'], '/azure/8k/azure-virtual-machine-scale-sets-fidelity-v1.webp');
+});
