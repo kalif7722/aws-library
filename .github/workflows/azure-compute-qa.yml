@@ -1,4 +1,4 @@
-name: Azure container services corrected QA
+name: Nutanix NC2 fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-container-instances
-            renderer: azure-container-instances-render.mjs
-            hash: 71e5d4665c14413147b0538948e86ec7553d27b177fadf2afeff2c23ac43e148
-          - slug: azure-container-apps
-            renderer: azure-container-apps-render.mjs
-            hash: daa033d5592df102254fca2e7ba2ac3dfa1b5dac6fe94404a3adf3768fa34cf9
+          - slug: nutanix-cloud-clusters
+            renderer: nutanix-cloud-clusters-render.mjs
+            hash: 6263f19ab8483450efad69b2d593e797ea5406da12dda2ae10717f3db17fbe8e
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-container-instances':[(405,523,795,715),(406,314,796,518),(713,719,1591,880),(800,80,1194,310)],
-            'azure-container-apps':[(0,75,399,277),(0,635,399,787),(0,789,906,900),(907,789,1600,900)],
+            'nutanix-cloud-clusters':[(843,121,1224,330),(590,338,835,574),(1240,583,1587,745),(15,755,958,877)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
