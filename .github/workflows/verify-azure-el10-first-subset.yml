@@ -1,4 +1,4 @@
-name: Verify five Analytics viewers with exact route and menu names
+name: Verify live Power BI Embedded native deep zoom
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7624f5bfd7f00bf6ebfa76a67b2e1e6cf97f88aa
+          ref: 117bd7838088a1a0f3f5c43ce35e8776abf34373
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-data-share','Azure Data Share'],['data-catalog','Data Catalog','azure-data-catalog'],['azure-synapse-analytics','Azure Synapse Analytics'],['event-hubs','Event Hubs','azure-event-hubs'],['data-lake-analytics','Data Lake Analytics']];
+          const items=[['power-bi-embedded','Power BI Embedded']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
@@ -44,7 +44,7 @@ jobs:
                 const show=frame.getByRole('button',{name:'Show minimap',exact:true}),hide=frame.getByRole('button',{name:'Hide minimap',exact:true});
                 let seen=[];
                 page.on('response',res=>{if(res.status()===200&&res.url().includes('/azure/8k/'))seen.push(res.url())});
-                for(let attempt=0;attempt<20;attempt++){
+                for(let attempt=0;attempt<6;attempt++){
                   try{
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
@@ -56,7 +56,7 @@ jobs:
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
                     assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
-                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e));if(attempt===19)throw e;await page.waitForTimeout(25000);}
+                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e));if(attempt===5)throw e;await page.waitForTimeout(25000);}
                 }
                 let css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
                 assert.equal(await host.getAttribute('data-navigator-visible'),'false');
