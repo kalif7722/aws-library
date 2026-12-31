@@ -1,4 +1,4 @@
-name: Attestation corrected glyphs fidelity QA
+name: Attestation original fidelity QA 3
 on:
   push:
     branches: [el10-release-verification]
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'microsoft-azure-attestation':[(923,380,1147,472),(1159,363,1590,474)]
+            'microsoft-azure-attestation':[(924,382,1145,471),(1168,365,1581,475)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
@@ -66,7 +66,7 @@ jobs:
             pair=Image.new('RGB',(crop.width,crop.height*2),'white')
             pair.paste(org,(0,0));pair.paste(crop,(0,crop.height))
             n='native'+str(i)
-            pair.save('qa/'+n+'.jpg',quality=80)
+            pair.save('qa/'+n+'.jpg',quality=76)
             names.append(n)
           for n in names:
             s=base64.b64encode(Path('qa/'+n+'.jpg').read_bytes()).decode()
