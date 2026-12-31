@@ -1,4 +1,4 @@
-name: Verify VPN Gateway production viewer
+name: Verify Azure Enclave production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-vpn-gateway
-            label: Azure VPN Gateway
-            asset: azure-vpn-gateway
+          - slug: azure-enclave
+            label: Azure Enclave
+            asset: azure-enclave
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 560cbff5e5c376040f48fe9762871fbb86633d18
+          ref: 4b4467fe0fd4d225aa8a88a016bfe4c26bb8a34c
           sparse-checkout: |
             app/services
             app/azure-services
