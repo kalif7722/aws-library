@@ -1,4 +1,4 @@
-name: Azure Linux corrected central artwork QA
+name: Azure Red Hat OpenShift original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-linux
-            renderer: azure-linux-render.mjs
-            hash: 196bcf6b31ab1f5728f3c4c374c8729bb78d1c8eac6b818ea73288d3289b4317
+          - slug: azure-red-hat-openshift
+            renderer: azure-red-hat-openshift-render.mjs
+            hash: 5e260d1f2c4b4c977ade77a2044539ba28f196ae052f6231774b2193026e33fd
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-linux':[(0,0,1600,163),(548,334,1052,733),(1063,681,1590,856),(9,507,537,856)],
+            'azure-red-hat-openshift':[(391,78,805,307),(1198,308,1599,542),(391,544,805,742),(1154,743,1599,875)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
