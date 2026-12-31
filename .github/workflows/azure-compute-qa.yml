@@ -1,4 +1,4 @@
-name: Azure Operator Nexus final memory hook review
+name: Azure Stack Edge final memory hook fidelity
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-operator-nexus
-            renderer: azure-operator-nexus-render.mjs
-            hash: 183c6a62057b99f32ce96e0ad8811f1a3ecdafe0fe74952de876d82df3da1658
+          - slug: azure-stack-edge
+            renderer: azure-stack-edge-render.mjs
+            hash: 8fb4832b69591247135d54113de88ab19708073d284b5ad92799a82c849d1b73
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-operator-nexus':[(1363,746,1592,879),(332,521,804,738)]
+            'azure-stack-edge':[(1280,739,1595,877),(644,555,959,732)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
