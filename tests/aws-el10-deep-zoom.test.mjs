@@ -269,3 +269,13 @@ test('Azure Database for PostgreSQL Flexible Server uses exclusive verified 8K m
 test('Azure Database for MySQL Flexible Server uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-database-for-mysql-flexible-server.webp'], '/azure/8k/azure-database-for-mysql-flexible-server-fidelity-v1.webp');
 });
+
+
+test('App Configuration uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/app-configuration.webp'], '/azure/8k/app-configuration-fidelity-v1.webp');
+});
+
+
+test('Azure DevOps uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/azure-devops.webp'], '/azure/8k/azure-devops-fidelity-v1.webp');
+});

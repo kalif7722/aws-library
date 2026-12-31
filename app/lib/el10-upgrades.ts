@@ -407,6 +407,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/databases/azure-confidential-ledger.webp": "/azure/8k/azure-confidential-ledger-fidelity-v1.webp",
   "/azure/databases/azure-database-for-postgresql-flexible-server.webp": "/azure/8k/azure-database-for-postgresql-flexible-server-fidelity-v1.webp",
   "/azure/databases/azure-database-for-mysql-flexible-server.webp": "/azure/8k/azure-database-for-mysql-flexible-server-fidelity-v1.webp",
+  "/azure/developer-tools/app-configuration.webp": "/azure/8k/app-configuration-fidelity-v1.webp",
+  "/azure/developer-tools/azure-devops.webp": "/azure/8k/azure-devops-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
