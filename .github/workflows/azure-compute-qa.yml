@@ -1,4 +1,4 @@
-name: Cloud Shell and Cost Management icon fidelity refinements
+name: Network Watcher and Traffic Manager final visual refinements
 on:
   push:
     branches: [el10-release-verification]
@@ -11,14 +11,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: cloud-shell
-            renderer: cloud-shell-render.mjs
-            hash: 2241e23d95d5804e9f61f0fca7595e7c4558f7c1698faa8ab6ea4faf5614cb5c
-            source: azure/management-and-governance/azure-cloud-shell.webp
-          - slug: microsoft-cost-management
-            renderer: microsoft-cost-management-render.mjs
-            hash: d18ade2632a471c4f5d49f1745986f25826a37aa6432dc5171cc8f554a35537f
-            source: azure/management-and-governance/microsoft-cost-management.webp
+          - slug: azure-network-watcher
+            renderer: azure-network-watcher-render.mjs
+            hash: 81a15827332dce0f3ef12e0eb87eee619854aa0c0dd4f04786310fe0e0eefc9d
+            source: azure/management-and-governance/azure-network-watcher.webp
+          - slug: azure-traffic-manager
+            renderer: azure-traffic-manager-render.mjs
+            hash: c1f779a95e47ad159b4ebbd393809890d8da429d42666704b3666ebc18bae124
+            source: azure/management-and-governance/azure-traffic-manager.webp
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,8 +63,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'cloud-shell':[(6,97,640,300),(644,307,1594,502),(963,307,1594,502),(6,694,1594,873)],
-            'microsoft-cost-management':[(11,107,641,287),(11,486,641,661),(11,671,671,853),(682,671,1590,853)]
+            'azure-network-watcher':[(6,73,709,370),(1156,73,1595,370),(988,555,1322,725),(1062,731,1594,880)],
+            'azure-traffic-manager':[(5,87,805,318),(293,328,796,586),(802,328,1308,586),(1297,752,1594,894)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
