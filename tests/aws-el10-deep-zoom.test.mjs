@@ -184,3 +184,18 @@ test('Azure Linux uses exclusive verified 8K mapping', () => {
 test('Azure Container Storage uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/containers/azure-container-storage.webp'], '/azure/8k/azure-container-storage-fidelity-v1.webp');
 });
+
+
+test('Azure Container Registry uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/containers/azure-container-registry.webp'], '/azure/8k/azure-container-registry-fidelity-v1.webp');
+});
+
+
+test('Azure Red Hat OpenShift uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/containers/azure-red-hat-openshift.webp'], '/azure/8k/azure-red-hat-openshift-fidelity-v1.webp');
+});
+
+
+test('Azure Service Fabric uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/containers/azure-service-fabric.webp'], '/azure/8k/azure-service-fabric-fidelity-v1.webp');
+});
