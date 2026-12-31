@@ -318,6 +318,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/el10/other-services/amazon-braket.webp": "/el10/8k/braket-fidelity-v1.webp",
   "/el10/backlog/wickr.webp": "/el10/8k/wickr-fidelity-v1.webp",
   "/el10/aws-marketplace.webp": "/el10/8k/marketplace-fidelity-v1.webp",
+  "/azure/ai-machine-learning/microsoft-foundry.webp": "/azure/8k/microsoft-foundry-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-ai-bot-service.webp": "/azure/8k/azure-ai-bot-service-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-ai-search.webp": "/azure/8k/azure-ai-search-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

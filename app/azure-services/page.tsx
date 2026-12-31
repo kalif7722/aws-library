@@ -55,7 +55,9 @@ export default function AzureServicesPage() {
   }, [query, searchEntries]);
   const imageCandidates = selected ? azureAssetPaths(selected) : [];
   const imagePath = imageCandidates[0] || "";
-  const currentImage = imagePath ? azureAssetUrl(el10UpgradeAssets[imagePath] ?? imagePath) : "";
+  const upgradedImagePath = imagePath ? el10UpgradeAssets[imagePath] : undefined;
+  const exclusiveUpgrade = Boolean(upgradedImagePath);
+  const currentImage = imagePath ? azureAssetUrl(upgradedImagePath ?? imagePath) : "";
   const hasImage = Boolean(selected && currentImage);
 
   useEffect(() => {
@@ -107,7 +109,7 @@ export default function AzureServicesPage() {
 
         {selected && <article className="viewer azure-viewer" style={{ "--service-accent": "#0078d4" } as React.CSSProperties}>
           <div className="viewer-head"><div><p>Selected Azure service</p><h2>{selected.name}</h2><small className="azure-branch-context">{branch?.title}</small></div><div className="azure-viewer-actions"><span className={"azure-status " + (hasImage ? "ready" : "pending")}>{hasImage ? "Visual available" : "Visual pending"}</span><button type="button" className="visual-toggle" onClick={() => { setVisualVisible((visible) => !visible); }}>{visualVisible ? "Hide visual ↑" : "Show visual ↓"}</button></div></div>
-          <section className="azure-el10-section" aria-label={selected.name + " visual"}><div className="azure-el10-heading"><div><p>EL10 SERVICE VISUAL</p><span>Scroll to zoom, drag to pan, or open full screen.</span></div></div>{visualVisible && (hasImage ? <AwsDeepZoomVisual key={selected.slug} source={currentImage} fallbackSource={azureAssetUrl(imagePath)} fallbackSources={imageCandidates.slice(1).map(azureAssetUrl)} label={selected.name + " Azure study visual"} /> : <div className="azure-pending-card"><strong>{ready(selected) ? "Visual is being connected" : "Visual not ready yet"}</strong><p>This service remains available in the branch menu. Its guide will appear as soon as a matching R2 image is available.</p></div>)}</section>
+          <section className="azure-el10-section" aria-label={selected.name + " visual"}><div className="azure-el10-heading"><div><p>EL10 SERVICE VISUAL</p><span>Scroll to zoom, drag to pan, or open full screen.</span></div></div>{visualVisible && (hasImage ? <AwsDeepZoomVisual key={selected.slug} source={currentImage} fallbackSource={exclusiveUpgrade ? currentImage : azureAssetUrl(imagePath)} fallbackSources={exclusiveUpgrade ? [] : imageCandidates.slice(1).map(azureAssetUrl)} label={selected.name + " Azure study visual"} /> : <div className="azure-pending-card"><strong>{ready(selected) ? "Visual is being connected" : "Visual not ready yet"}</strong><p>This service remains available in the branch menu. Its guide will appear as soon as a matching R2 image is available.</p></div>)}</section>
           <p className="viewer-note">Choose any branch from the left rail or search globally. Use the zoom controls or full screen to study the visual.</p>
         <AzureServiceLearningDetails serviceName={selected.name} /></article>}
       </section>

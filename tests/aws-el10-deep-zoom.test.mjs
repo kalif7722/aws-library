@@ -14,7 +14,8 @@ test('EL10 zoom viewer is shared across AWS, Azure, and Google Cloud', () => {
   assert.match(page, /<AwsDeepZoomVisual source=\{assetUrl\(upgraded \?\? service\.file\)\}/);
   assert.doesNotMatch(page, /branches\.includes\(branches\[0\]\.title\)/);
   assert.match(azure, /<AwsDeepZoomVisual key=\{selected\.slug\}/);
-  assert.match(azure, /fallbackSources=\{imageCandidates\.slice\(1\)\.map\(azureAssetUrl\)\}/);
+  assert.match(azure, /fallbackSource=\{exclusiveUpgrade \? currentImage : azureAssetUrl\(imagePath\)\}/);
+  assert.match(azure, /fallbackSources=\{exclusiveUpgrade \? \[\] : imageCandidates\.slice\(1\)\.map\(azureAssetUrl\)\}/);
   assert.match(gcp, /visual guide"\} discover deepZoom/);
   assert.match(gcp, /if \(deepZoom && available\)/);
   assert.match(manifest.dependencies.openseadragon, /^6\.1\.1$/);
@@ -88,4 +89,11 @@ test('minimap is hidden by default, can be toggled without recreating viewer, an
   assert.match(viewer, /data-navigator-visible=\{navigatorVisible\}/);
   assert.doesNotMatch(viewer, /\[source, candidateKey, tileSource, expanded, navigatorVisible\]/);
   assert.match(css, /\[data-navigator-visible="false"\] \.navigator \{[^}]*visibility: hidden !important;[^}]*pointer-events: none !important;/);
+});
+
+test('Azure QA-approved first subset maps exact service sources to versioned 8K assets', () => {
+  for (const slug of ['microsoft-foundry','azure-ai-bot-service','azure-ai-search']) {
+    assert.equal(map['/azure/ai-machine-learning/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
+  }
+  assert.match(azure, /const exclusiveUpgrade = Boolean\(upgradedImagePath\)/);
 });
