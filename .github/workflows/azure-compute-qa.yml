@@ -1,4 +1,4 @@
-name: PostgreSQL original design native 8K QA
+name: MySQL original design native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-postgresql
-            renderer: azure-database-for-postgresql-render.mjs
-            hash: ba78c58c55f9086865af1263e1b307fd6981d2c3e8fee14d4235dc190f93a6a1
+          - slug: azure-database-for-mysql
+            renderer: azure-database-for-mysql-render.mjs
+            hash: 4712cd22928317710d81dca9b148a8abe33de6dbafbafb483d2428938100fb05
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-database-for-postgresql':[(5,104,247,390),(718,104,1127,390),(341,397,616,627),(1037,633,1593,863)],
+            'azure-database-for-mysql':[(820,90,1243,314),(315,321,660,540),(667,321,1017,540),(315,742,731,873)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
