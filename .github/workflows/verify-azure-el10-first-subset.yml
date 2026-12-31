@@ -1,4 +1,4 @@
-name: Verify Integration first subset production viewers
+name: Verify Integration production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: api-management
-            label: API Management
-            asset: api-management
-          - slug: azure-health-data-services
-            label: Azure Health Data Services
-            asset: azure-health-data-services
+          - slug: event-grid
+            label: Event Grid
+            asset: event-grid
+          - slug: logic-apps
+            label: Logic Apps
+            asset: logic-apps
+          - slug: service-bus
+            label: Service Bus
+            asset: service-bus
+          - slug: azure-web-pubsub
+            label: Azure Web PubSub
+            asset: azure-web-pubsub
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: da233a058d5a04687b6839b80fcf645f9381db90
+          ref: 847aaa01c656e0fedec0160a19d9a185326e3e36
           sparse-checkout: |
             app/services
             app/azure-services
