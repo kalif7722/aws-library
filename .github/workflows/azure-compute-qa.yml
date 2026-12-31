@@ -1,4 +1,4 @@
-name: Artifact Signing spacing and fidelity recheck
+name: Playwright Testing browser icon and status metric recheck
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: artifact-signing
-            renderer: artifact-signing-render.mjs
-            hash: b8cc681753cbd76be7852058780e6bc7242cb04d241e5d55f6ad6533d7fe0667
+          - slug: microsoft-playwright-testing
+            renderer: microsoft-playwright-testing-render.mjs
+            hash: 87701d40fbd5d31d777cdf651a467a128de3b9d799cb0a1802bea5b7cc5df51e
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'artifact-signing':[(9,698,266,861),(936,94,1398,312),(1178,319,1592,518),(1253,698,1591,861)]
+            'microsoft-playwright-testing':[(850,80,1296,341),(633,348,917,596),(9,602,424,775),(784,602,1039,775)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
