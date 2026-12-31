@@ -1,4 +1,4 @@
-name: Azure Monitor final six icon rendering QA
+name: Azure Repos original-matched fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-monitor
-            renderer: azure-monitor-render.mjs
-            hash: 392456857684d418b67b88d945b70ce41835299d54ff48ee474f43d60ef571a8
+          - slug: azure-repos
+            renderer: azure-repos-render.mjs
+            hash: 6439af5f197e4df71c59310f40a0a304040e8b064a844602bf7ceac646abf180
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-monitor':[(509,81,750,363),(755,81,1109,363),(622,370,828,635),(1087,370,1594,635)]
+            'azure-repos':[(769,99,1047,396),(1052,99,1349,396),(331,401,601,667),(1015,671,1326,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
