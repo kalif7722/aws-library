@@ -1,4 +1,4 @@
-name: Verify Managed Redis and MariaDB production viewers
+name: Verify DMS production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-managed-redis
-            label: Azure Managed Redis
-            asset: azure-managed-redis
-          - slug: azure-database-for-mariadb
-            label: Azure Database for MariaDB
-            asset: azure-database-for-mariadb
+          - slug: azure-database-migration-service
+            label: Azure Database Migration Service
+            asset: azure-database-migration-service
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f2ef9e3fb9217fd60a2b002009a077d3a30c93d9
+          ref: d596470b03528dadc5af03baabfb5f9dd4e06c2e
           sparse-checkout: |
             app/services
             app/azure-services
