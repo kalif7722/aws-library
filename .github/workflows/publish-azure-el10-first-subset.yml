@@ -1,4 +1,4 @@
-name: Publish verified Azure Databricks EL10
+name: Publish verified Azure Machine Learning EL10
 on:
   push:
     branches: [el10-release-verification]
@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-databricks
-            hash: bec3a49004560b6b6478edcbc8ac4abbcb30a443f571286197ac5fe88d961dd2
+          - slug: azure-machine-learning
+            hash: 418a482b6443a92e790acc93040ccb8d868671e6ba740576fca07d3a1fdfbdb3
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.slug }}-fidelity-qa
-          run-id: 52920665968
+          run-id: 52921985756
           github-token: ${{ github.token }}
           path: staged
       - name: Publish reviewed exact SHA and validate public lossless bytes
