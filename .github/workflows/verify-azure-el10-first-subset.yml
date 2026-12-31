@@ -1,4 +1,4 @@
-name: Verify Network Watcher production viewer
+name: Verify Traffic Manager production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-network-watcher
-            label: Azure Network Watcher
-            asset: azure-network-watcher
+          - slug: azure-traffic-manager
+            label: Azure Traffic Manager
+            asset: azure-traffic-manager
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: b65753b28d43b65086df9ed1fe03eba440e2d31b
+          ref: a0d05cbd4e66512c523598bccacb2dc6056f01fd
           sparse-checkout: |
             app/services
             app/azure-services
