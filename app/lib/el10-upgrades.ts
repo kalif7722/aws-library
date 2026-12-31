@@ -344,6 +344,10 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/ai-machine-learning/foundry-agent-service.webp": "/azure/8k/foundry-agent-service-fidelity-v1.webp",
   "/azure/ai-machine-learning/microsoft-planetary-computer-pro.webp": "/azure/8k/microsoft-planetary-computer-pro-fidelity-v1.webp",
   "/azure/ai-machine-learning/observability-in-foundry-control-plane.webp": "/azure/8k/observability-in-foundry-control-plane-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-sre-agent.webp": "/azure/8k/azure-sre-agent-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-vision-in-foundry-tools.webp": "/azure/8k/azure-vision-in-foundry-tools-fidelity-v1.webp",
+  "/azure/ai-machine-learning/foundry-iq.webp": "/azure/8k/foundry-iq-fidelity-v1.webp",
+  "/azure/ai-machine-learning/foundry-control-plane.webp": "/azure/8k/foundry-control-plane-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
