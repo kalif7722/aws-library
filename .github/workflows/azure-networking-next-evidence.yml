@@ -1,0 +1,66 @@
+name: Recover remaining Networking originals
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-networking-next-evidence.yml"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-load-balancer
+            source: /azure/networking/azure-load-balancer.webp
+            hash: c90ea89800cc95a1aabaf0877f233069113a0df1953d30309f206a596ff1c819
+          - slug: azure-private-link
+            source: /azure/networking/azure-private-link.webp
+            hash: c266f9f8f928fbac6d0b6c9d95ca26862d57bea113847e763f3ebfe91485b453
+          - slug: azure-firewall-manager
+            source: /azure/networking/azure-firewall-manager.webp
+            hash: d7d2f707b7a957d987d28c45b9485245b2d16e0bb361a974516e09091f6b1d7b
+          - slug: azure-virtual-network
+            source: /azure/networking/azure-virtual-network.webp
+            hash: db7c6b64cb003f5d85777f3ab1d8b8c187c8abff6105e33426d7d666ba287aa5
+          - slug: azure-virtual-wan
+            source: /azure/networking/azure-virtual-wan.webp
+            hash: 3db1580e57f042207006481d83ec4fca3cf9fdc649e1b7d3b7e4e3c3f415c2fc
+          - slug: azure-vpn-gateway
+            source: /azure/networking/azure-vpn-gateway.webp
+            hash: 06333a59438e5e51e5599f44351d40e49a149e1ef106256c036422f825f780e4
+          - slug: azure-enclave
+            source: /azure/networking/azure-enclave.webp
+            hash: 362812597ed6ba7b6cb666a77652ef61438fcb45722d934bb29b32ffb67c6c8d
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SLUG: ${{ matrix.slug }}
+      SOURCE: ${{ matrix.source }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - name: Verify source and render inspection crops
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET${SOURCE}" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import base64, io
+          im=Image.open('source.webp').convert('RGB')
+          def emit(name,image):
+              b=io.BytesIO()
+              image.save(b,format='JPEG',quality=91)
+              s=base64.b64encode(b.getvalue()).decode()
+              for i in range(0,len(s),16000):print('AZ_'+name+'_CHUNK '+s[i:i+16000])
+          emit('SOURCE',im.resize((1600,900),Image.Resampling.LANCZOS))
+          im=im.resize((3200,1800),Image.Resampling.LANCZOS)
+          for i,(x,y) in enumerate([(0,0),(1600,0),(0,900),(1600,900)]):emit('QUAD'+str(i),im.crop((x,y,x+1600,y+900)))
+          PY
