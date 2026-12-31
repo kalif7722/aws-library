@@ -1,4 +1,4 @@
-name: Entra Domain final icon fidelity QA
+name: Entra Verified final icon and arrows QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-entra-domain-services
-            renderer: microsoft-entra-domain-services-render.mjs
-            hash: cc0c19ea6b4589085c67d89162beee734c442194e6c8bfc48dbde17f85cd3f52
+          - slug: microsoft-entra-verified-id
+            renderer: microsoft-entra-verified-id-render.mjs
+            hash: 5ce50dfa7385dde4f6a7340d333fcc487d2191c2d170cce1e00d8a30584ebca9
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-entra-domain-services':[(895,78,1249,349),(1255,78,1595,349),(630,658,942,838),(948,658,1270,838)]
+            'microsoft-entra-verified-id':[(6,317,323,521),(965,525,1275,715),(965,718,1275,872),(1278,718,1593,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
