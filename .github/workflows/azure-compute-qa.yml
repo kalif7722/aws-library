@@ -1,4 +1,4 @@
-name: Deployment Environments clean symbol recheck
+name: Artifact Signing original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-deployment-environments
-            renderer: azure-deployment-environments-render.mjs
-            hash: 35a3113073ef6a80e5e6f73fcb1bac4f96d9c7c194f74c5f09c413f2e36493b6
+          - slug: artifact-signing
+            renderer: artifact-signing-render.mjs
+            hash: b8cc681753cbd76be7852058780e6bc7242cb04d241e5d55f6ad6533d7fe0667
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-deployment-environments':[(785,93,1155,345),(1162,93,1587,345),(635,351,1053,561),(978,568,1267,727)]
+            'artifact-signing':[(936,94,1398,312),(9,319,378,518),(1178,319,1592,518),(1253,698,1591,861)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
