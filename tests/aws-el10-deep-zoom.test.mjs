@@ -384,3 +384,13 @@ test('GitHub Advanced Security uses exclusive verified 8K mapping', () => {
 test('GitHub Copilot uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/github-copilot.webp'], '/azure/8k/github-copilot-fidelity-v1.webp');
 });
+
+
+test('Azure Arc uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-arc.webp'], '/azure/8k/azure-arc-fidelity-v1.webp');
+});
+
+
+test('Azure IoT Edge uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-iot-edge.webp'], '/azure/8k/azure-iot-edge-fidelity-v1.webp');
+});
