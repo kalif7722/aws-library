@@ -1,4 +1,4 @@
-name: Verify final two Management and Governance production viewers
+name: Reverify Traffic Manager production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-resource-mover
-            label: Azure Resource Mover
-            asset: azure-resource-mover
-          - slug: update-management-center
-            label: Update management center
-            asset: update-management-center
+          - slug: azure-traffic-manager
+            label: Azure Traffic Manager
+            asset: azure-traffic-manager
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -58,7 +55,7 @@ jobs:
                 const show=frame.getByRole('button',{name:'Show minimap',exact:true}),hide=frame.getByRole('button',{name:'Hide minimap',exact:true});
                 let seen=[];
                 page.on('response',res=>{if(res.status()===200&&res.url().includes('/azure/8k/'))seen.push(res.url())});
-                for(let attempt=0;attempt<8;attempt++){
+                for(let attempt=0;attempt<12;attempt++){
                   try{
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
@@ -74,7 +71,7 @@ jobs:
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
                     assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
-                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'URL',page.url(), 'TITLE',await page.title(),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===7)throw e;await page.waitForTimeout(25000);}
+                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'URL',page.url(), 'TITLE',await page.title(),'META',await meta.allTextContents(),'RESOURCES',await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>e.name).filter(s=>s.includes('/azure/'))),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===11)throw e;await page.waitForTimeout(25000);}
                 }
                 let css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
                 assert.equal(await host.getAttribute('data-navigator-visible'),'false');
