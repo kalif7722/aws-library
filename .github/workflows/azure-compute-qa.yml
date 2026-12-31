@@ -1,4 +1,4 @@
-name: Microsoft Entra ID icon and header corrections
+name: Microsoft Entra Verified ID fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-entra-id
-            renderer: microsoft-entra-id-render.mjs
-            hash: 1872d988de7ca847066be80a722ff01ed92075100be3115e18ad1d9937f77b22
+          - slug: microsoft-entra-verified-id
+            renderer: microsoft-entra-verified-id-render.mjs
+            hash: 5ce50dfa7385dde4f6a7340d333fcc487d2191c2d170cce1e00d8a30584ebca9
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-entra-id':[(312,653,634,854),(641,653,1013,854),(1278,653,1592,854)]
+            'microsoft-entra-verified-id':[(636,89,962,313),(6,317,632,521),(965,525,1593,715),(965,718,1593,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
