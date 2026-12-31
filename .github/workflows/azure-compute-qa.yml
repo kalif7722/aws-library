@@ -1,4 +1,4 @@
-name: Route Server original fidelity QA
+name: WAF original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-route-server
-            renderer: azure-route-server-render.mjs
-            hash: 6145c71430e88e3f3dd13f9b5a85bcee65b81f52083dca23fd54625457cf1e1b
+          - slug: azure-web-application-firewall
+            renderer: azure-web-application-firewall-render.mjs
+            hash: ff8bfd01421afa48486c623b88894402070093086508156e0ee1c102401bd7af
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-route-server.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-web-application-firewall.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-route-server':[(862,81,1593,348),(310,357,935,551),(7,560,643,718),(948,726,1593,878)]
+            'azure-web-application-firewall':[(547,84,1058,288),(536,295,1321,518),(563,525,1256,722),(819,728,1587,868)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
