@@ -1,4 +1,4 @@
-name: DevOps tool integrations final service icon color QA
+name: Azure Test Plans chart fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: devops-tool-integrations
-            renderer: devops-tool-integrations-render.mjs
-            hash: 44ead87a2076549c5c4a96487d3cee1bf5965b461a75ef0a07c47c74fe614288
+          - slug: azure-test-plans
+            renderer: azure-test-plans-render.mjs
+            hash: 6f9e8a32482ad17f54cf4342420b957c854a04dcb3141b064dbda680ff869961
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'devops-tool-integrations':[(798,86,1134,372),(1140,86,1595,372),(532,378,808,632),(5,638,223,858)]
+            'azure-test-plans':[(750,95,1070,395),(0,405,295,690),(1328,405,1595,690),(1327,695,1595,871)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
