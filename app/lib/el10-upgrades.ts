@@ -472,6 +472,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/management-and-governance/azure-policy.webp": "/azure/8k/azure-policy-fidelity-v1.webp",
   "/azure/management-and-governance/azure-resource-manager.webp": "/azure/8k/azure-resource-manager-fidelity-v1.webp",
   "/azure/management-and-governance/azure-resource-manager-templates.webp": "/azure/8k/azure-resource-manager-templates-fidelity-v1.webp",
+  "/azure/management-and-governance/azure-site-recovery.webp": "/azure/8k/azure-site-recovery-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
