@@ -1,4 +1,4 @@
-name: Managed Lustre original fidelity QA 2
+name: Archive Storage original fidelity QA 3
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-managed-lustre
-            renderer: azure-managed-lustre-render.mjs
-            hash: 02202c37d5d298d2b484bb759f7fb621bc21461cb940ff8547d1986a8845c11d
+          - slug: archive-storage
+            renderer: archive-storage-render.mjs
+            hash: d072eb91a5daceca0805890f5b82b02b3ebf835e2e0c44f07384c127ed0542ac
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/storage/azure-managed-lustre.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/storage/archive-storage.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-managed-lustre':[(316,488,631,682),(638,488,997,682)]
+            'archive-storage':[(340,517,684,714),(621,89,969,310)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
