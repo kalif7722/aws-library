@@ -1,4 +1,4 @@
-name: GitHub Advanced Security for Azure DevOps fidelity QA
+name: GitHub Enterprise fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: github-advanced-security-for-azure-devops
-            renderer: github-advanced-security-for-azure-devops-render.mjs
-            hash: 8e71c78b79d4def463c29ea4add147b35b7aad77e87e568f836ad574314f7299
+          - slug: github-enterprise
+            renderer: github-enterprise-render.mjs
+            hash: 17f0bfdd7a1408704239834eeef1492850591618dd1ecb84c5c25c2018b834c7
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'github-advanced-security-for-azure-devops':[(795,89,1065,373),(4,379,293,672),(1307,379,1595,672),(1023,680,1595,877)]
+            'github-enterprise':[(797,116,1085,387),(5,394,345,659),(248,667,485,866),(992,667,1595,866)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
