@@ -1,4 +1,4 @@
-name: Verify DNS and DDoS production viewers
+name: Verify Azure Firewall production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,13 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-ddos-protection
-            label: Azure DDoS Protection
-            asset: azure-ddos-protection
-            branch: Networking
-          - slug: azure-dns
-            label: Azure DNS
-            asset: azure-dns
+          - slug: azure-firewall
+            label: Azure Firewall
+            asset: azure-firewall
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -29,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 75a1e921558235ad9b6caa8a4f0f8c2cb2461e0f
+          ref: a992d88c2fa1740a0980aa20f0d12ae06d5ddf9e
           sparse-checkout: |
             app/services
             app/azure-services
