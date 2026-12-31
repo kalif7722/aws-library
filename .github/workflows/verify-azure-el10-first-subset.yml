@@ -1,4 +1,4 @@
-name: Verify next three Analytics production viewers
+name: Verify five Analytics viewers following deep-link branch fix
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 03539ee514c60458c2958acf47202b02a0e5f549
+          ref: c278593d7c59900fab0360a354357ea100b46018
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-data-factory','Azure Data Factory'],['azure-data-lake-storage','Azure Data Lake Storage'],['azure-stream-analytics','Azure Stream Analytics']];
+          const items=[['azure-analysis-services','Azure Analysis Services'],['azure-data-explorer','Azure Data Explorer'],['azure-data-factory','Azure Data Factory'],['azure-data-lake-storage','Azure Data Lake Storage'],['azure-stream-analytics','Azure Stream Analytics']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
@@ -48,7 +48,9 @@ jobs:
                   try{
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
-                    await page.locator('button[aria-current="page"]').filter({hasText:label}).waitFor({timeout:20000});
+                    const selected=page.locator('button[aria-current="page"]').filter({hasText:label});
+                    if(!(await selected.isVisible())){ const branch=page.locator('.azure-branch-trigger').filter({hasText:'Analytics'}).first(); if(await branch.getAttribute('aria-expanded')==='false')await branch.click(); }
+                    await selected.waitFor({timeout:20000});
                     await show.waitFor({timeout:15000});
                     await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),slug,{timeout:15000});
