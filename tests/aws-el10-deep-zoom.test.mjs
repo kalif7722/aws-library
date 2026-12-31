@@ -569,3 +569,13 @@ test('Azure Blueprints uses exclusive verified 8K mapping', () => {
 test('Azure Lighthouse uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-lighthouse.webp'], '/azure/8k/azure-lighthouse-fidelity-v1.webp');
 });
+
+
+test('Azure Managed Applications uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-managed-applications.webp'], '/azure/8k/azure-managed-applications-fidelity-v1.webp');
+});
+
+
+test('Azure Migrate uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-migrate.webp'], '/azure/8k/azure-migrate-fidelity-v1.webp');
+});
