@@ -1,0 +1,70 @@
+name: IoT exact source fidelity evidence
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-iot-source-evidence.yml"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-digital-twins
+            source: /azure/internet-of-things/azure-digital-twins.webp
+            hash: 50b385b9c90dfe44c443873bc8ad5d6e7d10ca59144632de4711c48a38a2c6b6
+          - slug: azure-iot-central
+            source: /azure/internet-of-things/azure-iot-central.webp
+            hash: 42889204401dd4ec5f8c097fa639a63c658af89684420d76d14d4c844bdae808
+          - slug: azure-iot-hub
+            source: /azure/internet-of-things/azure-iot-hub.webp
+            hash: 55cc57d46b9d682e139e66293c37a11a747337c33621ab071c3da54c5cde3979
+          - slug: azure-iot-operations
+            source: /azure/internet-of-things/azure-iot-operations.webp
+            hash: c58deb97b114b087ec0c1875b6ccb2b5b29f4823cc9b816fcdb6a0996afd93a2
+          - slug: azure-maps
+            source: /azure/internet-of-things/azure-maps.webp
+            hash: 9d66082f93f34e9213fcda77eb0eb7d32a13df1ef33044c08a48ff42eca0dc5a
+          - slug: notification-hubs
+            source: /azure/internet-of-things/notification-hubs.webp
+            hash: 3ae29afe492acbb1293c425f0a5feb4df7eed4894c5d843f3810833a7a701a1f
+          - slug: windows-for-iot
+            source: /azure/internet-of-things/windows-for-iot.webp
+            hash: badf679fe2f6176a6decc68796a4750446fad14510152819d8de461df5d842f1
+          - slug: azure-sphere
+            source: /azure/internet-of-things/azure-sphere.webp
+            hash: ef96257196a9f8c4c41c51a1a72df6e48b4aeef76c78448c3a25a96c81c9795e
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SLUG: ${{ matrix.slug }}
+      SOURCE: ${{ matrix.source }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+      - run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          import base64, io
+          from PIL import Image
+          src=Image.open('source.webp').convert('RGB')
+          print('AZ_SOURCE_VERIFIED',src.size)
+          parts={'SOURCE':src.resize((1600,900),Image.Resampling.LANCZOS)}
+          w,h=src.size
+          for i in range(4):
+            x=i%2;y=i//2
+            parts['QUAD'+str(i)]=src.crop((x*w//2,y*h//2,(x+1)*w//2,(y+1)*h//2)).resize((1600,900),Image.Resampling.LANCZOS)
+          for k,img in parts.items():
+            buf=io.BytesIO();img.save(buf,format='JPEG',quality=90)
+            s=base64.b64encode(buf.getvalue()).decode()
+            for i in range(0,len(s),16000): print('AZ_'+k+'_CHUNK '+s[i:i+16000])
+          PY
