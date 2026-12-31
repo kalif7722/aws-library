@@ -1,4 +1,4 @@
-name: Verify final two Developer tools production viewers
+name: Verify Azure Boards production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-playwright-testing
-            label: Microsoft Playwright Testing
-            asset: microsoft-playwright-testing
-          - slug: artifact-signing
-            label: Artifact Signing
-            asset: artifact-signing
+          - slug: azure-boards
+            label: Azure Boards
+            asset: azure-boards
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 0e642a232637d8599e9b2062aa9d927025158453
+          ref: 49e28d924d7967bbbf7af25700e7b2b144deace5
           sparse-checkout: |
             app/services
             app/azure-services
@@ -63,7 +60,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Developer tools'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'DevOps'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
