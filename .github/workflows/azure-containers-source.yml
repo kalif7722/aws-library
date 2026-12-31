@@ -1,0 +1,68 @@
+name: Azure Containers original source inspection
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-containers-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-container-registry
+            source: azure/containers/azure-container-registry.webp
+            hash: 6272e31f0856942430856b1c0b3748b774e3e241fa050fea8cc778f3897eb036
+          - slug: azure-container-storage
+            source: azure/containers/azure-container-storage.webp
+            hash: b66c9a1e94c5846a8e72f5cbb48f7c3195edbeffca6f6da782a5fff440ed26dc
+          - slug: azure-linux
+            source: azure/containers/azure-linux.webp
+            hash: 196bcf6b31ab1f5728f3c4c374c8729bb78d1c8eac6b818ea73288d3289b4317
+          - slug: azure-red-hat-openshift
+            source: azure/containers/azure-red-hat-openshift.webp
+            hash: 5e260d1f2c4b4c977ade77a2044539ba28f196ae052f6231774b2193026e33fd
+          - slug: azure-service-fabric
+            source: azure/containers/azure-service-fabric.webp
+            hash: ca5707d078309d93b30f019eddf8d3c0ef66a3e2b7c0ffc923cb8959390abfdb
+          - slug: azure-kubernetes-fleet-manager
+            source: azure/containers/azure-kubernetes-fleet-manager.webp
+            hash: 0351549d2ef2e8baafba2d26c7b313f3bd5a74b9ce1767d86ce02e35ee81d0b0
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SLUG: ${{ matrix.slug }}
+      SOURCE: ${{ matrix.source }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 install -y -qq python3-pil tesseract-ocr
+      - name: Recover exact original and inspect
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import base64
+          from pathlib import Path
+          im=Image.open('source.webp').convert('RGB')
+          print('SOURCE_DIMENSIONS', im.size)
+          im.resize((1600,900),Image.Resampling.LANCZOS).save('source.jpg',quality=90)
+          s=base64.b64encode(Path('source.jpg').read_bytes()).decode()
+          for i in range(0,len(s),16000):print('AZ_SOURCE_CHUNK '+s[i:i+16000])
+          im.save('source.png')
+          PY
+          tesseract source.png stdout --psm 11 tsv > ocr.tsv
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          s=base64.b64encode(Path('ocr.tsv').read_bytes()).decode()
+          for i in range(0,len(s),16000):print('AZ_OCR_CHUNK '+s[i:i+16000])
+          PY
