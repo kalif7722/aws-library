@@ -749,3 +749,8 @@ test('Azure Multicloud Interconnect uses exclusive verified 8K mapping', () => {
 test('Azure App Configuration uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/security/azure-app-configuration.webp'], '/azure/8k/azure-app-configuration-fidelity-v1.webp');
 });
+
+
+test('Microsoft Defender External Attack Surface Management uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/security/microsoft-defender-external-attack-surface-management.webp'], '/azure/8k/microsoft-defender-external-attack-surface-management-fidelity-v1.webp');
+});
