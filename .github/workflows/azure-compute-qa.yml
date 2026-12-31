@@ -1,4 +1,4 @@
-name: Azure Cloud Shell exact source alias fidelity QA
+name: Site Recovery final spacing and Network Watcher original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: cloud-shell
-            renderer: cloud-shell-render.mjs
-            hash: 2241e23d95d5804e9f61f0fca7595e7c4558f7c1698faa8ab6ea4faf5614cb5c
+          - slug: azure-site-recovery
+            renderer: azure-site-recovery-render.mjs
+            hash: b1178dd36bd5f3d24158f0ba17a840489c0eeaf419f91a35fcfb5db913938890
+          - slug: azure-network-watcher
+            renderer: azure-network-watcher-render.mjs
+            hash: 81a15827332dce0f3ef12e0eb87eee619854aa0c0dd4f04786310fe0e0eefc9d
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-cloud-shell.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'cloud-shell':[(325,97,957,300),(6,307,638,502),(963,307,1595,502),(6,694,638,873)]
+            'azure-site-recovery':[(6,88,655,299),(660,88,1595,299),(929,526,1595,699),(6,708,666,868)],
+            'azure-network-watcher':[(464,73,1149,370),(1156,73,1595,370),(988,555,1595,725),(6,731,696,880)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
