@@ -445,6 +445,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/identity/microsoft-entra-domain-services.webp": "/azure/8k/microsoft-entra-domain-services-fidelity-v1.webp",
   "/azure/identity/microsoft-entra-verified-id.webp": "/azure/8k/microsoft-entra-verified-id-fidelity-v1.webp",
   "/azure/identity/microsoft-entra-external-id.webp": "/azure/8k/microsoft-entra-external-id-fidelity-v1.webp",
+  "/azure/integration/api-management.webp": "/azure/8k/api-management-fidelity-v1.webp",
+  "/azure/integration/azure-health-data-services.webp": "/azure/8k/azure-health-data-services-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

@@ -459,3 +459,13 @@ test('Microsoft Entra Verified ID uses exclusive verified 8K mapping', () => {
 test('Microsoft Entra External ID uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/identity/microsoft-entra-external-id.webp'], '/azure/8k/microsoft-entra-external-id-fidelity-v1.webp');
 });
+
+
+test('API Management uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/api-management.webp'], '/azure/8k/api-management-fidelity-v1.webp');
+});
+
+
+test('Azure Health Data Services uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/azure-health-data-services.webp'], '/azure/8k/azure-health-data-services-fidelity-v1.webp');
+});
