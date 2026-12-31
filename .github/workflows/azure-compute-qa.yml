@@ -1,4 +1,4 @@
-name: GitHub Copilot native 8K QA corrected renderer namespace
+name: Azure Arc original-matched native QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: github-copilot
-            renderer: github-copilot-render.mjs
-            hash: 497db3a8823d26ad372baafa4b126dd99a1209928e52bebf5a87d362394bd750
+          - slug: azure-arc
+            renderer: azure-arc-render.mjs
+            hash: 09c89fbef2977f3f3443fe8d729a4186f90a33fe75cc5f08faa2c955b21833a2
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/devops/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/hybrid-multicloud/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'github-copilot':[(5,115,277,343),(838,115,1220,343),(633,349,958,587),(330,761,1034,896)]
+            'azure-arc':[(321,82,640,278),(641,286,964,466),(610,475,1321,688),(1141,695,1595,869)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
