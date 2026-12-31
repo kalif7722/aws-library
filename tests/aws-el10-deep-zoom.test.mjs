@@ -734,3 +734,8 @@ test('Azure Virtual WAN uses exclusive verified 8K mapping', () => {
 test('Azure VPN Gateway uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-vpn-gateway.webp'], '/azure/8k/azure-vpn-gateway-fidelity-v1.webp');
 });
+
+
+test('Azure Enclave uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-enclave.webp'], '/azure/8k/azure-enclave-fidelity-v1.webp');
+});
