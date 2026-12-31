@@ -339,6 +339,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/ai-machine-learning/microsoft-security-copilot.webp": "/azure/8k/microsoft-security-copilot-fidelity-v1.webp",
   "/azure/ai-machine-learning/azure-ai-immersive-reader.webp": "/azure/8k/azure-ai-immersive-reader-fidelity-v1.webp",
   "/azure/ai-machine-learning/phi-open-models.webp": "/azure/8k/phi-open-models-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-speech-in-foundry-tools.webp": "/azure/8k/azure-speech-in-foundry-tools-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
