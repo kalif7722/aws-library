@@ -55,7 +55,7 @@ export default function AzureServicesPage() {
   }, [query, searchEntries]);
   const imageCandidates = selected ? azureAssetPaths(selected) : [];
   const imagePath = imageCandidates[0] || "";
-  const upgradedImagePath = imagePath ? el10UpgradeAssets[imagePath] : undefined;
+  const upgradedImagePath = imageCandidates.map((path) => el10UpgradeAssets[path]).find(Boolean);
   const exclusiveUpgrade = Boolean(upgradedImagePath);
   const currentImage = imagePath ? azureAssetUrl(upgradedImagePath ?? imagePath) : "";
   const hasImage = Boolean(selected && currentImage);

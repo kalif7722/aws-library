@@ -121,3 +121,9 @@ test('Azure Compute reviewed VMware, Linux and SQL assets use exclusive 8K paths
     assert.equal(map['/azure/compute/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
   }
 });
+
+
+test('Azure checks each source alias for a verified exclusive EL10 upgrade', () => {
+  assert.match(azure, /imageCandidates\.map\(\(path\) => el10UpgradeAssets\[path\]\)\.find\(Boolean\)/);
+  assert.equal(map['/azure/compute/azure-linux-virtual-machines.webp'], map['/azure/compute/linux-virtual-machines.webp']);
+});
