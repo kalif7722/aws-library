@@ -1,4 +1,4 @@
-name: Verify Firewall Manager production viewer
+name: Verify Private Link production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-firewall-manager
-            label: Azure Firewall Manager
-            asset: azure-firewall-manager
+          - slug: azure-private-link
+            label: Azure Private Link
+            asset: azure-private-link
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7ce93b21d4208c5788be13fa1ffe78ec7cd3c345
+          ref: 654760423b09467b77e2a6723c3260cce3a28644
           sparse-checkout: |
             app/services
             app/azure-services
