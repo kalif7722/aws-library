@@ -1,4 +1,4 @@
-name: MySQL spacing and HA corrected native QA
+name: SQL Database title and dense labels corrected QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-mysql
-            renderer: azure-database-for-mysql-render.mjs
-            hash: 4712cd22928317710d81dca9b148a8abe33de6dbafbafb483d2428938100fb05
+          - slug: azure-sql-database
+            renderer: azure-sql-database-render.mjs
+            hash: 53b4a6a8bea69b997be795e56ff49843c9f9d58072cf98ef352986cb9f334cd1
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-database-for-mysql':[(820,90,1243,314),(667,321,1017,540),(7,546,309,735),(315,742,731,873)],
+            'azure-sql-database':[(0,0,1150,93),(306,310,664,530),(1009,310,1296,530),(8,721,633,874)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
