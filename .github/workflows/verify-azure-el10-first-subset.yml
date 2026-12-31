@@ -1,4 +1,4 @@
-name: Verify Visual Studio production viewer
+name: Verify four Developer tools production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: visual-studio
-            label: Visual Studio
-            asset: visual-studio
+          - slug: visual-studio-code
+            label: Visual Studio Code
+            asset: visual-studio-code
+          - slug: azure-app-testing
+            label: Azure App Testing
+            asset: azure-app-testing
+          - slug: microsoft-dev-box
+            label: Microsoft Dev Box
+            asset: microsoft-dev-box
+          - slug: azure-deployment-environments
+            label: Azure Deployment Environments
+            asset: azure-deployment-environments
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d779e9cb3f2b057ce0119cb722a052a5d4c6acaa
+          ref: 820f35383892665cb1a7fb25b0d5311c46daf396
           sparse-checkout: |
             app/services
             app/azure-services
