@@ -209,3 +209,8 @@ test('Azure Kubernetes Fleet Manager uses exclusive verified 8K mapping', () => 
 test('Azure Cosmos DB uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-cosmos-db.webp'], '/azure/8k/azure-cosmos-db-fidelity-v1.webp');
 });
+
+
+test('Azure Database for PostgreSQL uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-database-for-postgresql.webp'], '/azure/8k/azure-database-for-postgresql-fidelity-v1.webp');
+});
