@@ -1,4 +1,4 @@
-name: Fleet Manager corrected official-style icon QA
+name: Azure Cosmos DB for MongoDB native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-kubernetes-fleet-manager
-            renderer: azure-kubernetes-fleet-manager-render.mjs
-            hash: 0351549d2ef2e8baafba2d26c7b313f3bd5a74b9ce1767d86ce02e35ee81d0b0
+          - slug: azure-cosmos-db
+            renderer: azure-cosmos-db-render.mjs
+            hash: b4ddc8e614261f0e6a35817a16a69b1ec721b551962ed50ef643ddbde67d0a3c
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/containers/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/databases/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-kubernetes-fleet-manager':[(0,0,1600,81),(400,89,800,275),(403,478,798,678),(1131,682,1598,854)],
+            'azure-cosmos-db':[(9,109,244,395),(778,109,1122,395),(9,405,287,649),(576,405,870,649)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
