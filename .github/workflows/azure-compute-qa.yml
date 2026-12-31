@@ -1,4 +1,4 @@
-name: Azure Storage Accounts original fidelity QA
+name: Azure Elastic SAN original fidelity QA 4
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: storage-accounts
-            renderer: storage-accounts-render.mjs
-            hash: 9a194197df2db53c7822ee9d0376ee0d20b667ce1e177789d6e93c5de6a31b86
+          - slug: azure-elastic-san
+            renderer: azure-elastic-san-render.mjs
+            hash: ab1c75becb66e2283bb2c41216b6ce6b2cbdbd2a18b9ab971f198f2d2ef91bf0
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/storage/storage-accounts.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/storage/azure-elastic-san.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'storage-accounts':[(1283,92,1592,305),(961,522,1592,707)]
+            'azure-elastic-san':[(325,298,636,493),(964,700,1275,879)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
