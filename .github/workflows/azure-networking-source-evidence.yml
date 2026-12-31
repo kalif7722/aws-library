@@ -1,0 +1,67 @@
+name: Networking next seven original source evidence
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-networking-source-evidence.yml"]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-firewall
+            source: /azure/networking/azure-firewall.webp
+            hash: 51349dc66acc936cf4108262469bff3bb4464dbb7190a903c47ff5f0ed863233
+          - slug: azure-route-server
+            source: /azure/networking/azure-route-server.webp
+            hash: 6145c71430e88e3f3dd13f9b5a85bcee65b81f52083dca23fd54625457cf1e1b
+          - slug: azure-web-application-firewall
+            source: /azure/networking/azure-web-application-firewall.webp
+            hash: ff8bfd01421afa48486c623b88894402070093086508156e0ee1c102401bd7af
+          - slug: azure-front-door
+            source: /azure/networking/azure-front-door.webp
+            hash: a5f67428acd1df59983048dd9c65a6ca943c61cce7fb476f886833a8014c06c6
+          - slug: azure-network-function-manager
+            source: /azure/networking/azure-network-function-manager.webp
+            hash: a33a61dab7b99b519c20189b60d6ebc014df0c82734780eefb8db4ffe6cb0c25
+          - slug: azure-virtual-network-manager
+            source: /azure/networking/azure-virtual-network-manager.webp
+            hash: a1b34c24d0c8549241e777c7497b5d39843aceb9519fb60020579794427500ac
+          - slug: azure-nat-gateway
+            source: /azure/networking/azure-nat-gateway.webp
+            hash: c8b9eff61f8d881f9e2b6129d25ca205c4b1260e33b60813dab598a4bc391e79
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SLUG: ${{ matrix.slug }}
+      SOURCE: ${{ matrix.source }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - run: sudo apt-get -o Acquire::Retries=2 update -qq && sudo apt-get install -y -qq python3-pil
+      - name: Recover exact source and record visual evidence
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          from io import BytesIO
+          import base64
+          im=Image.open('source.webp').convert('RGB')
+          w,h=im.size
+          images={'SOURCE':im.resize((1600,900),Image.Resampling.LANCZOS)}
+          for i,(x,y) in enumerate([(0,0),(w//2,0),(0,h//2),(w//2,h//2)]):
+            images['QUAD'+str(i)]=im.crop((x,y,x+w//2,y+h//2))
+          for name,img in images.items():
+            b=BytesIO();img.save(b,format='JPEG',quality=96)
+            s=base64.b64encode(b.getvalue()).decode()
+            for i in range(0,len(s),16000): print('AZ_'+name+'_CHUNK '+s[i:i+16000])
+          PY
