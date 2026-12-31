@@ -1,4 +1,4 @@
-name: ACR crisp source icon redraw QA
+name: Azure Container Storage final lower panel QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-container-registry
-            renderer: azure-container-registry-render.mjs
-            hash: 6272e31f0856942430856b1c0b3748b774e3e241fa050fea8cc778f3897eb036
+          - slug: azure-container-storage
+            renderer: azure-container-storage-render.mjs
+            hash: b66c9a1e94c5846a8e72f5cbb48f7c3195edbeffca6f6da782a5fff440ed26dc
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-container-registry':[(802,303,1195,505),(7,73,399,298),(1180,73,1595,298),(7,509,399,697)],
+            'azure-container-storage':[(0,814,400,900),(0,690,1302,814),(1198,68,1600,313),(800,515,1198,690)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
