@@ -1,4 +1,4 @@
-name: ARM Templates and Site Recovery final original fidelity QA
+name: Azure Cost Management original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-resource-manager-templates
-            renderer: azure-resource-manager-templates-render.mjs
-            hash: dab10aba69f9d5d2ba3efb89b952747155eef766758c63b7ac06bf9b3100c5d9
-          - slug: azure-site-recovery
-            renderer: azure-site-recovery-render.mjs
-            hash: b1178dd36bd5f3d24158f0ba17a840489c0eeaf419f91a35fcfb5db913938890
+          - slug: microsoft-cost-management
+            renderer: microsoft-cost-management-render.mjs
+            hash: d18ade2632a471c4f5d49f1745986f25826a37aa6432dc5171cc8f554a35537f
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-resource-manager-templates':[(327,72,956,298),(647,307,1292,540),(647,548,1595,730),(6,738,1595,896)],
-            'azure-site-recovery':[(6,88,655,299),(660,88,1595,299),(929,526,1595,699),(6,708,666,868)]
+            'microsoft-cost-management':[(11,107,641,287),(651,299,1592,476),(11,671,671,853),(682,671,1590,853)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
