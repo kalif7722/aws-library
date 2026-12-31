@@ -694,3 +694,13 @@ test('Azure Network Function Manager uses exclusive verified 8K mapping', () => 
 test('Azure Front Door uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-front-door.webp'], '/azure/8k/azure-front-door-fidelity-v1.webp');
 });
+
+
+test('Azure Virtual Network Manager uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-virtual-network-manager.webp'], '/azure/8k/azure-virtual-network-manager-fidelity-v1.webp');
+});
+
+
+test('Azure NAT Gateway uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-nat-gateway.webp'], '/azure/8k/azure-nat-gateway-fidelity-v1.webp');
+});

@@ -492,6 +492,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/networking/azure-web-application-firewall.webp": "/azure/8k/azure-web-application-firewall-fidelity-v1.webp",
   "/azure/networking/azure-network-function-manager.webp": "/azure/8k/azure-network-function-manager-fidelity-v1.webp",
   "/azure/networking/azure-front-door.webp": "/azure/8k/azure-front-door-fidelity-v1.webp",
+  "/azure/networking/azure-virtual-network-manager.webp": "/azure/8k/azure-virtual-network-manager-fidelity-v1.webp",
+  "/azure/networking/azure-nat-gateway.webp": "/azure/8k/azure-nat-gateway-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
