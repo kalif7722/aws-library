@@ -1,4 +1,4 @@
-name: Traffic Manager final native arrow clearance
+name: Automanage visual refinement QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-traffic-manager
-            renderer: azure-traffic-manager-render.mjs
-            hash: c1f779a95e47ad159b4ebbd393809890d8da429d42666704b3666ebc18bae124
+          - slug: azure-automanage
+            renderer: azure-automanage-render.mjs
+            hash: f4d67a9cc0ca0e67c00c4a89b2464eff46500fba0355af50dc44a950879b3307
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-traffic-manager.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-automanage.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-traffic-manager':[(5,87,805,318),(293,328,796,586),(802,328,1308,586),(1297,752,1594,894)]
+            'azure-automanage':[(9,124,641,307),(648,314,1592,498),(962,504,1592,701),(9,709,1592,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
