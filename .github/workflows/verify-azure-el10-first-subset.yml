@@ -1,4 +1,4 @@
-name: Verify live Azure Functions
+name: Verify live Azure Container Apps
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-functions
-            label: Azure Functions
-            asset: azure-functions
+          - slug: azure-container-apps
+            label: Azure Container Apps
+            asset: azure-container-apps
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 2cd80b8a98df2387dfbc4a0e2065a84a9d4a52d7
+          ref: 2e4838846d520e2578f5908d4d33705cdabae160
           sparse-checkout: |
             app/services
             app/azure-services
