@@ -1,4 +1,4 @@
-name: Managed Applications and Migrate final arrow and text fidelity QA
+name: Azure Resource Manager original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-managed-applications
-            renderer: azure-managed-applications-render.mjs
-            hash: 4479b9d5aefe7d64588de58d3205c99ba9981d52c697572a61a1d163c9cede8b
-          - slug: azure-migrate
-            renderer: azure-migrate-render.mjs
-            hash: 53bc042f641fc76193d6232c6d7c0229610d80f27da33ce58740066e58f0ddfa
+          - slug: azure-resource-manager
+            renderer: azure-resource-manager-render.mjs
+            hash: a9db7ecf55e21a1f27c0573fe0850cc1532bbc94281f91bad711113f534f5f7d
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-managed-applications':[(1265,102,1594,309),(316,525,627,711),(932,525,1593,711),(1245,718,1594,872)],
-            'azure-migrate':[(645,65,1277,278),(965,287,1595,487),(1287,494,1595,676),(6,683,635,871)]
+            'azure-resource-manager':[(4,85,797,285),(1074,292,1594,500),(802,505,1594,715),(669,720,1594,870)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
