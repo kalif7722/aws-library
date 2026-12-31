@@ -1,4 +1,4 @@
-name: Azure Cost Management revised original fidelity QA
+name: Azure Traffic Manager original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-cost-management
-            renderer: microsoft-cost-management-render.mjs
-            hash: d18ade2632a471c4f5d49f1745986f25826a37aa6432dc5171cc8f554a35537f
+          - slug: azure-traffic-manager
+            renderer: azure-traffic-manager-render.mjs
+            hash: c1f779a95e47ad159b4ebbd393809890d8da429d42666704b3666ebc18bae124
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-cost-management':[(11,107,641,287),(651,299,1592,476),(11,671,671,853),(682,671,1590,853)]
+            'azure-traffic-manager':[(544,87,1342,318),(293,328,796,586),(802,328,1308,586),(926,594,1594,894)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
