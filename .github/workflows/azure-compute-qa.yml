@@ -1,4 +1,4 @@
-name: Azure App Testing fidelity QA
+name: Microsoft Dev Box fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-app-testing
-            renderer: azure-app-testing-render.mjs
-            hash: dd379d7fdb1cf96b46f833aa0e8e92d371420ebee18bd5f7f0c97e6bade527bb
+          - slug: microsoft-dev-box
+            renderer: microsoft-dev-box-render.mjs
+            hash: 7f1d7e43c7f17e00b0d843e7da7d05253a6b5fd1460abb1bee19f0dd4f04a61b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-app-testing':[(6,101,764,303),(770,101,1594,303),(282,310,963,540),(6,546,1594,894)]
+            'microsoft-dev-box':[(818,103,1203,348),(1209,103,1593,348),(261,355,861,624),(1043,630,1594,862)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
