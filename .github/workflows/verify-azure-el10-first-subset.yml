@@ -1,4 +1,4 @@
-name: Independently verify remaining published Analytics viewers
+name: Verify HDInsight Graph and Data Lake Analytics live
 on:
   push:
     branches: [el10-release-verification]
@@ -11,18 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-synapse-analytics
-            label: Azure Synapse Analytics
-            asset: azure-synapse-analytics
-          - slug: event-hubs
-            label: Event Hubs
-            asset: azure-event-hubs
           - slug: data-lake-analytics
             label: Data Lake Analytics
             asset: data-lake-analytics
-          - slug: power-bi-embedded
-            label: Power BI Embedded
-            asset: power-bi-embedded
+          - slug: hdinsight
+            label: HDInsight
+            asset: azure-hdinsight
+          - slug: microsoft-graph-data-connect
+            label: Microsoft Graph Data Connect
+            asset: microsoft-graph-data-connect
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -32,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 117bd7838088a1a0f3f5c43ce35e8776abf34373
+          ref: 246b616237ed6d5ae74b2edd6e97dc6000f06bfd
           sparse-checkout: |
             app/services
             app/azure-services
@@ -69,14 +66,18 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label});
-                    if(!(await selected.isVisible())){ const branch=page.locator('.azure-branch-trigger').filter({hasText:'Analytics'}).first(); if(await branch.getAttribute('aria-expanded')==='false')await branch.click(); }
-                    if(!(await selected.isVisible())){const candidate=page.getByRole('button',{name:label,exact:true}).first();if(await candidate.isVisible())await candidate.click();else {const matching=page.locator('button').filter({hasText:label}).first();console.log('CANDIDATE',await matching.count());if(await matching.isVisible())await matching.click();}} await selected.waitFor({timeout:15000});
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Analytics'}).first();
+                    await branch.waitFor({timeout:20000});
+                    const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
+                    for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
+                    if(!(await selected.isVisible())){await target.waitFor({timeout:10000});await target.click();}
+                    await selected.waitFor({timeout:15000});
                     await show.waitFor({timeout:15000});
                     await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
                     assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
-                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e));if(attempt===4)throw e;await page.waitForTimeout(25000);}
+                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'URL',page.url(), 'TITLE',await page.title(),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===4)throw e;await page.waitForTimeout(25000);}
                 }
                 let css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
                 assert.equal(await host.getAttribute('data-navigator-visible'),'false');
