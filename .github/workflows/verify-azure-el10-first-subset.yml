@@ -1,4 +1,4 @@
-name: Verify Archive Storage production viewer
+name: Verify Managed Lustre production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: archive-storage
-            label: Archive Storage
-            asset: archive-storage
+          - slug: azure-managed-lustre
+            label: Azure Managed Lustre
+            asset: azure-managed-lustre
             branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5546a5016c1f79543345ce2a55d3a7073de8ae56
+          ref: 4c985c7b50780ab5e0de6b0db9f56f533fccecba
           sparse-checkout: |
             app/services
             app/azure-services
