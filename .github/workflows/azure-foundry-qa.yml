@@ -1,4 +1,4 @@
-name: Azure Planetary and SRE native cylinder and connector QA
+name: Azure Observability and Vision source fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-planetary-computer-pro
-            renderer: microsoft-planetary-computer-pro-render.mjs
-            hash: dace12b14c657569e2390b5db4bce029b9b4194d247a53b2d84660d31ead554a
-          - slug: azure-sre-agent
-            renderer: azure-sre-agent-render.mjs
-            hash: 7ed3ac40f26ebefd1645165bbaa964dc24c6fba604decfc3f64a0c5c468a6560
+          - slug: observability-in-foundry-control-plane
+            renderer: observability-in-foundry-control-plane-render.mjs
+            hash: bd9bc7b7dc7d7dc60b4a923960fb39f6f8939f7afaec168592ef5a9e0aad7248
+          - slug: azure-vision-in-foundry-tools
+            renderer: azure-vision-in-foundry-tools-render.mjs
+            hash: db5b7542f6332e3d7031753a68209e83150906f5987c1887f6aff9ee3c7b3dde
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,6 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-vision-in-foundry-tools':[(942,131,1117,288),(708,389,883,538),(1277,353,1452,538),(702,741,877,858)],
             'observability-in-foundry-control-plane':[(1240,103,1415,266),(1279,346,1454,509),(1100,558,1275,713),(1044,754,1219,869)],
             'azure-sre-agent':[(637,157,812,347),(524,421,699,578),(14,798,189,880),(1352,798,1527,898)],
             'foundry-agent-service':[(961,172,1136,272),(769,430,944,562),(193,517,368,574),(17,8,192,70)],
