@@ -417,6 +417,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/developer-tools/azure-app-testing.webp": "/azure/8k/azure-app-testing-fidelity-v1.webp",
   "/azure/developer-tools/microsoft-dev-box.webp": "/azure/8k/microsoft-dev-box-fidelity-v1.webp",
   "/azure/developer-tools/azure-deployment-environments.webp": "/azure/8k/azure-deployment-environments-fidelity-v1.webp",
+  "/azure/developer-tools/microsoft-playwright-testing.webp": "/azure/8k/microsoft-playwright-testing-fidelity-v1.webp",
+  "/azure/developer-tools/artifact-signing.webp": "/azure/8k/artifact-signing-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

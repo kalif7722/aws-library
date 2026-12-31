@@ -319,3 +319,13 @@ test('Microsoft Dev Box uses exclusive verified 8K mapping', () => {
 test('Azure Deployment Environments uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/developer-tools/azure-deployment-environments.webp'], '/azure/8k/azure-deployment-environments-fidelity-v1.webp');
 });
+
+
+test('Microsoft Playwright Testing uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/microsoft-playwright-testing.webp'], '/azure/8k/microsoft-playwright-testing-fidelity-v1.webp');
+});
+
+
+test('Artifact Signing uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/artifact-signing.webp'], '/azure/8k/artifact-signing-fidelity-v1.webp');
+});
