@@ -329,3 +329,8 @@ test('Microsoft Playwright Testing uses exclusive verified 8K mapping', () => {
 test('Artifact Signing uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/developer-tools/artifact-signing.webp'], '/azure/8k/artifact-signing-fidelity-v1.webp');
 });
+
+
+test('Azure Boards uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/azure-boards.webp'], '/azure/8k/azure-boards-fidelity-v1.webp');
+});
