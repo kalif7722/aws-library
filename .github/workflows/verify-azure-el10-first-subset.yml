@@ -1,4 +1,4 @@
-name: Reverify Traffic Manager production viewer
+name: Reverify remaining Governance production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-traffic-manager
-            label: Azure Traffic Manager
-            asset: azure-traffic-manager
+          - slug: azure-automanage
+            label: Azure Automanage
+            asset: azure-automanage
+          - slug: azure-resource-mover
+            label: Azure Resource Mover
+            asset: azure-resource-mover
+          - slug: update-management-center
+            label: Update management center
+            asset: update-management-center
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
