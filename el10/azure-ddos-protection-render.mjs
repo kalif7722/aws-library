@@ -745,7 +745,7 @@ function nwI(k,x,y,w,h,c=nwB){out.push('<g transform="translate('+x+' '+y+') sca
 
 {
 const B='#057dca',D='#073c88',L='#e2f2fc',T='#152c42';
-function P(x,y,w,h,n,t,hh=31){sec=n;rect(x,y,w,h,'#fbfeff',5,'#c7e5f0',1);rect(x,y,w,hh,B,4);sectionHeader=true;dvT(x+10,y+21,w-20,t,15.7,700,'#fff');sectionHeader=false}
+function P(x,y,w,h,n,t,hh=31){sec=n;rect(x,y,w,h,'#fbfeff',5,'#c7e5f0',1);rect(x,y,w,hh,B,4);sectionHeader=true;dvT(x+10,y+(hh===37?16:21),w-20,t,hh===37?14.3:15.7,700,'#fff');sectionHeader=false}
 function txa(x,y,w,t,s=12.6,b=400,c=T){dvT(x,y,w,t,s,b,c)}
 function bu(x,y,w,a,s=12.6,st=20){for(let t of a){t=Array.isArray(t)?t:[t];circle(x+3,y-4,2.7,D);txa(x+14,y,w-14,t,s);y+=st+(t.length-1)*s*1.12}}
 function num(x,y,w,i,t,s=13){circle(x+10,y-5,10,B);dvCen(x,y,20,String(i),13,600,'#fff');txa(x+32,y,w-32,t,s)}
