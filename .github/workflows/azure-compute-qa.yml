@@ -1,4 +1,4 @@
-name: Load Balancer and Private Link final icon QA
+name: Azure Virtual Network original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-load-balancer
-            renderer: azure-load-balancer-render.mjs
-            hash: c90ea89800cc95a1aabaf0877f233069113a0df1953d30309f206a596ff1c819
-          - slug: azure-private-link
-            renderer: azure-private-link-render.mjs
-            hash: c266f9f8f928fbac6d0b6c9d95ca26862d57bea113847e763f3ebfe91485b453
+          - slug: azure-virtual-network
+            renderer: azure-virtual-network-render.mjs
+            hash: db7c6b64cb003f5d85777f3ab1d8b8c187c8abff6105e33426d7d666ba287aa5
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -36,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-virtual-network.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-load-balancer':[(9,361,1022,554),(581,85,1256,356),(9,562,900,710),(843,716,1591,869)],
-            'azure-private-link':[(603,72,1383,341),(298,348,616,568),(8,574,890,740),(602,747,1592,892)]
+            'azure-virtual-network':[(3,651,1044,895),(3,87,799,275),(801,280,1596,470),(1049,651,1596,895)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
