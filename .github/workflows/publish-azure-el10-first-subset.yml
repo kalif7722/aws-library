@@ -1,4 +1,4 @@
-name: Publish verified Azure EL10 first subset
+name: Publish verified Azure Databricks EL10
 on:
   push:
     branches: [el10-release-verification]
@@ -12,12 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-foundry
-            hash: be781c66476ee843f342d0ff6259fdbc275351aae2e131a26cc2e0b142f6a4e0
-          - slug: azure-ai-bot-service
-            hash: d70717d0124577ad4980088c810c14a471c940d8c6bc69fcc6ccc3f8f4cf43cc
-          - slug: azure-ai-search
-            hash: 6b95a4176ec6d46c3d3f7d51cc8543b5fad17f513b2146e1e4ae3787a9de0295
+          - slug: azure-databricks
+            hash: bec3a49004560b6b6478edcbc8ac4abbcb30a443f571286197ac5fe88d961dd2
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -33,7 +29,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.slug }}-fidelity-qa
-          run-id: 52920135399
+          run-id: 52920665968
           github-token: ${{ github.token }}
           path: staged
       - name: Publish reviewed exact SHA and validate public lossless bytes
