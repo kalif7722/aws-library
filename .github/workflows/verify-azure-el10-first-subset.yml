@@ -1,4 +1,4 @@
-name: Verify Data Share and Data Catalog production viewers
+name: Verify next four Analytics viewers with exact service aliases
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 824c8d09c4bacd52a97b703b01b50ce3ee1edbc4
+          ref: 4933985615c86072f7ae65686e4cd9d57dda920e
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,11 +33,11 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-data-share','Azure Data Share'],['azure-data-catalog','Azure Data Catalog']];
+          const items=[['azure-data-share','Azure Data Share'],['data-catalog','Azure Data Catalog','azure-data-catalog'],['azure-synapse-analytics','Azure Synapse Analytics'],['event-hubs','Azure Event Hubs','azure-event-hubs']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
-              for(const [slug,label] of items){
+              for(const [slug,label,asset=slug] of items){
                 const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
                 page.setDefaultTimeout(20000);
                 const frame=page.locator('.aws-deepzoom-frame').first(),host=frame.locator('.aws-deepzoom-host'),nav=host.locator('.navigator').first(),meta=frame.locator('.aws-deepzoom-meta');
@@ -53,8 +53,8 @@ jobs:
                     await selected.waitFor({timeout:20000});
                     await show.waitFor({timeout:15000});
                     await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
-                    await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),slug,{timeout:15000});
-                    assert.ok(seen.some(u=>u.includes('/azure/8k/'+slug+'-fidelity-v1.webp')),seen.join(','));
+                    await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
+                    assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
                   }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e));if(attempt===19)throw e;await page.waitForTimeout(25000);}
                 }
