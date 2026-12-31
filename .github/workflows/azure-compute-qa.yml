@@ -1,4 +1,4 @@
-name: DevTest Labs corrected and SDKs fidelity QA
+name: Azure Pipelines corrected logo and dense panels QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-devtest-labs
-            renderer: azure-devtest-labs-render.mjs
-            hash: 7e82cbad549bc0b316986eaf3b28b7fe13a93f4007ef3f1c12ec52f0a104cdc7
-          - slug: sdks
-            renderer: sdks-render.mjs
-            hash: 0058eccadfa880a756e2cec04e98b79df1319b5e6c130cf0ee3b79fb02ee254e
+          - slug: azure-pipelines
+            renderer: azure-pipelines-render.mjs
+            hash: ce6692cfde4b92999ee183ab91787e611233e1ccfca31b9239240f752d82a18b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-devtest-labs':[(790,95,1359,352),(5,359,783,613),(790,359,1594,613),(5,618,1594,829)],
-            'sdks':[(779,87,1333,376),(4,383,794,650),(801,383,1594,650),(1047,657,1594,871)]
+            'azure-pipelines':[(0,0,906,334),(310,339,877,600),(881,339,1590,600),(10,799,1590,896)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
