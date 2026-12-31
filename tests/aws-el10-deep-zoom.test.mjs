@@ -764,3 +764,8 @@ test('Azure Cloud HSM uses exclusive verified 8K mapping', () => {
 test('Azure Information Protection uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/security/azure-information-protection.webp'], '/azure/8k/azure-information-protection-fidelity-v1.webp');
 });
+
+
+test('Microsoft Azure Attestation uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/security/microsoft-azure-attestation.webp'], '/azure/8k/microsoft-azure-attestation-fidelity-v1.webp');
+});

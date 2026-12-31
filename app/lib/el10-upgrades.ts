@@ -506,6 +506,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/security/microsoft-defender-external-attack-surface-management.webp": "/azure/8k/microsoft-defender-external-attack-surface-management-fidelity-v1.webp",
   "/azure/security/azure-cloud-hsm.webp": "/azure/8k/azure-cloud-hsm-fidelity-v1.webp",
   "/azure/security/azure-information-protection.webp": "/azure/8k/azure-information-protection-fidelity-v1.webp",
+  "/azure/security/microsoft-azure-attestation.webp": "/azure/8k/microsoft-azure-attestation-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
