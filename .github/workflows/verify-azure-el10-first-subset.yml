@@ -1,4 +1,4 @@
-name: Verify live Azure Static Web Apps and VM Scale Sets 8K
+name: Verify live Azure Virtual Machines 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: static-web-apps
-            label: Static Web Apps
-            asset: static-web-apps
-          - slug: virtual-machine-scale-sets
-            label: Virtual Machine Scale Sets
-            asset: azure-virtual-machine-scale-sets
+          - slug: virtual-machines
+            label: Virtual Machines
+            asset: virtual-machines
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: db4e33e385b9c3b809229888a53b0d3f405de5f0
+          ref: 56261e598bd40769227c577b16e053ddf874abf3
           sparse-checkout: |
             app/services
             app/azure-services
