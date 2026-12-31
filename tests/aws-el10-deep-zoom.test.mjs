@@ -379,3 +379,8 @@ test('Github Enterprise uses exclusive verified 8K mapping', () => {
 test('GitHub Advanced Security uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/github-advanced-security.webp'], '/azure/8k/github-advanced-security-fidelity-v1.webp');
 });
+
+
+test('GitHub Copilot uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/github-copilot.webp'], '/azure/8k/github-copilot-fidelity-v1.webp');
+});

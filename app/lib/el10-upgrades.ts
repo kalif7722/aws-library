@@ -429,6 +429,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/devops/github-advanced-security-for-azure-devops.webp": "/azure/8k/github-advanced-security-for-azure-devops-fidelity-v1.webp",
   "/azure/devops/github-enterprise.webp": "/azure/8k/github-enterprise-fidelity-v1.webp",
   "/azure/devops/github-advanced-security.webp": "/azure/8k/github-advanced-security-fidelity-v1.webp",
+  "/azure/devops/github-copilot.webp": "/azure/8k/github-copilot-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
