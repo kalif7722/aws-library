@@ -1,4 +1,4 @@
-name: Azure Copilot corrected portal icon QA
+name: Backup Blueprints Lighthouse final icon geometry QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-copilot
-            renderer: azure-copilot-render.mjs
-            hash: 697e9325a4c4965247fc365c8f8ac705e78d3bae6cb24798748a8add0e0b6d1a
+          - slug: azure-backup
+            renderer: azure-backup-render.mjs
+            hash: 1bd84278e2817d95ddedd237c40fc997289939f0acc92d4bf186e558aeae88a1
+          - slug: azure-blueprints
+            renderer: azure-blueprints-render.mjs
+            hash: fb59cbbc76a378433158ed6fbe54de89a7236ce1668740177af7c38ffa50bcd5
+          - slug: azure-lighthouse
+            renderer: azure-lighthouse-render.mjs
+            hash: d566f44b637a812f8fffe9efb5dfc41ca1e3e7615f3c66f01e99dc1af3b260fe
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,9 +63,9 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-copilot':[(5,95,638,319),(965,325,1597,542),(644,549,1277,744),(644,749,1597,897)],
-            'automation':[(6,80,638,279),(644,287,1274,482),(6,679,777,892),(978,679,1594,892)],
-            'azure-advisor':[(604,105,1250,312),(4,317,601,544),(611,550,1298,739),(948,744,1597,897)]
+            'azure-backup':[(8,109,637,318),(645,327,1275,536),(645,545,1316,710),(8,716,637,873)],
+            'azure-blueprints':[(10,94,655,294),(604,305,1265,495),(300,505,945,699),(10,709,623,890)],
+            'azure-lighthouse':[(10,95,602,282),(610,95,1256,282),(610,486,1316,683),(888,694,1592,864)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
