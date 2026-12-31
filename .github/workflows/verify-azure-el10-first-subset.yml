@@ -1,4 +1,4 @@
-name: Verify Azure Monitor production viewer
+name: Verify DevOps production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-monitor
-            label: Azure Monitor
-            asset: azure-monitor
+          - slug: azure-repos
+            label: Azure Repos
+            asset: azure-repos
+          - slug: devops-tool-integrations
+            label: DevOps tool integrations
+            asset: devops-tool-integrations
+          - slug: azure-managed-grafana
+            label: Azure Managed Grafana
+            asset: azure-managed-grafana
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6715c6c0aa51e2fe572ba8c875ce812b4c7b15f0
+          ref: 8e3f6a7718ef1a3423b77438ed1b3607aee887f0
           sparse-checkout: |
             app/services
             app/azure-services
