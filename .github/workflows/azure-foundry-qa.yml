@@ -17,6 +17,9 @@ jobs:
           - slug: azure-ai-bot-service
             renderer: azure-ai-bot-service-render.mjs
             hash: fe9e1e895147804e4cc5f92976e7fb98c7206da83d04e541ca85734610055294
+          - slug: azure-ai-search
+            renderer: azure-ai-search-render.mjs
+            hash: cabfb4be6bfd36f0ad5b8a4095ad7b9e490b710b9c46140e5dfadc671d19b0a2
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -51,14 +54,26 @@ jobs:
           import base64
           from pathlib import Path
           import os
-          im=Image.open('qa/azure-microsoft-foundry-fidelity-v1.webp').convert('RGB')
+          im=Image.open('qa/'+os.environ['SLUG']+'-fidelity-v1.webp').convert('RGB')
           assert im.size==(7680,4320)
           source=Image.open('source.webp').convert('RGB')
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
-          for n,b in [('rag',(570,336,985,540)),('portal',(570,85,933,329)),('lower',(8,549,310,682)),('code',(992,336,1289,540))]:
-            im.crop(tuple(round(x*4.8) for x in b)).save('qa/'+n+'.png')
-          for n in ['fit','original']:
+          boxes={
+            'microsoft-foundry':[(220,155,295,247),(576,115,750,215),(1000,440,1175,535)],
+            'azure-ai-bot-service':[(190,205,330,300),(480,120,650,220),(1280,400,1450,496)],
+            'azure-ai-search':[(631,128,793,222),(337,628,512,715),(1200,412,1375,505)]
+          }
+          names=['fit','original']
+          for i,b in enumerate(boxes[os.environ['SLUG']]):
+            crop=im.crop(tuple(round(x*4.8) for x in b))
+            org=source.crop(tuple(round(x*source.width/1600) for x in b)).resize(crop.size,Image.Resampling.LANCZOS)
+            pair=Image.new('RGB',(crop.width,crop.height*2),'white')
+            pair.paste(org,(0,0));pair.paste(crop,(0,crop.height))
+            n='native'+str(i)
+            pair.save('qa/'+n+'.jpg',quality=91)
+            names.append(n)
+          for n in names:
             s=base64.b64encode(Path('qa/'+n+'.jpg').read_bytes()).decode()
             for i in range(0,len(s),16000):print('AZ_'+n.upper()+'_CHUNK '+s[i:i+16000])
           PY
