@@ -1,4 +1,4 @@
-name: Azure Sphere architecture icon geometry and caption QA
+name: Management and governance first three original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-sphere
-            renderer: azure-sphere-render.mjs
-            hash: ef96257196a9f8c4c41c51a1a72df6e48b4aeef76c78448c3a25a96c81c9795e
+          - slug: azure-copilot
+            renderer: azure-copilot-render.mjs
+            hash: 697e9325a4c4965247fc365c8f8ac705e78d3bae6cb24798748a8add0e0b6d1a
+          - slug: automation
+            renderer: automation-render.mjs
+            hash: 276c6c161e402ccec5ebc139f8b3f5f7884c55f7deee025685e31d7e17a6390c
+          - slug: azure-advisor
+            renderer: azure-advisor-render.mjs
+            hash: 6f0597a9c21a20ccde292316d50d659e423e6381c559cce1e9ab40cc79dfdf7e
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/internet-of-things/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +63,9 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-sphere':[(12,90,639,270),(647,278,1272,462),(939,470,1588,665),(634,674,1588,858)]
+            'azure-copilot':[(5,95,638,319),(965,325,1597,542),(644,549,1277,744),(644,749,1597,897)],
+            'automation':[(6,80,638,279),(644,287,1274,482),(6,679,777,892),(978,679,1594,892)],
+            'azure-advisor':[(604,105,1250,312),(4,317,601,544),(611,550,1298,739),(948,744,1597,897)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
