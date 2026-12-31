@@ -179,3 +179,8 @@ test('Nutanix Cloud Clusters uses exclusive verified 8K mapping', () => {
 test('Azure Linux uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/containers/azure-linux.webp'], '/azure/8k/azure-linux-fidelity-v1.webp');
 });
+
+
+test('Azure Container Storage uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/containers/azure-container-storage.webp'], '/azure/8k/azure-container-storage-fidelity-v1.webp');
+});
