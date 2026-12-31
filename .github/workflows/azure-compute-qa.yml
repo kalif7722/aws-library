@@ -1,4 +1,4 @@
-name: Service Bus original fidelity QA
+name: Integration fidelity refinement QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,6 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - slug: event-grid
+            renderer: event-grid-render.mjs
+            hash: 8b1c730c9db74e51d42df9344fa73fbdbb1d1d975b9288cf153b03cc9bed811b
+          - slug: logic-apps
+            renderer: logic-apps-render.mjs
+            hash: 71c202919f1d3010d60f4364b0e44e226189b823061a43678bd9ed5db5c83a54
           - slug: service-bus
             renderer: service-bus-render.mjs
             hash: 7bbe908f23d412d8d6b1c258e783d9327f0402732cffe61b2284e44693cfe1e9
@@ -57,7 +63,9 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'service-bus':[(592,89,1072,329),(1078,89,1591,329),(9,733,526,874),(533,733,1033,874)]
+            'event-grid':[(603,346,1112,606),(9,95,370,337),(902,613,1123,763),(347,770,993,879)],
+            'logic-apps':[(1153,109,1594,315),(290,322,655,549),(291,555,581,732),(679,740,1085,881)],
+            'service-bus':[(595,89,1073,329),(1293,555,1591,728),(9,733,526,874),(533,733,1033,874)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
