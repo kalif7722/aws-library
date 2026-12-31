@@ -1,4 +1,4 @@
-name: Azure Analytics HDInsight first and Data Lake final QA
+name: Azure Analytics Power BI Embedded and HDInsight refinement QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: data-lake-analytics
-            renderer: data-lake-analytics-render.mjs
-            hash: dc0961581fc17b1800ebc8826c7fed4d5e5565ddd3d61ddb633c9484cf8f21b8
+          - slug: power-bi-embedded
+            renderer: power-bi-embedded-render.mjs
+            hash: f67e106b3feb2e993d9a09a881b57185507487c429d3003f23703d0ad8f53c8f
           - slug: azure-hdinsight
             renderer: azure-hdinsight-render.mjs
             hash: 9ebcac5fc65709b913fbda869f4d7ba23175d19219d959c1ec35481a9cb70554
@@ -57,6 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'power-bi-embedded':[(514,131,689,353),(505,485,680,670),(1307,500,1482,628),(1363,304,1538,371)],
             'azure-hdinsight':[(603,129,778,337),(1252,476,1427,659),(579,718,754,866),(961,495,1136,637)],
             'azure-event-hubs':[(641,153,788,340),(753,420,928,585),(1107,649,1282,777),(1342,420,1517,582)],
             'data-lake-analytics':[(522,134,697,432),(261,474,436,672),(341,729,516,859),(853,124,1028,397)],
