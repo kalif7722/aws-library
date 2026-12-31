@@ -1,4 +1,4 @@
-name: Verify live Azure Kubernetes Service 8K
+name: Verify live Azure Functions
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-kubernetes-service
-            label: Azure Kubernetes Service (AKS)
-            asset: azure-kubernetes-service
+          - slug: azure-functions
+            label: Azure Functions
+            asset: azure-functions
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7ecce0a81a0c93b1109ff66eb63e6fb0cf751f64
+          ref: 2cd80b8a98df2387dfbc4a0e2065a84a9d4a52d7
           sparse-checkout: |
             app/services
             app/azure-services
