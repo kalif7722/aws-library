@@ -359,3 +359,8 @@ test('DevOps tool integrations uses exclusive verified 8K mapping', () => {
 test('Azure Managed Grafana uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/azure-managed-grafana.webp'], '/azure/8k/azure-managed-grafana-fidelity-v1.webp');
 });
+
+
+test('Azure Test Plans uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/azure-test-plans.webp'], '/azure/8k/azure-test-plans-fidelity-v1.webp');
+});
