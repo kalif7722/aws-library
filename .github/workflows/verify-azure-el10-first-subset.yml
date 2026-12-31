@@ -1,4 +1,4 @@
-name: Verify Cloud HSM production viewer
+name: Verify Information Protection production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-cloud-hsm
-            label: Azure Cloud HSM
-            asset: azure-cloud-hsm
+          - slug: azure-information-protection
+            label: Azure Information Protection
+            asset: azure-information-protection
             branch: Security
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f4bec25215cf2ebf763f7bb0046f106c6b8853bc
+          ref: 413df0636b8e4238d1b98d52b8e36682d3ec18c0
           sparse-checkout: |
             app/services
             app/azure-services
