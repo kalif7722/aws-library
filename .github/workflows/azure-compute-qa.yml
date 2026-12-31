@@ -1,4 +1,4 @@
-name: Azure Virtual WAN corrected architecture QA
+name: Azure Private Link exact consumer icon QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-virtual-wan
-            renderer: azure-virtual-wan-render.mjs
-            hash: 3db1580e57f042207006481d83ec4fca3cf9fdc649e1b7d3b7e4e3c3f415c2fc
+          - slug: azure-private-link
+            renderer: azure-private-link-render.mjs
+            hash: c266f9f8f928fbac6d0b6c9d95ca26862d57bea113847e763f3ebfe91485b453
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-virtual-wan.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-private-link.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-virtual-wan':[(716,95,1592,389),(7,95,708,389),(7,399,904,582),(956,756,1592,882)]
+            'azure-private-link':[(603,72,1383,341),(298,348,616,568),(8,574,890,740),(602,747,1592,892)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
