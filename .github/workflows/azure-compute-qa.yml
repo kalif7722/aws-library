@@ -1,4 +1,4 @@
-name: Entra Verified final fidelity QA
+name: Entra External final arrow QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-entra-verified-id
-            renderer: microsoft-entra-verified-id-render.mjs
-            hash: 5ce50dfa7385dde4f6a7340d333fcc487d2191c2d170cce1e00d8a30584ebca9
+          - slug: microsoft-entra-external-id
+            renderer: microsoft-entra-external-id-render.mjs
+            hash: 17959b508b2aee8733253da6ed06bbaecf27e8448cf56d744e251d2a8efeeef5
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-entra-verified-id':[(6,317,323,521),(965,525,1275,715),(965,718,1275,872),(1278,718,1593,872)]
+            'microsoft-entra-external-id':[(644,322,955,542),(1282,322,1592,542),(953,549,1274,753),(1282,549,1592,753)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
