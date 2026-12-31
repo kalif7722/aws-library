@@ -819,3 +819,8 @@ test('Azure Elastic SAN uses exclusive verified 8K mapping', () => {
 test('Storage Accounts uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/storage/storage-accounts.webp'], '/azure/8k/storage-accounts-fidelity-v1.webp');
 });
+
+
+test('Queue Storage uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/storage/queue-storage.webp'], '/azure/8k/queue-storage-fidelity-v1.webp');
+});
