@@ -1,0 +1,9 @@
+# Azure EL10 fidelity acceptance standard
+
+- Preserve each existing original's layout, panel geometry, educational examples, data values, diagrams, icon positions and visual hierarchy. Do not substitute a generic infographic.
+- Preserve the original Azure service icon identities and colors. When the existing service icon matches the Azure icon collection, embed the original vector asset without cropping, flipping, recoloring, rotating or stretching it. The project already maps Azure architecture icons in `app/cloud-comparison/azure-icon-map.json` and serves them under `/azure-icons/`. Confirm the identity visually and refer to Microsoft's official collection at https://learn.microsoft.com/en-us/azure/architecture/icons/.
+- Redraw non-service symbols (people, arrows, databases, charts, locks, checks, flow connectors) with clear shapes, balanced spacing and consistent strokes; do not use distorted OCR masks or blocky approximations. Keep the source's colors and meaning, and ensure icons are recognizable at fit and native 100%.
+- Restore every readable text label, code example, caption and chart legend as clean typography with consistent section-specific sizes; never mix blurry raster text with vector text. Retain genuine photo/screenshot detail when sharper source does not exist, and disclose any uncertainty.
+- Export 7680 × 4320 lossless WebP (VP8L); compare against the actual original, including 1:1 native detail and icon QA. No mere interpolated upscales accepted as complete.
+- Verify public R2 dimensions, losslessness and SHA-256 before mapping. Use only the verified 8K asset as the upgrade's viewer candidate; native OpenSeadragon zoom, minimap hidden by default, and pan/fit/fullscreen remain available.
+- Track each exact source path and repeated branch membership. Never publish speculative replacements for missing, corrupt or visibly incomplete source art. Complete each branch and verify live before reporting completion.
