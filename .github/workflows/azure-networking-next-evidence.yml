@@ -1,4 +1,4 @@
-name: Recover final Networking and Security exact originals
+name: Recover Storage, VDI and Web originals
 on:
   push:
     branches: [el10-release-verification]
@@ -11,27 +11,48 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-multicloud-interconnect
-            source: /azure/networking/azure-multicloud-interconnect.webp
-            hash: 138062f78671e89d0a2cb5c02499f0bed9129048c7cbea3c2d7720a02b711e30
-          - slug: azure-app-configuration
-            source: /azure/security/azure-app-configuration.webp
-            hash: 2a1e80d491190861778ef182caf3cc7a84ebfed1b05a42b9f0b94cb7ec6d56a6
-          - slug: microsoft-defender-external-attack-surface-management
-            source: /azure/security/microsoft-defender-external-attack-surface-management.webp
-            hash: 1138a84e2269ee36ac1cee3fc92b474e5441b83af6ff121d0961f0b02b99220c
-          - slug: azure-cloud-hsm
-            source: /azure/security/azure-cloud-hsm.webp
-            hash: 290b50fc15caf2b5d4d505042fb499e79ae178b7d3ac80b0d45df3a8cb268ff9
-          - slug: azure-information-protection
-            source: /azure/security/azure-information-protection.webp
-            hash: 825915cbbce6ff7b6e08fea0db239ec0f9e5413265dcd1f10a4dd696a78b84f9
-          - slug: azure-key-vault
-            source: /azure/security/azure-key-vault.webp
-            hash: e4ef4f8d15994f40f1d57429e1a96bc43622ecbfe7d600287d9a3060ff58db1e
-          - slug: microsoft-azure-attestation
-            source: /azure/security/microsoft-azure-attestation.webp
-            hash: 6181973e08615a08a394b5c721c76bdba395294cf413eb74b5feeec974a45bbf
+          - slug: archive-storage
+            source: /azure/storage/archive-storage.webp
+            hash: d072eb91a5daceca0805890f5b82b02b3ebf835e2e0c44f07384c127ed0542ac
+          - slug: azure-managed-lustre
+            source: /azure/storage/azure-managed-lustre.webp
+            hash: 02202c37d5d298d2b484bb759f7fb621bc21461cb940ff8547d1986a8845c11d
+          - slug: azure-files
+            source: /azure/storage/azure-files.webp
+            hash: 4109fd987a2e33be35936876ce3f34044e2876acfe51c67f3584cc4784d0a260
+          - slug: azure-storage-actions
+            source: /azure/storage/azure-storage-actions.webp
+            hash: 95fe2d7bdbd5c3ac9efe65e1295542a99e64d5523ff65572327a2b08c1c23887
+          - slug: azure-netapp-files
+            source: /azure/storage/azure-netapp-files.webp
+            hash: b6162a5f9871855893205cc6ead5410d42d1f745db32f8d8f9b38c42e26a486e
+          - slug: azure-blob-storage
+            source: /azure/storage/azure-blob-storage.webp
+            hash: 3360923c9a11672d7cd719d7acc41219e93cb11c5bc4cf96fb4eb54f5a7e0f3f
+          - slug: azure-disk-storage
+            source: /azure/storage/azure-disk-storage.webp
+            hash: a2e549b01e85d19270d06cca2bdb48f67bf73325bb01b80d462ffbdb2c516fa0
+          - slug: azure-elastic-san
+            source: /azure/storage/azure-elastic-san.webp
+            hash: ab1c75becb66e2283bb2c41216b6ce6b2cbdbd2a18b9ab971f198f2d2ef91bf0
+          - slug: queue-storage
+            source: /azure/storage/queue-storage.webp
+            hash: cac96795f243155ee955c32a1bd808bb3b19b2486353ba29d8c84f12a8f5ebe6
+          - slug: storage-accounts
+            source: /azure/storage/storage-accounts.webp
+            hash: 9a194197df2db53c7822ee9d0376ee0d20b667ce1e177789d6e93c5de6a31b86
+          - slug: storage-explorer
+            source: /azure/storage/storage-explorer.webp
+            hash: eb8aad8bff8fe96db39377deff168032eefb5b3a0c04b30c75beffeae67b36ca
+          - slug: azure-storage-discovery
+            source: /azure/storage/azure-storage-discovery.webp
+            hash: 2c1f8eb7e1c399d0f6ebc999cf9e6250f882209a310db781eb1c5c31b8ab5cf6
+          - slug: azure-lab-services
+            source: /azure/virtual-desktop-infrastructure/azure-lab-services.webp
+            hash: 04aef4b95f9d2a4ad6f40f07eb3f2280eb3f2552c2e76c7b9baa37ca6abe524d
+          - slug: azure-signalr-service
+            source: /azure/web/azure-signalr-service.webp
+            hash: 301a89f9315f141da96c5c5b58212717d52506bbeb10ce9d29b03510dd622a80
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
