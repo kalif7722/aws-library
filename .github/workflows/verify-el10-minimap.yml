@@ -1,0 +1,83 @@
+name: Verify shared EL10 minimap toggle
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/verify-el10-minimap.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c1b086cdaf40ae253ce220e66e428a5e6f1ba92d
+          sparse-checkout: |
+            app/services
+            app/azure-services
+            app/gcp-services
+            app/lib/el10-upgrades.ts
+            tests/aws-el10-deep-zoom.test.mjs
+            package.json
+            package-lock.json
+      - name: Run EL10 regression checks
+        run: node --test tests/aws-el10-deep-zoom.test.mjs
+      - name: Verify deployed viewer without covering the image
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/el10-minimap
+          cd /tmp/el10-minimap
+          npm install playwright
+          npx playwright install --with-deps chromium
+          cat > verify.cjs <<'JS'
+          const assert = require('node:assert/strict');
+          const {chromium} = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless: true});
+            try {
+              const page = await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+              page.setDefaultTimeout(20000);
+              const frame = page.locator('.aws-deepzoom-frame').first();
+              const host = frame.locator('.aws-deepzoom-host');
+              const nav = host.locator('.navigator').first();
+              const show = frame.getByRole('button',{name:'Show minimap',exact:true});
+              const hide = frame.getByRole('button',{name:'Hide minimap',exact:true});
+              const meta = frame.locator('.aws-deepzoom-meta');
+              for (let attempt=0; attempt<20; attempt++) {
+                try {
+                  await page.goto('https://aws-library.kalifs.workers.dev/services?service=AWS%20Wickr&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
+                  await show.waitFor({timeout:15000});
+                  await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
+                  break;
+                } catch(e) {
+                  console.log('DEPLOY_RETRY',attempt);
+                  if(attempt===19) throw e;
+                  await page.waitForTimeout(25000);
+                }
+              }
+              const css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
+              assert.equal(await host.getAttribute('data-navigator-visible'),'false');
+              assert.deepEqual(await css(),{visibility:'hidden',opacity:'0',pointerEvents:'none'});
+              await frame.getByRole('button',{name:'1:1',exact:true}).click();
+              await meta.getByText('100%',{exact:true}).waitFor();
+              await show.click();
+              assert.equal(await host.getAttribute('data-navigator-visible'),'true');
+              await nav.waitFor({state:'visible'});
+              assert.notEqual((await css()).opacity,'0');
+              await meta.getByText('100%',{exact:true}).waitFor();
+              await hide.click();
+              assert.equal(await host.getAttribute('data-navigator-visible'),'false');
+              assert.deepEqual(await css(),{visibility:'hidden',opacity:'0',pointerEvents:'none'});
+              await meta.getByText('100%',{exact:true}).waitFor();
+              console.log('MINIMAP_VERIFIED default hidden; show/hide; no pointer interception; preserved 100% zoom on 8K image');
+              await frame.screenshot({path:process.env.GITHUB_WORKSPACE+'/minimap-hidden.jpg',type:'jpeg'});
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: el10-minimap-qa
+          path: minimap-hidden.jpg
