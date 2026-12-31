@@ -1,0 +1,96 @@
+name: Inspect original DevOps EL10 branch
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/inspect-azure-devops-originals.yml"]
+permissions:
+  contents: read
+jobs:
+  recover:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-artifacts
+            source: azure/devops/azure-artifacts.webp
+            hash: a5d463eaefc6c2bc75eb7023b0f53b18f414dfd37a63ec6253a772683c18c85a
+            index: 100
+          - slug: azure-boards
+            source: azure/devops/azure-boards.webp
+            hash: cdcbf999cd8d7a3bc5dfb59dd031fbc4350d12f891426ccd459b56455a09c074
+            index: 101
+          - slug: azure-monitor
+            source: azure/devops/azure-monitor.webp
+            hash: 392456857684d418b67b88d945b70ce41835299d54ff48ee474f43d60ef571a8
+            index: 102
+          - slug: azure-repos
+            source: azure/devops/azure-repos.webp
+            hash: 6439af5f197e4df71c59310f40a0a304040e8b064a844602bf7ceac646abf180
+            index: 103
+          - slug: azure-test-plans
+            source: azure/devops/azure-test-plans.webp
+            hash: 6f9e8a32482ad17f54cf4342420b957c854a04dcb3141b064dbda680ff869961
+            index: 104
+          - slug: devops-tool-integrations
+            source: azure/devops/devops-tool-integrations.webp
+            hash: 44ead87a2076549c5c4a96487d3cee1bf5965b461a75ef0a07c47c74fe614288
+            index: 105
+          - slug: azure-managed-grafana
+            source: azure/devops/azure-managed-grafana.webp
+            hash: 5231ed3fedcb972d6cd0f990b665915868985561350d1ed15bb1167f299b76da
+            index: 106
+          - slug: github-advanced-security-for-azure-devops
+            source: azure/devops/github-advanced-security-for-azure-devops.webp
+            hash: 8e71c78b79d4def463c29ea4add147b35b7aad77e87e568f836ad574314f7299
+            index: 107
+          - slug: github-enterprise
+            source: azure/devops/github-enterprise.webp
+            hash: 17f0bfdd7a1408704239834eeef1492850591618dd1ecb84c5c25c2018b834c7
+            index: 108
+          - slug: github-advanced-security
+            source: azure/devops/github-advanced-security.webp
+            hash: 17aa40778ac606839b34a41f1f2b17f5fb77b5756ff94a750369a895aea1bb5a
+            index: 109
+          - slug: github-copilot
+            source: azure/devops/github-copilot.webp
+            hash: 497db3a8823d26ad372baafa4b126dd99a1209928e52bebf5a87d362394bd750
+            index: 110
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      SLUG: ${{ matrix.slug }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      SOURCE_PATH: ${{ matrix.source }}
+    steps:
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 install -y -qq python3-pil tesseract-ocr
+      - name: Verify exact source and capture visual layout and OCR
+        run: |
+          set -euo pipefail
+          mkdir -p inspect
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE_PATH" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          im=Image.open('source.webp').convert('RGB')
+          print('SOURCE_DIMENSIONS',im.size)
+          im.resize((1600,900),Image.Resampling.LANCZOS).save('inspect/source.jpg',quality=89)
+          im.resize((3840,2160),Image.Resampling.LANCZOS).save('inspect/ocr.png')
+          PY
+          tesseract inspect/ocr.png inspect/source --psm 11 tsv 2>/dev/null
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for key,path in [('SOURCE','inspect/source.jpg'),('OCR','inspect/source.tsv')]:
+            s=base64.b64encode(Path(path).read_bytes()).decode()
+            for i in range(0,len(s),16000):print('DEVOPS_'+key+'_CHUNK '+s[i:i+16000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.slug }}-original-inspection
+          path: inspect/
