@@ -1,4 +1,4 @@
-name: Verify live VMware, Linux and SQL VM 8K
+name: Verify Linux VM 8K alias resolution live
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-vmware-solution
-            label: Azure VMware Solution
-            asset: azure-vmware-solution
           - slug: linux-virtual-machines
             label: Linux Virtual Machines
             asset: linux-virtual-machines
-          - slug: sql-server-on-azure-virtual-machines
-            label: SQL Server on Azure Virtual Machines
-            asset: sql-server-on-azure-virtual-machines
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 71efd385c8e5ed0a1b84e1230fc59c800fe72c38
+          ref: a8f3a96677eac620b1e0bbd3ba65ee5b46c81af4
           sparse-checkout: |
             app/services
             app/azure-services
