@@ -1,4 +1,4 @@
-name: Verify Hybrid Sentinel and Defender production viewers
+name: Verify Hybrid ExpressRoute production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-sentinel
-            label: Microsoft Sentinel
-            asset: microsoft-sentinel
-          - slug: microsoft-defender-for-cloud
-            label: Microsoft Defender for Cloud
-            asset: microsoft-defender-for-cloud
+          - slug: azure-expressroute
+            label: Azure ExpressRoute
+            asset: azure-expressroute
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 665635a9046c950f9c32e01b27e37d6c72914b90
+          ref: fc6ca52ac37a4e8b7398639ef79c0dcc64140f64
           sparse-checkout: |
             app/services
             app/azure-services
