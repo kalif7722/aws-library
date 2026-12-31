@@ -1,4 +1,4 @@
-name: Hybrid final labels and icons QA
+name: Azure Storage Mover fidelity corrections
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-hub
-            renderer: azure-stack-hub-render.mjs
-            hash: 81dccc1b3db966510dded27a09f8da9bbb9a02990777ff35ecad843f46deaf8b
-          - slug: azure-operator-service-manager
-            renderer: azure-operator-service-manager-render.mjs
-            hash: d888b053afc8dfb919c1b511a7c286feebefff286c7d638892f750ea67405506
+          - slug: azure-storage-mover
+            renderer: azure-storage-mover-render.mjs
+            hash: 936cef45837c8bdaa55ad766484ca9bfa24490e9cdc196e0fdf2f8eb85724119
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-stack-hub':[(655,516,940,713),(6,87,289,304)],
-            'azure-operator-service-manager':[(735,521,1137,700),(8,521,368,700)]
+            'azure-storage-mover':[(6,571,265,774),(253,780,566,894),(814,571,1202,774),(1208,571,1595,774)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
