@@ -1,4 +1,4 @@
-name: Verify Hybrid ExpressRoute production viewer
+name: Verify Hybrid Azure Local production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-expressroute
-            label: Azure ExpressRoute
-            asset: azure-expressroute
+          - slug: azure-local
+            label: Azure Local
+            asset: azure-local
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fc6ca52ac37a4e8b7398639ef79c0dcc64140f64
+          ref: 7001c15c30ea3395a34ab67e0e46598c9db3be6a
           sparse-checkout: |
             app/services
             app/azure-services
