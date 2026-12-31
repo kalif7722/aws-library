@@ -1,4 +1,4 @@
-name: Verify fourth Management and Governance production viewers
+name: Verify ARM Templates production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-policy
-            label: Azure Policy
-            asset: azure-policy
-          - slug: azure-resource-manager
-            label: Azure Resource Manager
-            asset: azure-resource-manager
+          - slug: azure-resource-manager-templates
+            label: Azure Resource Manager templates
+            asset: azure-resource-manager-templates
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4d4c8ff55a00858808a942c490afb38bf50676b3
+          ref: aae0413f4fc355719a58eb4dd34ae6722a1d6bd7
           sparse-checkout: |
             app/services
             app/azure-services
