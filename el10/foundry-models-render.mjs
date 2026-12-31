@@ -70,7 +70,7 @@ function light(x,y,w,h,t,s=12){rect(x,y,w,h,'#e7f4fc',5);let ar=Array.isArray(t)
 function tick(x,y,w,a,s=12,step=22,c=LL){let yy=y;for(let q of a){let l=Array.isArray(q)?q:[q];let rr=Math.min(7,step*.37);circle(x+rr,yy-4,rr,c);path('M'+(x+rr*.45)+' '+(yy-4)+'l'+rr*.38+' '+rr*.38+' '+rr*.72+' '+(-rr*.85),W,Math.max(1,rr*.22));let indent=rr<5?12:20;tx(x+indent,yy,w-indent,l,s,NN);yy+=step+(l.length-1)*s*1.1}}
 function lab(x,y,w,t,s=12,b=700){ct(x,y,w,t,s,NN,b)}
 function grad(id,x,y,w,h){out.push('<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a64ee"/><stop offset="1" stop-color="#31b7e4"/></linearGradient></defs>');rect(x,y,w,h,'url(#'+id+')',10)}
-function sample(x,y,w,a,s=10,step=12){a.forEach((q,i)=>{let [str,c]=Array.isArray(q)?q:[q,NN];let fit=Math.min(s,(w-1)/Math.max(1,str.length)/.61);out.push('<text x="'+x+'" y="'+(y+i*step)+'" font-family="Liberation Mono" font-size="'+fit+'" fill="'+c+'" xml:space="preserve">'+esc(str)+'</text>')})}
+function sample(x,y,w,a,s=10,step=12){let fit=Math.min(s,...a.map(q=>(w-1)/Math.max(1,(Array.isArray(q)?q[0]:q).length)/.61));a.forEach((q,i)=>{let [str,c]=Array.isArray(q)?q:[q,NN];out.push('<text x="'+x+'" y="'+(y+i*step)+'" font-family="Liberation Mono" font-size="'+fit+'" fill="'+c+'" xml:space="preserve">'+esc(str)+'</text>')})}
 function iconLabel(x,y,w,q,ico,c=LL){sym(ico,c);tx(x,y,w,q,11.8,NN)}
 function miniFoundry(x,y,w,h){out.push('<g transform="translate('+x+' '+y+') scale('+w/24+' '+h/27+')">');path('M13 2h7v20h-8Z','none',0,'#8a55e6');path('M16 8h8v9h-8Z','none',0,'#0c94dd');path('M9 2h9L12 25H1Z','none',0,'#226be9');out.push('</g>')}
 
