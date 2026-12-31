@@ -1,4 +1,4 @@
-name: MySQL Flexible Server and corrected PostgreSQL DMS native QA
+name: Table Storage and Confidential Ledger native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-migration-service
-            renderer: azure-database-migration-service-render.mjs
-            hash: 2e60fbd8ca9390e5e0016edd3b45f41621c0b57a13034172d0fd8e6d25043f99
-          - slug: azure-database-for-postgresql-flexible-server
-            renderer: azure-database-for-postgresql-flexible-server-render.mjs
-            hash: c37b2112e8651e38e81128acb3ba7c66d811fb296dde0c163d3d55d1c5fbe7ad
-          - slug: azure-database-for-mysql-flexible-server
-            renderer: azure-database-for-mysql-flexible-server-render.mjs
-            hash: 7cc893f815c2c436c383bb517f005f3e9075fc44937bcec5cd50354069251587
+          - slug: azure-table-storage
+            renderer: azure-table-storage-render.mjs
+            hash: a6b1c0ab828f9f18d8f5e5450e41286c17a63149126eff90548e25020311575c
+          - slug: azure-confidential-ledger
+            renderer: azure-confidential-ledger-render.mjs
+            hash: 4474725a3ab3899121666601922548a94b979c1c9e91eca6e849fc47bc5345b7
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,9 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-database-migration-service':[(838,84,1172,301),(302,308,1000,525),(1007,308,1592,525),(977,710,1592,863)],
-            'azure-database-for-postgresql-flexible-server':[(643,153,1022,510),(1038,133,1249,510),(269,687,627,860),(1269,489,1592,745)],
-            'azure-database-for-mysql-flexible-server':[(791,77,1288,354),(10,531,548,748),(554,531,1059,748),(1065,531,1590,748)]
+            'azure-table-storage':[(402,96,807,287),(4,292,398,490),(1199,496,1597,678),(812,685,1597,847)],
+            'azure-confidential-ledger':[(354,452,1250,725),(410,102,796,267),(808,277,1191,441),(1193,737,1586,871)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
