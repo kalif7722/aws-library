@@ -412,6 +412,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/developer-tools/azure-devtest-labs.webp": "/azure/8k/azure-devtest-labs-fidelity-v1.webp",
   "/azure/developer-tools/sdks.webp": "/azure/8k/sdks-fidelity-v1.webp",
   "/azure/developer-tools/azure-pipelines.webp": "/azure/8k/azure-pipelines-fidelity-v1.webp",
+  "/azure/developer-tools/visual-studio.webp": "/azure/8k/visual-studio-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

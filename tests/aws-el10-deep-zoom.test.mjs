@@ -294,3 +294,8 @@ test('SDKs uses exclusive verified 8K mapping', () => {
 test('Azure Pipelines uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/developer-tools/azure-pipelines.webp'], '/azure/8k/azure-pipelines-fidelity-v1.webp');
 });
+
+
+test('Visual Studio uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/developer-tools/visual-studio.webp'], '/azure/8k/visual-studio-fidelity-v1.webp');
+});
