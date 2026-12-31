@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 427d9ab971af51005fc6c18f4512ce6a1d6a186e
+          ref: e9984e30997830a35fd010499ef8ead13947ddef
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-open-datasets','Azure Open Datasets'],['foundry-tools','Foundry Tools'],['azure-ai-video-indexer','Azure AI Video Indexer']];
+          const items=[['azure-ai-custom-vision','Azure AI Custom Vision']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
