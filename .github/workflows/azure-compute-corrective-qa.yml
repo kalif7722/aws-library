@@ -1,4 +1,4 @@
-name: Batch final grouped icon scope QA
+name: Static Web Apps and VMSS final fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-batch
-            renderer: azure-batch-render.mjs
-            hash: 622963da9b10a45cc50d60b38fa7ed94a9b3fd71c80951929c821bc27c2caa52
+          - slug: static-web-apps
+            renderer: static-web-apps-render.mjs
+            hash: dd24f8d471ded0a6b32f2632a87beb68d7c031804c1717e12fcb4c7ee426318e
+          - slug: azure-virtual-machine-scale-sets
+            renderer: azure-virtual-machine-scale-sets-render.mjs
+            hash: d3603e7b3acc9a3dd651e6723b0e58d9c2f8405ceec2008d896d43c8ec567790
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-batch':[(506,151,681,339),(8,713,183,883),(246,714,421,888),(1230,476,1405,660)],
+            'static-web-apps':[(803,124,978,310),(162,361,337,548),(579,353,754,565),(323,745,498,876)],
+            'azure-virtual-machine-scale-sets':[(474,374,649,573),(555,115,730,318),(14,100,189,275),(1405,775,1580,881)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
