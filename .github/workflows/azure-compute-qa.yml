@@ -1,4 +1,4 @@
-name: Azure Compute Fleet native 8K QA
+name: Azure Compute native 8K corrective QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,6 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - slug: azure-app-service
+            renderer: azure-app-service-render.mjs
+            hash: d57aa1b44f9d9b6c0408a692a55e20b5a3daa9266839db23ae47d77c0b01df34
           - slug: azure-compute-fleet
             renderer: azure-compute-fleet-render.mjs
             hash: 44a5df167fa9e0e8642b49bd5c1518748e318540bbc6ca56030a2a46bc552e5b
