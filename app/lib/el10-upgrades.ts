@@ -451,6 +451,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/integration/logic-apps.webp": "/azure/8k/logic-apps-fidelity-v1.webp",
   "/azure/integration/service-bus.webp": "/azure/8k/service-bus-fidelity-v1.webp",
   "/azure/integration/azure-web-pubsub.webp": "/azure/8k/azure-web-pubsub-fidelity-v1.webp",
+  "/azure/integration/microsoft-energy-data-services.webp": "/azure/8k/microsoft-energy-data-services-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

@@ -489,3 +489,8 @@ test('Service Bus uses exclusive verified 8K mapping', () => {
 test('Azure Web PubSub uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/integration/azure-web-pubsub.webp'], '/azure/8k/azure-web-pubsub-fidelity-v1.webp');
 });
+
+
+test('Microsoft Energy Data Services uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/integration/microsoft-energy-data-services.webp'], '/azure/8k/microsoft-energy-data-services-fidelity-v1.webp');
+});
