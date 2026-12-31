@@ -1,4 +1,4 @@
-name: Azure DDoS original fidelity QA retry
+name: Azure Firewall original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-ddos-protection
-            renderer: azure-ddos-protection-render.mjs
-            hash: d3c365427c011b19ceae393d32a2808b2dc960b91d8d38dbce30b5c50ef02e3f
+          - slug: azure-firewall
+            renderer: azure-firewall-render.mjs
+            hash: 51349dc66acc936cf4108262469bff3bb4464dbb7190a903c47ff5f0ed863233
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-ddos-protection.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-firewall.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-ddos-protection':[(8,86,634,308),(963,319,1592,519),(959,530,1592,700),(960,710,1592,891)]
+            'azure-firewall':[(623,81,1265,377),(5,385,903,593),(938,599,1594,772),(621,778,1594,895)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
