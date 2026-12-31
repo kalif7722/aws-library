@@ -1,4 +1,4 @@
-name: Web PubSub original fidelity QA
+name: Energy Data Services original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-web-pubsub
-            renderer: azure-web-pubsub-render.mjs
-            hash: 9caf889693a3976f4171bd9487f2caf216424568123a937d9d29ad898c83cfb8
+          - slug: microsoft-energy-data-services
+            renderer: microsoft-energy-data-services-render.mjs
+            hash: e81bf848ede940686c1ba52924c47632dc0b09a64d37bdcca64c63b70ca8a280
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-web-pubsub':[(10,277,845,574),(853,277,1293,574),(260,750,712,870),(1301,277,1593,574)]
+            'microsoft-energy-data-services':[(15,337,869,581),(879,337,1586,581),(15,588,340,792),(1299,799,1586,897)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
