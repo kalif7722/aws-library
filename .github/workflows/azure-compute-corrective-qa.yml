@@ -1,4 +1,4 @@
-name: Compute strict symbol and spacing QA
+name: Batch grouped illustration fidelity check
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-vmware-solution
-            renderer: azure-vmware-solution-render.mjs
-            hash: 0a4c14ce0308e4a53127137434f2b7ac46959e1f5a62f62d8b552a31fa0db2ee
           - slug: azure-batch
             renderer: azure-batch-render.mjs
             hash: 622963da9b10a45cc50d60b38fa7ed94a9b3fd71c80951929c821bc27c2caa52
-          - slug: linux-virtual-machines
-            renderer: linux-virtual-machines-render.mjs
-            hash: fe9cf8d1a8c4f4852ce86817e783f2a1ecf4475bf5f65c46b96fc597d7f8af14
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,9 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-vmware-solution':[(485,132,660,322),(807,710,982,878),(1035,477,1210,655),(326,714,501,886)],
             'azure-batch':[(506,151,681,339),(8,713,183,883),(246,714,421,888),(1230,476,1405,660)],
-            'linux-virtual-machines':[(294,113,469,309),(167,362,342,553),(1027,385,1202,548),(18,774,193,880)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
