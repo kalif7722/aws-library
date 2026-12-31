@@ -1,4 +1,4 @@
-name: Microsoft Defender for Cloud refined fidelity QA
+name: Azure ExpressRoute compact native comparison QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-defender-for-cloud
-            renderer: microsoft-defender-for-cloud-render.mjs
-            hash: d9568a63a3db982aa6220c95fb886111ece90b2ac0c8dc3a78d2f3cc100a83ed
+          - slug: azure-expressroute
+            renderer: azure-expressroute-render.mjs
+            hash: 953d6730a2a6b66822e87a9f039b19bc871bc80e8dcc9a938c86820673155ad3
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-defender-for-cloud':[(11,86,545,412),(804,86,1194,412),(1317,421,1589,581),(1127,746,1589,890)]
+            'azure-expressroute':[(4,82,315,290),(970,82,1280,290),(640,300,960,490),(1280,688,1595,875)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
