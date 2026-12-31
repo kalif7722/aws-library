@@ -1,4 +1,4 @@
-name: Verify final three Analytics viewers live at 100 percent
+name: Verify first three Compute viewers live at 100 percent
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-fabric
-            label: Microsoft Fabric
-            asset: microsoft-fabric
-          - slug: microsoft-purview
-            label: Microsoft Purview
-            asset: microsoft-purview
-          - slug: power-bi
-            label: Power BI
-            asset: power-bi
+          - slug: app-service
+            label: App Service
+            asset: azure-app-service
+          - slug: azure-compute-fleet
+            label: Azure Compute Fleet
+            asset: azure-compute-fleet
+          - slug: azure-spot-virtual-machines
+            label: Azure Spot Virtual Machines
+            asset: azure-spot-virtual-machines
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 65cb363f286c153fe726926da4a2b2b544c8b4d8
+          ref: 7b9dc22451d8786e8a9fdaa65b646fbf4bbf2753
           sparse-checkout: |
             app/services
             app/azure-services
@@ -66,7 +66,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label});
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Analytics'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Compute'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
