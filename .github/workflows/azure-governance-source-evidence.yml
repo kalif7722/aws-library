@@ -85,6 +85,7 @@ jobs:
       R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
     steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
       - name: Recover exact source and record visual evidence
         run: |
           set -euo pipefail
