@@ -549,3 +549,23 @@ test('Azure Advisor uses exclusive verified 8K mapping', () => {
 test('Defender External Attack Surface Management uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/defender-external-attack-surface-management.webp'], '/azure/8k/defender-external-attack-surface-management-fidelity-v1.webp');
 });
+
+
+test('Azure Copilot uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-copilot.webp'], '/azure/8k/azure-copilot-fidelity-v1.webp');
+});
+
+
+test('Azure Backup uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-backup.webp'], '/azure/8k/azure-backup-fidelity-v1.webp');
+});
+
+
+test('Azure Blueprints uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-blueprints.webp'], '/azure/8k/azure-blueprints-fidelity-v1.webp');
+});
+
+
+test('Azure Lighthouse uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-lighthouse.webp'], '/azure/8k/azure-lighthouse-fidelity-v1.webp');
+});

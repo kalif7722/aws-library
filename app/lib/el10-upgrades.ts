@@ -463,6 +463,10 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/management-and-governance/automation.webp": "/azure/8k/automation-fidelity-v1.webp",
   "/azure/management-and-governance/azure-advisor.webp": "/azure/8k/azure-advisor-fidelity-v1.webp",
   "/azure/management-and-governance/defender-external-attack-surface-management.webp": "/azure/8k/defender-external-attack-surface-management-fidelity-v1.webp",
+  "/azure/management-and-governance/azure-copilot.webp": "/azure/8k/azure-copilot-fidelity-v1.webp",
+  "/azure/management-and-governance/azure-backup.webp": "/azure/8k/azure-backup-fidelity-v1.webp",
+  "/azure/management-and-governance/azure-blueprints.webp": "/azure/8k/azure-blueprints-fidelity-v1.webp",
+  "/azure/management-and-governance/azure-lighthouse.webp": "/azure/8k/azure-lighthouse-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
