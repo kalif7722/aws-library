@@ -724,3 +724,8 @@ test('Azure Private Link uses exclusive verified 8K mapping', () => {
 test('Azure Virtual Network uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-virtual-network.webp'], '/azure/8k/azure-virtual-network-fidelity-v1.webp');
 });
+
+
+test('Azure Virtual WAN uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-virtual-wan.webp'], '/azure/8k/azure-virtual-wan-fidelity-v1.webp');
+});
