@@ -1,4 +1,4 @@
-name: Publish verified Cache for Redis 8K
+name: Publish verified Managed Redis and MariaDB 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -12,9 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-cache-for-redis
-            hash: a1f3f5076c6f329cdd6931ab2ee3b74f1ea705ff648838cfeab16dbc8741f7c1
-            run: 52985897125
+          - slug: azure-managed-redis
+            hash: 0d671ac78206e8276ac8c91bd608ecabb382d8c12b9400f95d15625a8fe95746
+            run: 52987266739
+          - slug: azure-database-for-mariadb
+            hash: 26973b06cc124d8c3bd0817de889b5b9e9b9575f6f8776a1951c0ce49a4da316
+            run: 52987266739
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
