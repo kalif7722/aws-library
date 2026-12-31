@@ -1,4 +1,4 @@
-name: Azure Security Copilot revised native fidelity QA
+name: Azure Phi open models fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-security-copilot
-            renderer: microsoft-security-copilot-render.mjs
-            hash: 7d8122c37042873444cfd44e6d2cc5ee360db10159bf0625ba59a88a2e4dfce6
+          - slug: phi-open-models
+            renderer: phi-open-models-render.mjs
+            hash: 6c244f49d0cffc5646020d63529653f3b0c82c9df857a0487810267f39738e68
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -54,6 +54,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'phi-open-models':[(517,130,692,244),(785,548,960,649),(560,686,735,770),(1325,436,1500,560)],
             'azure-ai-immersive-reader':[(579,126,754,240),(1289,129,1464,242),(500,641,675,766),(1252,642,1427,766)],
             'microsoft-foundry':[(220,155,295,247),(576,115,750,215),(1000,440,1175,535)],
             'azure-ai-bot-service':[(190,205,330,300),(480,120,650,220),(1280,400,1450,496)],
