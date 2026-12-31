@@ -1,4 +1,4 @@
-name: Verify Automanage production viewer
+name: Verify final two Management and Governance production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-automanage
-            label: Azure Automanage
-            asset: azure-automanage
+          - slug: azure-resource-mover
+            label: Azure Resource Mover
+            asset: azure-resource-mover
+          - slug: update-management-center
+            label: Update management center
+            asset: update-management-center
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c3a25a84caec6e04dd8d1b2f8b8d3b6de26f2e6f
+          ref: 7963bdde7d2f79acd85283556ba2331177c39166
           sparse-checkout: |
             app/services
             app/azure-services
