@@ -455,6 +455,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/internet-of-things/azure-digital-twins.webp": "/azure/8k/azure-digital-twins-fidelity-v1.webp",
   "/azure/internet-of-things/azure-iot-hub.webp": "/azure/8k/azure-iot-hub-fidelity-v1.webp",
   "/azure/internet-of-things/azure-iot-central.webp": "/azure/8k/azure-iot-central-fidelity-v1.webp",
+  "/azure/internet-of-things/azure-iot-operations.webp": "/azure/8k/azure-iot-operations-fidelity-v1.webp",
+  "/azure/internet-of-things/notification-hubs.webp": "/azure/8k/notification-hubs-fidelity-v1.webp",
+  "/azure/internet-of-things/windows-for-iot.webp": "/azure/8k/windows-for-iot-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
