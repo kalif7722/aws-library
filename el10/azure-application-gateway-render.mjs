@@ -746,7 +746,7 @@ function nwI(k,x,y,w,h,c=nwB){out.push('<g transform="translate('+x+' '+y+') sca
 {
 const B='#0565ac',D='#063b81',L='#e3f2fc',T='#172c44';
 function P(x,y,w,h,n,t,hh=30){sec=n;rect(x,y,w,h,'#fcfeff',5,'#cbe8f2',1);rect(x,y,w,hh,B,5);if(n){rect(x+1,y,32,hh,'#1682d8',5);dvCen(x+3,y+(hh<=25?19:23),29,String(n),hh<=25?17:20,700,'#fff')}sectionHeader=true;dvT(x+(n?44:12),y+(hh<=25?17:21),w-(n?50:24),t,hh<=25?13.5:15.8,700,'#fff');sectionHeader=false}
-function txa(x,y,w,t,s=12.6,b=400,c=T){dvT(x,y,w,t,s,b,c)}
+function mono(x,y,w,t,s,c){roleOverride='code';dvT(x,y,w,t,s,400,c);roleOverride=null} function txa(x,y,w,t,s=12.6,b=400,c=T){dvT(x,y,w,t,s,b,c)}
 function bu(x,y,w,a,s=12.6,st=19){for(let t of a){t=Array.isArray(t)?t:[t];circle(x+3,y-4,2,T);txa(x+17,y,w-17,t,s);y+=st+(t.length-1)*s*1.12}}
 function num(x,y,w,i,t,s=12.6){circle(x+10,y-4,10,B);dvCen(x,y,20,String(i),13,700,'#fff');txa(x+29,y,w-29,t,s)}
 function gate(x,y,w,h){out.push('<g transform="translate('+x+' '+y+') scale('+w/64+' '+h/64+')">');path('M32 1L63 32 32 63 1 32Z','none',0,'#71ac32');path('M32 1L63 32 32 63Z','none',0,'#7fba35');path('M17 32h30m-15-17v34','#fff',3.2);for(let [a,b] of [[17,32],[47,32],[32,15],[32,49]]){circle(a,b,6,'#fff');circle(a,b,2.7,'#69acdc')}circle(32,32,5,'#fff');out.push('</g>')}
