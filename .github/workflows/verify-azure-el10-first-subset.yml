@@ -1,4 +1,4 @@
-name: Verify Table Storage and Confidential Ledger production viewers
+name: Verify PostgreSQL, Table Storage and Confidential Ledger production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,6 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - slug: azure-database-for-postgresql-flexible-server
+            label: Azure Database for PostgreSQL Flexible Server
+            asset: azure-database-for-postgresql-flexible-server
           - slug: azure-table-storage
             label: Azure Table Storage
             asset: azure-table-storage
@@ -26,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a39577b195632a3010aa01ab36212586531ce031
+          ref: 543162868d195be02551797c67905774b57083a6
           sparse-checkout: |
             app/services
             app/azure-services
@@ -74,7 +77,7 @@ jobs:
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
                     assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
-                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'URL',page.url(), 'TITLE',await page.title(),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===7)throw e;await page.waitForTimeout(25000);}
+                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e), 'META', await page.locator('.aws-deepzoom-meta').allTextContents(), 'WEBP',await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('.webp')).map(e=>e.name)), 'URL',page.url(), 'TITLE',await page.title(),'BRANCHES',await page.locator('.azure-branch-trigger').allTextContents());if(attempt===7)throw e;await page.waitForTimeout(25000);}
                 }
                 let css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
                 assert.equal(await host.getAttribute('data-navigator-visible'),'false');
