@@ -1,4 +1,4 @@
-name: SDKs corrected language logo fidelity QA
+name: Visual Studio Code fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: sdks
-            renderer: sdks-render.mjs
-            hash: 0058eccadfa880a756e2cec04e98b79df1319b5e6c130cf0ee3b79fb02ee254e
+          - slug: visual-studio-code
+            renderer: visual-studio-code-render.mjs
+            hash: 5e85181dc7b56aa0cf7ac0dd2ad587d30d704f1d066b042a43b9d4ae520f8bde
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'sdks':[(4,87,506,376),(1339,87,1594,376),(4,383,794,650),(4,657,1594,871)]
+            'visual-studio-code':[(792,118,1591,413),(8,423,611,664),(618,423,1591,664),(9,674,1591,889)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
