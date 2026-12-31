@@ -1,4 +1,4 @@
-name: Azure Backup original fidelity QA
+name: Azure Blueprints original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-backup
-            renderer: azure-backup-render.mjs
-            hash: 1bd84278e2817d95ddedd237c40fc997289939f0acc92d4bf186e558aeae88a1
+          - slug: azure-blueprints
+            renderer: azure-blueprints-render.mjs
+            hash: fb59cbbc76a378433158ed6fbe54de89a7236ce1668740177af7c38ffa50bcd5
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-backup':[(8,109,637,318),(645,327,1275,536),(645,545,1316,710),(8,716,637,873)]
+            'azure-blueprints':[(10,94,655,294),(604,305,1265,495),(300,505,945,699),(10,709,623,890)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
