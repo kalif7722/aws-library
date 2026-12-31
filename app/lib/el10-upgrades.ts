@@ -386,6 +386,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/compute/azure-kubernetes-service.webp": "/azure/8k/azure-kubernetes-service-fidelity-v1.webp",
   "/azure/compute/azure-functions.webp": "/azure/8k/azure-functions-fidelity-v1.webp",
   "/azure/compute/azure-container-apps.webp": "/azure/8k/azure-container-apps-fidelity-v1.webp",
+  "/azure/compute/azure-container-instances.webp": "/azure/8k/azure-container-instances-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
