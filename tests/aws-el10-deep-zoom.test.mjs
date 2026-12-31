@@ -589,3 +589,8 @@ test('Azure Policy uses exclusive verified 8K mapping', () => {
 test('Azure Resource Manager uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-resource-manager.webp'], '/azure/8k/azure-resource-manager-fidelity-v1.webp');
 });
+
+
+test('Azure Resource Manager templates uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-resource-manager-templates.webp'], '/azure/8k/azure-resource-manager-templates-fidelity-v1.webp');
+});
