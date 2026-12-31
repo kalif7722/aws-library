@@ -1,0 +1,61 @@
+name: Inspect exact Azure Integration EL10 originals
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-integration-source-inspection.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: api-management
+            hash: bf31b8b529d2ea596b794ca0aea3dca9808ec682aabfc30c72026f18e093b9ee
+          - slug: azure-health-data-services
+            hash: fc33892c9ec233b386372b5539f5e2f81540be341971313d55ee4ecdbf4d556a
+          - slug: event-grid
+            hash: 8b1c730c9db74e51d42df9344fa73fbdbb1d1d975b9288cf153b03cc9bed811b
+          - slug: logic-apps
+            hash: 71c202919f1d3010d60f4364b0e44e226189b823061a43678bd9ed5db5c83a54
+          - slug: service-bus
+            hash: 7bbe908f23d412d8d6b1c258e783d9327f0402732cffe61b2284e44693cfe1e9
+          - slug: azure-web-pubsub
+            hash: 9caf889693a3976f4171bd9487f2caf216424568123a937d9d29ad898c83cfb8
+          - slug: microsoft-energy-data-services
+            hash: e81bf848ede940686c1ba52924c47632dc0b09a64d37bdcca64c63b70ca8a280
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SLUG: ${{ matrix.slug }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - run: sudo apt-get -o Acquire::Retries=2 update -qq && sudo apt-get install -y -qq python3-pil
+      - name: Recover exact mapped source and create review evidence
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET/azure/integration/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import base64,io
+          im=Image.open('source.webp').convert('RGB')
+          print('SOURCE_SIZE', im.size)
+          def emit(name, image):
+            o=io.BytesIO()
+            image.save(o,format='JPEG',quality=92)
+            s=base64.b64encode(o.getvalue()).decode()
+            for i in range(0,len(s),16000):
+              print('AZ_'+name+'_CHUNK '+s[i:i+16000])
+          emit('SOURCE',im.resize((1600,900),Image.Resampling.LANCZOS))
+          for i,(x,y) in enumerate([(0,0),(1,0),(0,1),(1,1)]):
+            w,h=im.size
+            emit('QUAD'+str(i),im.crop((x*w//2,y*h//2,(x+1)*w//2,(y+1)*h//2)))
+          PY
