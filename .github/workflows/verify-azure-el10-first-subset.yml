@@ -1,4 +1,4 @@
-name: Verify Multicloud Interconnect production viewer
+name: Verify App Configuration production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,10 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-multicloud-interconnect
-            label: Azure Multicloud Interconnect
-            asset: azure-multicloud-interconnect
-            branch: Networking
+          - slug: azure-app-configuration
+            label: Azure App Configuration
+            asset: azure-app-configuration
+            branch: Security
     env:
       SLUG: ${{ matrix.slug }}
       BRANCH: ${{ matrix.branch }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 08e456a33f7642457a9d9236eb1c1bdad4839442
+          ref: 7e503f5551af1a515f21ee0ba824340f767fe6c5
           sparse-checkout: |
             app/services
             app/azure-services
