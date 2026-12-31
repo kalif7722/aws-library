@@ -1,4 +1,4 @@
-name: Azure Disk Storage original fidelity QA 4
+name: Azure Queue Storage original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-disk-storage
-            renderer: azure-disk-storage-render.mjs
-            hash: a2e549b01e85d19270d06cca2bdb48f67bf73325bb01b80d462ffbdb2c516fa0
+          - slug: queue-storage
+            renderer: queue-storage-render.mjs
+            hash: cac96795f243155ee955c32a1bd808bb3b19b2486353ba29d8c84f12a8f5ebe6
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/storage/azure-disk-storage.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/storage/queue-storage.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-disk-storage':[(273,297,543,520),(1073,528,1594,726)]
+            'queue-storage':[(804,86,1066,328),(273,584,798,783)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
