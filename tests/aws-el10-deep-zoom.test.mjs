@@ -619,3 +619,8 @@ test('Azure Network Watcher uses exclusive verified 8K mapping', () => {
 test('Azure Traffic Manager uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-traffic-manager.webp'], '/azure/8k/azure-traffic-manager-fidelity-v1.webp');
 });
+
+
+test('Azure Automanage uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-automanage.webp'], '/azure/8k/azure-automanage-fidelity-v1.webp');
+});
