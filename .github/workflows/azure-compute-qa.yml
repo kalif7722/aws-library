@@ -1,4 +1,4 @@
-name: Event Grid clarified service symbols QA
+name: Service Bus original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: event-grid
-            renderer: event-grid-render.mjs
-            hash: 8b1c730c9db74e51d42df9344fa73fbdbb1d1d975b9288cf153b03cc9bed811b
+          - slug: service-bus
+            renderer: service-bus-render.mjs
+            hash: 7bbe908f23d412d8d6b1c258e783d9327f0402732cffe61b2284e44693cfe1e9
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'event-grid':[(9,345,595,605),(603,345,1112,605),(1120,345,1592,605),(902,613,1123,763)]
+            'service-bus':[(592,89,1072,329),(1078,89,1591,329),(9,733,526,874),(533,733,1033,874)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
