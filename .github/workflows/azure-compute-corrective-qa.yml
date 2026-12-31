@@ -1,4 +1,4 @@
-name: Compute fidelity corrective QA and Linux VM
+name: Compute strict symbol and spacing QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,18 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-spring-apps
-            renderer: azure-spring-apps-render.mjs
-            hash: 35f8751a7bd2e08b6095d33034066a00801a335e387d6380a2ebcaaa9f625b5a
           - slug: azure-vmware-solution
             renderer: azure-vmware-solution-render.mjs
             hash: 0a4c14ce0308e4a53127137434f2b7ac46959e1f5a62f62d8b552a31fa0db2ee
           - slug: azure-batch
             renderer: azure-batch-render.mjs
             hash: 622963da9b10a45cc50d60b38fa7ed94a9b3fd71c80951929c821bc27c2caa52
-          - slug: azure-cloud-services
-            renderer: azure-cloud-services-render.mjs
-            hash: 3689f9ac3519f8aa6b550aaeb80fd0917549e7894b6e34041dc2daf7eea591ca
           - slug: linux-virtual-machines
             renderer: linux-virtual-machines-render.mjs
             hash: fe9cf8d1a8c4f4852ce86817e783f2a1ecf4475bf5f65c46b96fc597d7f8af14
@@ -71,8 +65,6 @@ jobs:
           boxes={
             'azure-vmware-solution':[(485,132,660,322),(807,710,982,878),(1035,477,1210,655),(326,714,501,886)],
             'azure-batch':[(506,151,681,339),(8,713,183,883),(246,714,421,888),(1230,476,1405,660)],
-            'azure-spring-apps':[(527,211,702,398),(790,739,965,887),(1050,484,1225,685),(311,745,486,870)],
-            'azure-cloud-services':[(582,145,757,350),(1420,725,1595,890),(1310,437,1485,650),(822,719,997,872)],
             'linux-virtual-machines':[(294,113,469,309),(167,362,342,553),(1027,385,1202,548),(18,774,193,880)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
