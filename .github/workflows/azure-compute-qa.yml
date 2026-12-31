@@ -1,4 +1,4 @@
-name: Azure Stack Hub fidelity QA
+name: Azure ExpressRoute corrected peering QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-hub
-            renderer: azure-stack-hub-render.mjs
-            hash: 81dccc1b3db966510dded27a09f8da9bbb9a02990777ff35ecad843f46deaf8b
+          - slug: azure-expressroute
+            renderer: azure-expressroute-render.mjs
+            hash: 953d6730a2a6b66822e87a9f039b19bc871bc80e8dcc9a938c86820673155ad3
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-stack-hub':[(293,87,615,304),(950,87,1290,304),(308,516,652,712),(656,516,961,712)]
+            'azure-expressroute':[(302,73,652,285),(1276,73,1595,285),(319,292,654,483),(432,657,807,859)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
