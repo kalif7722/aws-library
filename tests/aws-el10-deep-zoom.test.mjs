@@ -344,3 +344,18 @@ test('Azure Artifacts uses exclusive verified 8K mapping', () => {
 test('Azure Monitor uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/azure-monitor.webp'], '/azure/8k/azure-monitor-fidelity-v1.webp');
 });
+
+
+test('Azure Repos uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/azure-repos.webp'], '/azure/8k/azure-repos-fidelity-v1.webp');
+});
+
+
+test('DevOps tool integrations uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/devops-tool-integrations.webp'], '/azure/8k/devops-tool-integrations-fidelity-v1.webp');
+});
+
+
+test('Azure Managed Grafana uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/azure-managed-grafana.webp'], '/azure/8k/azure-managed-grafana-fidelity-v1.webp');
+});
