@@ -1,4 +1,4 @@
-name: Verify live Azure Virtual Desktop cross-listed 8K
+name: Verify live Windows Server on Azure 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-virtual-desktop
-            label: Azure Virtual Desktop
-            asset: azure-virtual-desktop
+          - slug: windows-server
+            label: Windows Server
+            asset: windows-server
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 95f25e5db6a2e43c755498c7425020df8604246c
+          ref: 83d319893a3afc2685e6e72a87b507b77f6a280b
           sparse-checkout: |
             app/services
             app/azure-services
