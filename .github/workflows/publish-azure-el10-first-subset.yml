@@ -1,4 +1,4 @@
-name: Publish verified Azure AI Video Indexer EL10
+name: Publish verified Azure AI Custom Vision EL10
 on:
   push:
     branches: [el10-release-verification]
@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-ai-video-indexer
-            hash: 5b5aa440d33decc1b5dc49af6cfed32b868fc9e495a937076f755eb714d145db
+          - slug: azure-ai-custom-vision
+            hash: b40159238bdb30e3296adf4dc8be9e43d47a5464ba0c5fafdb1542ea8b43e2c7
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -29,7 +29,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.slug }}-fidelity-qa
-          run-id: 52923355657
+          run-id: 52924564097
           github-token: ${{ github.token }}
           path: staged
       - name: Publish reviewed exact SHA and validate public lossless bytes
