@@ -1,4 +1,4 @@
-name: IoT Central original fidelity QA
+name: Digital Twins final icon and diagram QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-iot-central
-            renderer: azure-iot-central-render.mjs
-            hash: 42889204401dd4ec5f8c097fa639a63c658af89684420d76d14d4c844bdae808
+          - slug: azure-digital-twins
+            renderer: azure-digital-twins-render.mjs
+            hash: 50b385b9c90dfe44c443873bc8ad5d6e7d10ca59144632de4711c48a38a2c6b6
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-iot-central':[(310,94,1089,395),(278,405,945,666),(954,405,1260,666),(12,818,512,895)]
+            'azure-digital-twins':[(5,100,330,324),(335,331,643,578),(1029,331,1318,578),(624,737,1007,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
