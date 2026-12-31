@@ -371,6 +371,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/compute/azure-quantum.webp": "/azure/8k/azure-quantum-fidelity-v1.webp",
   "/azure/compute/azure-spring-apps.webp": "/azure/8k/azure-spring-apps-fidelity-v1.webp",
   "/azure/compute/azure-cloud-services.webp": "/azure/8k/azure-cloud-services-fidelity-v1.webp",
+  "/azure/compute/azure-vmware-solution.webp": "/azure/8k/azure-vmware-solution-fidelity-v1.webp",
+  "/azure/compute/linux-virtual-machines.webp": "/azure/8k/linux-virtual-machines-fidelity-v1.webp",
+  "/azure/compute/sql-server-on-azure-virtual-machines.webp": "/azure/8k/sql-server-on-azure-virtual-machines-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

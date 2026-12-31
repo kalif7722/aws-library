@@ -114,3 +114,10 @@ test('Azure Compute reviewed first assets have exclusive 8K mappings', () => {
     assert.equal(map['/azure/compute/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
   }
 });
+
+
+test('Azure Compute reviewed VMware, Linux and SQL assets use exclusive 8K paths', () => {
+  for (const slug of ["azure-vmware-solution","linux-virtual-machines","sql-server-on-azure-virtual-machines"]) {
+    assert.equal(map['/azure/compute/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
+  }
+});
