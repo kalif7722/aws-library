@@ -1,4 +1,4 @@
-name: Information Protection original fidelity QA
+name: Defender EASM corrected heading QA retry
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-information-protection
-            renderer: azure-information-protection-render.mjs
-            hash: 825915cbbce6ff7b6e08fea0db239ec0f9e5413265dcd1f10a4dd696a78b84f9
+          - slug: microsoft-defender-external-attack-surface-management
+            renderer: microsoft-defender-external-attack-surface-management-render.mjs
+            hash: 1138a84e2269ee36ac1cee3fc92b474e5441b83af6ff121d0961f0b02b99220c
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/security/azure-information-protection.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/security/microsoft-defender-external-attack-surface-management.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-information-protection':[(911,526,1239,710),(1246,526,1588,710)]
+            'microsoft-defender-external-attack-surface-management':[(422,315,813,549),(1260,556,1592,702)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
