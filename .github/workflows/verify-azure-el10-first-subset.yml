@@ -1,4 +1,4 @@
-name: Verify Information Protection production viewer
+name: Verify final Security production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-information-protection
-            label: Azure Information Protection
-            asset: azure-information-protection
+          - slug: azure-key-vault
+            label: Azure Key Vault
+            asset: azure-key-vault
+            branch: Security
+          - slug: microsoft-azure-attestation
+            label: Microsoft Azure Attestation
+            asset: microsoft-azure-attestation
             branch: Security
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 413df0636b8e4238d1b98d52b8e36682d3ec18c0
+          ref: c72f3af6d62e767967dd26afa27f8c0126842a97
           sparse-checkout: |
             app/services
             app/azure-services
