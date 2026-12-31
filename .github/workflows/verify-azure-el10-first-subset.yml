@@ -1,4 +1,4 @@
-name: Verify live Nutanix Cloud Clusters
+name: Verify live Azure Linux
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: nutanix-cloud-clusters
-            label: Nutanix Cloud Clusters
-            asset: nutanix-cloud-clusters
+          - slug: azure-linux
+            label: Azure Linux
+            asset: azure-linux
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4051952166a0da142a8f62baa0211e78d08a14ac
+          ref: 76cf751ee8eb957c4bc6604c53cf614aadac9bf1
           sparse-checkout: |
             app/services
             app/azure-services
@@ -60,7 +60,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Compute'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Containers'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
