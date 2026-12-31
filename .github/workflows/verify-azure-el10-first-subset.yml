@@ -1,4 +1,4 @@
-name: Verify Cloud Shell and Cost Management production viewers
+name: Verify Network Watcher production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: cloud-shell
-            label: Cloud Shell
-            asset: cloud-shell
-          - slug: microsoft-cost-management
-            label: Microsoft Cost Management
-            asset: microsoft-cost-management
+          - slug: azure-network-watcher
+            label: Azure Network Watcher
+            asset: azure-network-watcher
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: aa8557dc4db6205ffd6ac18a5c923fa1f702b817
+          ref: b65753b28d43b65086df9ed1fe03eba440e2d31b
           sparse-checkout: |
             app/services
             app/azure-services
