@@ -1,4 +1,4 @@
-name: Azure DDoS architecture icon corrections QA
+name: Azure Route Server original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-ddos-protection
-            renderer: azure-ddos-protection-render.mjs
-            hash: d3c365427c011b19ceae393d32a2808b2dc960b91d8d38dbce30b5c50ef02e3f
+          - slug: azure-route-server
+            renderer: azure-route-server-render.mjs
+            hash: 6145c71430e88e3f3dd13f9b5a85bcee65b81f52083dca23fd54625457cf1e1b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-ddos-protection.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-route-server.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-ddos-protection':[(8,86,634,308),(963,319,1592,519),(959,530,1592,700),(960,710,1592,891)]
+            'azure-route-server':[(862,81,1593,348),(310,357,935,551),(313,560,942,718),(641,726,1593,878)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
