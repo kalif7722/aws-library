@@ -599,3 +599,13 @@ test('Azure Resource Manager templates uses exclusive verified 8K mapping', () =
 test('Azure Site Recovery uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-site-recovery.webp'], '/azure/8k/azure-site-recovery-fidelity-v1.webp');
 });
+
+
+test('Cloud Shell uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-cloud-shell.webp'], '/azure/8k/cloud-shell-fidelity-v1.webp');
+});
+
+
+test('Microsoft Cost Management uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/microsoft-cost-management.webp'], '/azure/8k/microsoft-cost-management-fidelity-v1.webp');
+});
