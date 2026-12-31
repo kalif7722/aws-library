@@ -1,4 +1,4 @@
-name: Publish Hybrid verified native 8K subset
+name: Publish remaining Hybrid verified native 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -12,12 +12,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-hub
-            hash: 7d0705cac799e385a468fc50b04bc63cf755c08d4252446429fe57b7b6a0b902
-            run: 53014399004
-          - slug: azure-operator-service-manager
-            hash: 1d011472d9508242c8bccc6562c25866a2c711eb7e119129e4098aa2544e26f2
-            run: 53014399004
+          - slug: azure-stack-edge
+            hash: f72296d55e84f6abdb6759532eb87e668440b48d1fb517ce03209bdaca1bc65e
+            run: 53014805705
+          - slug: azure-operator-nexus
+            hash: 56ea93367db9a12be28637a45458040c9a7a57c37ab2aa27aa5fcf31892161dd
+            run: 53014733487
+          - slug: azure-storage-mover
+            hash: 0c62d8ba7338c81e9db7f12f5f063032357a36c5016ebbd839e402df7aa3b95a
+            run: 53015064791
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
