@@ -779,3 +779,8 @@ test('Azure Key Vault uses exclusive verified 8K mapping', () => {
 test('Archive Storage uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/storage/archive-storage.webp'], '/azure/8k/archive-storage-fidelity-v1.webp');
 });
+
+
+test('Azure Managed Lustre uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/storage/azure-managed-lustre.webp'], '/azure/8k/azure-managed-lustre-fidelity-v1.webp');
+});
