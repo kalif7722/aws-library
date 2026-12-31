@@ -1,4 +1,4 @@
-name: Microsoft Dev Box fidelity QA
+name: Visual Studio Code corrected exam tips and icons QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-dev-box
-            renderer: microsoft-dev-box-render.mjs
-            hash: 7f1d7e43c7f17e00b0d843e7da7d05253a6b5fd1460abb1bee19f0dd4f04a61b
+          - slug: visual-studio-code
+            renderer: visual-studio-code-render.mjs
+            hash: 5e85181dc7b56aa0cf7ac0dd2ad587d30d704f1d066b042a43b9d4ae520f8bde
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-dev-box':[(818,103,1203,348),(1209,103,1593,348),(261,355,861,624),(1043,630,1594,862)]
+            'visual-studio-code':[(792,118,1082,413),(333,423,611,664),(1096,423,1337,664),(1304,674,1591,889)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
