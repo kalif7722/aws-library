@@ -1,4 +1,4 @@
-name: Azure Advisor final architecture connectivity QA
+name: Azure Managed Applications original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-advisor
-            renderer: azure-advisor-render.mjs
-            hash: 6f0597a9c21a20ccde292316d50d659e423e6381c559cce1e9ab40cc79dfdf7e
+          - slug: azure-managed-applications
+            renderer: azure-managed-applications-render.mjs
+            hash: 4479b9d5aefe7d64588de58d3205c99ba9981d52c697572a61a1d163c9cede8b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,9 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-copilot':[(5,95,638,319),(965,325,1597,542),(644,549,1277,744),(644,749,1597,897)],
-            'automation':[(6,80,638,279),(644,287,1274,482),(6,679,777,892),(978,679,1594,892)],
-            'azure-advisor':[(604,105,1250,312),(4,317,601,544),(611,550,1298,739),(948,744,1597,897)]
+            'azure-managed-applications':[(6,102,642,308),(650,317,1273,517),(932,525,1594,710),(608,718,1594,881)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
