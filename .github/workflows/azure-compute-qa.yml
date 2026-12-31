@@ -1,4 +1,4 @@
-name: Automanage visual refinement QA
+name: Resource Mover icon and diagram boundary QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-automanage
-            renderer: azure-automanage-render.mjs
-            hash: f4d67a9cc0ca0e67c00c4a89b2464eff46500fba0355af50dc44a950879b3307
+          - slug: azure-resource-mover
+            renderer: azure-resource-mover-render.mjs
+            hash: e991e989b3a4c799214b302d6fdba0f7e25b34a041b14b6ce354d21f906f1282
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-automanage.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-resource-mover.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-automanage':[(9,124,641,307),(648,314,1592,498),(962,504,1592,701),(9,709,1592,872)]
+            'azure-resource-mover':[(6,84,962,299),(6,309,1595,480),(640,489,1277,678),(6,687,1595,856)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
