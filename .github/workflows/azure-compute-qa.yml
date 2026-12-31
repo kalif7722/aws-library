@@ -1,4 +1,4 @@
-name: Enclave and Multicloud Interconnect final fidelity QA
+name: App Configuration corrected icons fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-enclave
-            renderer: azure-enclave-render.mjs
-            hash: 362812597ed6ba7b6cb666a77652ef61438fcb45722d934bb29b32ffb67c6c8d
-          - slug: azure-multicloud-interconnect
-            renderer: azure-multicloud-interconnect-render.mjs
-            hash: 138062f78671e89d0a2cb5c02499f0bed9129048c7cbea3c2d7720a02b711e30
+          - slug: azure-app-configuration
+            renderer: azure-app-configuration-render.mjs
+            hash: 2a1e80d491190861778ef182caf3cc7a84ebfed1b05a42b9f0b94cb7ec6d56a6
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -36,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/security/azure-app-configuration.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-enclave':[(1018,626,1326,785),(686,337,951,515)],
-            'azure-multicloud-interconnect':[(630,108,1084,292),(943,303,1251,489)]
+            'azure-app-configuration':[(11,583,400,739),(741,583,1100,739)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
@@ -70,7 +66,7 @@ jobs:
             pair=Image.new('RGB',(crop.width,crop.height*2),'white')
             pair.paste(org,(0,0));pair.paste(crop,(0,crop.height))
             n='native'+str(i)
-            pair.save('qa/'+n+'.jpg',quality=77)
+            pair.save('qa/'+n+'.jpg',quality=80)
             names.append(n)
           for n in names:
             s=base64.b64encode(Path('qa/'+n+'.jpg').read_bytes()).decode()
