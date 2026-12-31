@@ -1,4 +1,4 @@
-name: Azure Cache for Redis original-fidelity 8K QA
+name: Cache for Redis corrected native QA and Managed Redis 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -14,6 +14,9 @@ jobs:
           - slug: azure-cache-for-redis
             renderer: azure-cache-for-redis-render.mjs
             hash: 10cac390942292c59f14d9fd6cc479ec891f9d44940f7a9bf69967e53e21e081
+          - slug: azure-managed-redis
+            renderer: azure-managed-redis-render.mjs
+            hash: e7d59184f53a1e31ce51e970249953bad69644765e72e0b3457632254e620732
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-cache-for-redis':[(432,124,1168,335),(622,343,1250,559),(9,742,634,882),(985,742,1592,887)]
+            'azure-cache-for-redis':[(432,124,1168,335),(622,343,1250,559),(9,742,634,882),(985,742,1592,887)],
+            'azure-managed-redis':[(812,109,1116,351),(274,359,556,622),(564,359,852,622),(1340,632,1592,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
