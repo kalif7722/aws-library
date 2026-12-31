@@ -259,3 +259,8 @@ test('Azure Table Storage uses exclusive verified 8K mapping', () => {
 test('Azure Confidential Ledger uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-confidential-ledger.webp'], '/azure/8k/azure-confidential-ledger-fidelity-v1.webp');
 });
+
+
+test('Azure Database for PostgreSQL Flexible Server uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-database-for-postgresql-flexible-server.webp'], '/azure/8k/azure-database-for-postgresql-flexible-server-fidelity-v1.webp');
+});
