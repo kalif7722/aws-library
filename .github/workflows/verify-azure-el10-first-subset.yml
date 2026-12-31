@@ -1,4 +1,4 @@
-name: Verify Mobile and Networking production viewers
+name: Verify Data Box production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,14 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-communication-services
-            label: Azure Communication Services
-            asset: azure-communication-services
-            branch: Mobile
-          - slug: azure-application-gateway
-            label: Azure Application Gateway
-            asset: azure-application-gateway
-            branch: Networking
+          - slug: azure-data-box
+            label: Azure Data Box
+            asset: azure-data-box
+            branch: Migration
     env:
       SLUG: ${{ matrix.slug }}
       BRANCH: ${{ matrix.branch }}
@@ -29,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: cda01d324a24b0397093de6efd2f44f4c3f2ba0b
+          ref: 7af5f27809906816ad968f8aaa0cc1a4035a4edb
           sparse-checkout: |
             app/services
             app/azure-services
