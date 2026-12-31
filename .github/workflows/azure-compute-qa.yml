@@ -1,4 +1,4 @@
-name: Azure Local final source color and node QA
+name: Azure Operator Service Manager fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-local
-            renderer: azure-local-render.mjs
-            hash: 6acc0c57c411be52dfbeee25a1afe6d2a58af82ed44748ffa990385fa7c0a65f
+          - slug: azure-operator-service-manager
+            renderer: azure-operator-service-manager-render.mjs
+            hash: d888b053afc8dfb919c1b511a7c286feebefff286c7d638892f750ea67405506
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-local':[(6,97,320,298),(320,302,642,496),(968,503,1276,714),(639,720,957,872)]
+            'azure-operator-service-manager':[(8,88,327,306),(655,88,967,306),(735,521,1137,699),(1145,521,1591,699)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
