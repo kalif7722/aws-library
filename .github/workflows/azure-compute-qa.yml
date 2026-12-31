@@ -1,4 +1,4 @@
-name: Azure Stack Hub detailed equipment fidelity QA
+name: Azure Local final source color and node QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-hub
-            renderer: azure-stack-hub-render.mjs
-            hash: 81dccc1b3db966510dded27a09f8da9bbb9a02990777ff35ecad843f46deaf8b
+          - slug: azure-local
+            renderer: azure-local-render.mjs
+            hash: 6acc0c57c411be52dfbeee25a1afe6d2a58af82ed44748ffa990385fa7c0a65f
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-stack-hub':[(293,87,615,304),(950,87,1290,304),(656,516,961,712),(620,720,946,874)]
+            'azure-local':[(6,97,320,298),(320,302,642,496),(968,503,1276,714),(639,720,957,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
