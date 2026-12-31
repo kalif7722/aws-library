@@ -1,4 +1,4 @@
-name: Azure Boards icon and chart fidelity recheck
+name: Azure Monitor original-matched fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-boards
-            renderer: azure-boards-render.mjs
-            hash: cdcbf999cd8d7a3bc5dfb59dd031fbc4350d12f891426ccd459b56455a09c074
+          - slug: azure-monitor
+            renderer: azure-monitor-render.mjs
+            hash: 392456857684d418b67b88d945b70ce41835299d54ff48ee474f43d60ef571a8
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-boards':[(4,426,270,675),(794,110,1065,421),(275,426,546,675),(1046,679,1306,868)]
+            'azure-monitor':[(755,81,1109,363),(8,370,331,635),(338,370,615,635),(1025,642,1302,874)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
