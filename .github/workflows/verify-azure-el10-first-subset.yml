@@ -1,4 +1,4 @@
-name: Verify live Azure Container Storage
+name: Verify three Containers production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-container-storage
-            label: Azure Container Storage
-            asset: azure-container-storage
+          - slug: azure-container-registry
+            label: Azure Container Registry
+            asset: azure-container-registry
+          - slug: azure-red-hat-openshift
+            label: Azure Red Hat OpenShift
+            asset: azure-red-hat-openshift
+          - slug: azure-service-fabric
+            label: Azure Service Fabric
+            asset: azure-service-fabric
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f40c880c322846477d4615b5f33e506d2923a72d
+          ref: e84ebd90d1f1b8b131f1aec508d5450ae8118589
           sparse-checkout: |
             app/services
             app/azure-services
