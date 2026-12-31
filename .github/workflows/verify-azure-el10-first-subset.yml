@@ -1,4 +1,4 @@
-name: Verify next four Analytics viewers with exact service aliases
+name: Verify five Analytics viewers with exact route and menu names
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4933985615c86072f7ae65686e4cd9d57dda920e
+          ref: 7624f5bfd7f00bf6ebfa76a67b2e1e6cf97f88aa
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-data-share','Azure Data Share'],['data-catalog','Azure Data Catalog','azure-data-catalog'],['azure-synapse-analytics','Azure Synapse Analytics'],['event-hubs','Azure Event Hubs','azure-event-hubs']];
+          const items=[['azure-data-share','Azure Data Share'],['data-catalog','Data Catalog','azure-data-catalog'],['azure-synapse-analytics','Azure Synapse Analytics'],['event-hubs','Event Hubs','azure-event-hubs'],['data-lake-analytics','Data Lake Analytics']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
