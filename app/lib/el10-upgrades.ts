@@ -510,6 +510,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/security/azure-key-vault.webp": "/azure/8k/azure-key-vault-fidelity-v1.webp",
   "/azure/storage/archive-storage.webp": "/azure/8k/archive-storage-fidelity-v1.webp",
   "/azure/storage/azure-managed-lustre.webp": "/azure/8k/azure-managed-lustre-fidelity-v1.webp",
+  "/azure/storage/azure-storage-actions.webp": "/azure/8k/azure-storage-actions-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
