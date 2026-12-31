@@ -1,4 +1,4 @@
-name: Publish QA-passed Azure MySQL 8K
+name: Publish verified SQL Database and Managed Instance 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -12,9 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-mysql
-            hash: e4345e94521f358608318db643ef85117adb087ebd20dcd808f6630b21b3ee45
-            run: 52983639808
+          - slug: azure-sql-database
+            hash: dd1fb7a7f5075eecff890d6389d67dedd0cbad13cc54f2f4dd776d0ac633daf6
+            run: 52983751080
+          - slug: azure-sql-managed-instance
+            hash: 3cd19f96164eec520d2c7809a359074da33d274549767eab18b4002c0de2f925
+            run: 52984049457
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
