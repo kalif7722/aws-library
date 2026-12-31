@@ -1,4 +1,4 @@
-name: Azure Batch and Cloud Services native 8K QA
+name: Azure Spring Apps corrective icon and text QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-batch
-            renderer: azure-batch-render.mjs
-            hash: 622963da9b10a45cc50d60b38fa7ed94a9b3fd71c80951929c821bc27c2caa52
-          - slug: azure-cloud-services
-            renderer: azure-cloud-services-render.mjs
-            hash: 3689f9ac3519f8aa6b550aaeb80fd0917549e7894b6e34041dc2daf7eea591ca
+          - slug: azure-spring-apps
+            renderer: azure-spring-apps-render.mjs
+            hash: 35f8751a7bd2e08b6095d33034066a00801a335e387d6380a2ebcaaa9f625b5a
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-batch':[(507,159,682,421),(1228,490,1403,661),(818,732,993,861),(860,126,1035,399)],
-            'azure-cloud-services':[(582,146,757,350),(1314,435,1489,651),(323,716,498,865),(789,435,964,641)],
+            'azure-spring-apps':[(527,209,702,400),(1049,490,1224,689),(318,740,493,868),(856,127,1031,414)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
