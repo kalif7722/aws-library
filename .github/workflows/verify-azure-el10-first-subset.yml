@@ -1,4 +1,4 @@
-name: Verify MySQL Flexible Server production viewer
+name: Verify Developer Tools production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-for-mysql-flexible-server
-            label: Azure Database for MySQL Flexible Server
-            asset: azure-database-for-mysql-flexible-server
+          - slug: app-configuration
+            label: App Configuration
+            asset: app-configuration
+          - slug: azure-devops
+            label: Azure DevOps
+            asset: azure-devops
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 370d14aacddbb683d3d011afbb6e158ffbcce94b
+          ref: 54a91011bbec0805ad26d890ad22e7591984ff46
           sparse-checkout: |
             app/services
             app/azure-services
@@ -60,7 +63,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Databases'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Developer tools'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
