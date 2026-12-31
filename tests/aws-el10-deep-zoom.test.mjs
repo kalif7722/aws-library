@@ -199,3 +199,13 @@ test('Azure Red Hat OpenShift uses exclusive verified 8K mapping', () => {
 test('Azure Service Fabric uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/containers/azure-service-fabric.webp'], '/azure/8k/azure-service-fabric-fidelity-v1.webp');
 });
+
+
+test('Azure Kubernetes Fleet Manager uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/containers/azure-kubernetes-fleet-manager.webp'], '/azure/8k/azure-kubernetes-fleet-manager-fidelity-v1.webp');
+});
+
+
+test('Azure Cosmos DB uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-cosmos-db.webp'], '/azure/8k/azure-cosmos-db-fidelity-v1.webp');
+});

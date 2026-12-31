@@ -393,6 +393,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/containers/azure-container-registry.webp": "/azure/8k/azure-container-registry-fidelity-v1.webp",
   "/azure/containers/azure-red-hat-openshift.webp": "/azure/8k/azure-red-hat-openshift-fidelity-v1.webp",
   "/azure/containers/azure-service-fabric.webp": "/azure/8k/azure-service-fabric-fidelity-v1.webp",
+  "/azure/containers/azure-kubernetes-fleet-manager.webp": "/azure/8k/azure-kubernetes-fleet-manager-fidelity-v1.webp",
+  "/azure/databases/azure-cosmos-db.webp": "/azure/8k/azure-cosmos-db-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
