@@ -1,4 +1,4 @@
-name: Verify HDInsight Graph and Data Lake Analytics live
+name: Verify Chaos Studio production 8K viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: data-lake-analytics
-            label: Data Lake Analytics
-            asset: data-lake-analytics
-          - slug: hdinsight
-            label: HDInsight
-            asset: azure-hdinsight
-          - slug: microsoft-graph-data-connect
-            label: Microsoft Graph Data Connect
-            asset: microsoft-graph-data-connect
+          - slug: azure-chaos-studio
+            label: Azure Chaos Studio
+            asset: azure-chaos-studio
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 246b616237ed6d5ae74b2edd6e97dc6000f06bfd
+          ref: 32178e122a9bc9f86c054a88bb380bd464c22513
           sparse-checkout: |
             app/services
             app/azure-services
