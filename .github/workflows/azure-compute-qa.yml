@@ -1,4 +1,4 @@
-name: Key Vault original fidelity QA
+name: Azure Attestation original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-key-vault
-            renderer: azure-key-vault-render.mjs
-            hash: e4ef4f8d15994f40f1d57429e1a96bc43622ecbfe7d600287d9a3060ff58db1e
+          - slug: microsoft-azure-attestation
+            renderer: microsoft-azure-attestation-render.mjs
+            hash: 6181973e08615a08a394b5c721c76bdba395294cf413eb74b5feeec974a45bbf
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/security/azure-key-vault.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/security/microsoft-azure-attestation.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-key-vault':[(278,563,782,734),(785,563,1306,734)]
+            'microsoft-azure-attestation':[(739,329,1154,540),(1159,329,1590,540)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
