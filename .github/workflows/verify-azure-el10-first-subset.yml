@@ -1,4 +1,4 @@
-name: Verify first Azure EL10 live subset
+name: Verify Planetary Computer and Foundry Observability production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 2a0347f1f2ebcc9d1c84299a6bd632b4ea6f2f70
+          ref: 00f56bab7b4ee6f32dd6f688cbf8bb1ae48a4b03
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['foundry-agent-service','Foundry Agent Service']];
+          const items=[['microsoft-planetary-computer-pro','Microsoft Planetary Computer Pro'],['observability-in-foundry-control-plane','Observability in Foundry Control Plane']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
