@@ -1,4 +1,4 @@
-name: IoT Central and Operations correction QA
+name: Azure Maps layout correction QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-iot-central
-            renderer: azure-iot-central-render.mjs
-            hash: 42889204401dd4ec5f8c097fa639a63c658af89684420d76d14d4c844bdae808
-          - slug: azure-iot-operations
-            renderer: azure-iot-operations-render.mjs
-            hash: c58deb97b114b087ec0c1875b6ccb2b5b29f4823cc9b816fcdb6a0996afd93a2
+          - slug: azure-maps
+            renderer: azure-maps-render.mjs
+            hash: 9d66082f93f34e9213fcda77eb0eb7d32a13df1ef33044c08a48ff42eca0dc5a
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-iot-central':[(310,94,1089,395),(278,405,945,666),(1358,674,1590,808),(878,818,1235,895)],
-            'azure-iot-operations':[(645,72,955,285),(1277,491,1592,678),(8,687,322,871),(1277,687,1592,871)]
+            'azure-maps':[(273,90,800,334),(5,345,527,582),(542,591,1330,778),(5,784,1483,892)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
