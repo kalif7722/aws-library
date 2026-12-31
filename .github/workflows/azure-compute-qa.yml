@@ -1,4 +1,4 @@
-name: Health Data Services source icon matching QA
+name: Event Grid native fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-health-data-services
-            renderer: azure-health-data-services-render.mjs
-            hash: fc33892c9ec233b386372b5539f5e2f81540be341971313d55ee4ecdbf4d556a
+          - slug: event-grid
+            renderer: event-grid-render.mjs
+            hash: 8b1c730c9db74e51d42df9344fa73fbdbb1d1d975b9288cf153b03cc9bed811b
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-health-data-services':[(243,89,562,302),(185,347,507,637),(518,347,689,637),(564,650,850,877)]
+            'event-grid':[(9,345,595,605),(603,345,1112,605),(1120,345,1592,605),(347,770,993,879)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
