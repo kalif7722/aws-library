@@ -1,4 +1,4 @@
-name: Verify live Azure Dedicated Host 8K
+name: Verify live Azure VM Image Builder 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-dedicated-host
-            label: Azure Dedicated Host
-            asset: azure-dedicated-host
+          - slug: azure-vm-image-builder
+            label: Azure VM Image Builder
+            asset: azure-vm-image-builder
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: acb82ee29430642185e6db02e1aa65b3a43ffd59
+          ref: 267db834e96831f8cb95708174e63731b5fecd19
           sparse-checkout: |
             app/services
             app/azure-services
