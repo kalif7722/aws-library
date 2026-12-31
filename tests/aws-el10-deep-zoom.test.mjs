@@ -99,7 +99,7 @@ test('Azure QA-approved first subset maps exact service sources to versioned 8K 
 });
 
 test('Azure Analytics reviewed assets have exclusive 8K mappings', () => {
-  for (const slug of ["azure-analysis-services","azure-data-explorer","azure-data-factory","azure-data-lake-storage","azure-stream-analytics"]) {
+  for (const slug of ["azure-analysis-services","azure-data-explorer","azure-data-factory","azure-data-lake-storage","azure-stream-analytics","azure-data-share","azure-data-catalog"]) {
     assert.equal(map['/azure/analytics/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
   }
 });
