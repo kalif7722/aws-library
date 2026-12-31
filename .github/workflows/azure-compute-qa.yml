@@ -1,4 +1,4 @@
-name: Azure Pipelines corrected logo and dense panels QA
+name: Visual Studio fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-pipelines
-            renderer: azure-pipelines-render.mjs
-            hash: ce6692cfde4b92999ee183ab91787e611233e1ccfca31b9239240f752d82a18b
+          - slug: visual-studio
+            renderer: visual-studio-render.mjs
+            hash: 793312c23ccefbffced093596175ee7f60651c6b759b30ba13b95b56209ffd16
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-pipelines':[(0,0,906,334),(310,339,877,600),(881,339,1590,600),(10,799,1590,896)]
+            'visual-studio':[(855,74,1594,319),(290,325,983,560),(884,566,1594,743),(6,749,1594,889)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
