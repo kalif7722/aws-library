@@ -1,4 +1,4 @@
-name: Verify GitHub DevOps production viewers
+name: Verify GitHub Copilot production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: github-advanced-security-for-azure-devops
-            label: GitHub Advanced Security for Azure DevOps
-            asset: github-advanced-security-for-azure-devops
-          - slug: github-enterprise
-            label: Github Enterprise
-            asset: github-enterprise
-          - slug: github-advanced-security
-            label: GitHub Advanced Security
-            asset: github-advanced-security
+          - slug: github-copilot
+            label: GitHub Copilot
+            asset: github-copilot
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 12f85216c56c96c563a8b8dcb0120b527e6789b2
+          ref: 038b08a8e6e2a6256376f12e4591b2a7a29b3890
           sparse-checkout: |
             app/services
             app/azure-services
