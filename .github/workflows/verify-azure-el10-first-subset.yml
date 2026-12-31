@@ -1,4 +1,4 @@
-name: Verify live Azure Quantum 8K
+name: Verify live Spring Apps and Cloud Services 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-quantum
-            label: Azure Quantum
-            asset: azure-quantum
+          - slug: azure-spring-apps
+            label: Azure Spring Apps
+            asset: azure-spring-apps
+          - slug: cloud-services
+            label: Cloud Services
+            asset: azure-cloud-services
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 21a86bfb45a4e86cba7327eed8c38640c1bda9e6
+          ref: b6e0d50ee57867e1930eeb7aed144bc2f45f4420
           sparse-checkout: |
             app/services
             app/azure-services
