@@ -1,4 +1,4 @@
-name: Azure Compute final source-color and connector QA
+name: Azure Quantum and Spot VM corrective typography QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-app-service
-            renderer: azure-app-service-render.mjs
-            hash: d57aa1b44f9d9b6c0408a692a55e20b5a3daa9266839db23ae47d77c0b01df34
-          - slug: azure-compute-fleet
-            renderer: azure-compute-fleet-render.mjs
-            hash: 44a5df167fa9e0e8642b49bd5c1518748e318540bbc6ca56030a2a46bc552e5b
+          - slug: azure-quantum
+            renderer: azure-quantum-render.mjs
+            hash: 6222e5845850aefc1d2702e92fe0dc8cd0c1c070b596f4f816de90d3a0fe8e7e
+          - slug: azure-spot-virtual-machines
+            renderer: azure-spot-virtual-machines-render.mjs
+            hash: 770e237118b6d887b98b0ed1185c1f59de99775bc438b6b7a30eb4e4ef312e71
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,6 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-quantum':[(580,131,755,355),(11,492,186,661),(870,127,1045,414),(1445,727,1590,860)],
+            'azure-spot-virtual-machines':[(550,130,725,300),(11,714,186,859),(1347,130,1522,368),(976,713,1151,847)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
