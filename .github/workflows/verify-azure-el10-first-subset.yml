@@ -1,4 +1,4 @@
-name: Verify live Windows Server on Azure 8K
+name: Verify live Azure Dedicated Host 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: windows-server
-            label: Windows Server
-            asset: windows-server
+          - slug: azure-dedicated-host
+            label: Azure Dedicated Host
+            asset: azure-dedicated-host
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 83d319893a3afc2685e6e72a87b507b77f6a280b
+          ref: acb82ee29430642185e6db02e1aa65b3a43ffd59
           sparse-checkout: |
             app/services
             app/azure-services
