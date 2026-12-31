@@ -14,6 +14,12 @@ jobs:
       matrix:
         chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
       CHUNK: ${{ matrix.chunk }}
     steps:
       - uses: actions/checkout@v4
@@ -24,7 +30,7 @@ jobs:
       - name: Decode real mapped Azure source candidates
         run: |
           python - <<'PY'
-          import json,os,hashlib,io,urllib.request,concurrent.futures
+          import json,os,hashlib,io,subprocess,concurrent.futures
           from PIL import Image
           with open('docs/azure-el10-fidelity-inventory.json') as f: rows=json.load(f)['rows']
           chunk=int(os.environ['CHUNK'])
@@ -32,13 +38,12 @@ jobs:
               statuses=[]
               for path in row['candidates']:
                   try:
-                      url='https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev'+urllib.parse.quote(path,safe='/')
-                      with urllib.request.urlopen(url,timeout=35) as response: raw=response.read()
+                      raw=subprocess.check_output(['aws','s3','cp','s3://'+os.environ['R2_BUCKET']+path,'-','--endpoint-url',os.environ['R2_ENDPOINT'],'--only-show-errors'],stderr=subprocess.STDOUT,timeout=45)
                       with Image.open(io.BytesIO(raw)) as im:
                           im.load()
                           result={'index':row['index'],'slug':row['slug'],'source':path,'width':im.width,'height':im.height,'format':im.format,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'attempts':statuses}
                           return result
-                  except Exception as e: statuses.append({'path':path,'error':str(e)[:180]})
+                  except Exception as e: statuses.append({'path':path,'error':(e.output.decode('utf-8','replace')[:180] if isinstance(e,subprocess.CalledProcessError) else str(e)[:180])})
               return {'index':row['index'],'slug':row['slug'],'source':None,'attempts':statuses}
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
               results=list(pool.map(check,rows[chunk*20:(chunk+1)*20]))
