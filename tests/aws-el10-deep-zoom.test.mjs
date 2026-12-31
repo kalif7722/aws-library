@@ -136,3 +136,6 @@ test('Azure Static Web Apps and VMSS use reviewed exclusive 8K paths', () => {
   assert.equal(map['/azure/compute/static-web-apps.webp'], '/azure/8k/static-web-apps-fidelity-v1.webp');
   assert.equal(map['/azure/compute/azure-virtual-machine-scale-sets.webp'], '/azure/8k/azure-virtual-machine-scale-sets-fidelity-v1.webp');
 });
+
+
+test('Azure Virtual Machines uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/virtual-machines.webp'], '/azure/8k/virtual-machines-fidelity-v1.webp'); });
