@@ -1,4 +1,4 @@
-name: Developer tools clean icon fidelity recheck
+name: Deployment Environments clean symbol recheck
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: visual-studio-code
-            renderer: visual-studio-code-render.mjs
-            hash: 5e85181dc7b56aa0cf7ac0dd2ad587d30d704f1d066b042a43b9d4ae520f8bde
-          - slug: azure-app-testing
-            renderer: azure-app-testing-render.mjs
-            hash: dd379d7fdb1cf96b46f833aa0e8e92d371420ebee18bd5f7f0c97e6bade527bb
-          - slug: microsoft-dev-box
-            renderer: microsoft-dev-box-render.mjs
-            hash: 7f1d7e43c7f17e00b0d843e7da7d05253a6b5fd1460abb1bee19f0dd4f04a61b
+          - slug: azure-deployment-environments
+            renderer: azure-deployment-environments-render.mjs
+            hash: 35a3113073ef6a80e5e6f73fcb1bac4f96d9c7c194f74c5f09c413f2e36493b6
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -63,9 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'visual-studio-code':[(792,118,1082,413),(333,423,611,664),(1096,423,1337,664),(1304,674,1591,889)],
-            'azure-app-testing':[(530,101,764,303),(770,101,1220,303),(659,310,963,540),(560,748,1083,894)],
-            'microsoft-dev-box':[(818,103,1203,348),(1209,103,1593,348),(560,103,812,348),(6,355,256,624)]
+            'azure-deployment-environments':[(785,93,1155,345),(1162,93,1587,345),(635,351,1053,561),(978,568,1267,727)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
