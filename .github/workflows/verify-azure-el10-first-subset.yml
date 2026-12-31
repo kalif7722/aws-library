@@ -1,4 +1,4 @@
-name: Verify live Azure Linux
+name: Verify live Azure Container Storage
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-linux
-            label: Azure Linux
-            asset: azure-linux
+          - slug: azure-container-storage
+            label: Azure Container Storage
+            asset: azure-container-storage
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 76cf751ee8eb957c4bc6604c53cf614aadac9bf1
+          ref: f40c880c322846477d4615b5f33e506d2923a72d
           sparse-checkout: |
             app/services
             app/azure-services
