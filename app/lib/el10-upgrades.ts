@@ -514,6 +514,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/storage/azure-files.webp": "/azure/8k/azure-files-fidelity-v1.webp",
   "/azure/storage/azure-blob-storage.webp": "/azure/8k/azure-blob-storage-fidelity-v1.webp",
   "/azure/storage/azure-netapp-files.webp": "/azure/8k/azure-netapp-files-fidelity-v1.webp",
+  "/azure/storage/azure-disk-storage.webp": "/azure/8k/azure-disk-storage-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

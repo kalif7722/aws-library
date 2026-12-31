@@ -804,3 +804,8 @@ test('Azure Blob Storage uses exclusive verified 8K mapping', () => {
 test('Azure NetApp Files uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/storage/azure-netapp-files.webp'], '/azure/8k/azure-netapp-files-fidelity-v1.webp');
 });
+
+
+test('Azure Disk Storage uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/storage/azure-disk-storage.webp'], '/azure/8k/azure-disk-storage-fidelity-v1.webp');
+});
