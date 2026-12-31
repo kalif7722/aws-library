@@ -524,3 +524,13 @@ test('Notification Hubs uses exclusive verified 8K mapping', () => {
 test('Windows for IoT uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/internet-of-things/windows-for-iot.webp'], '/azure/8k/windows-for-iot-fidelity-v1.webp');
 });
+
+
+test('Azure Maps uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/internet-of-things/azure-maps.webp'], '/azure/8k/azure-maps-fidelity-v1.webp');
+});
+
+
+test('Azure Sphere uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/internet-of-things/azure-sphere.webp'], '/azure/8k/azure-sphere-fidelity-v1.webp');
+});

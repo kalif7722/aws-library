@@ -458,6 +458,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/internet-of-things/azure-iot-operations.webp": "/azure/8k/azure-iot-operations-fidelity-v1.webp",
   "/azure/internet-of-things/notification-hubs.webp": "/azure/8k/notification-hubs-fidelity-v1.webp",
   "/azure/internet-of-things/windows-for-iot.webp": "/azure/8k/windows-for-iot-fidelity-v1.webp",
+  "/azure/internet-of-things/azure-maps.webp": "/azure/8k/azure-maps-fidelity-v1.webp",
+  "/azure/internet-of-things/azure-sphere.webp": "/azure/8k/azure-sphere-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
