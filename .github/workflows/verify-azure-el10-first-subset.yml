@@ -1,4 +1,4 @@
-name: Verify Azure Front Door production viewer
+name: Verify VNM and NAT production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-front-door
-            label: Azure Front Door
-            asset: azure-front-door
+          - slug: azure-virtual-network-manager
+            label: Azure Virtual Network Manager
+            asset: azure-virtual-network-manager
+            branch: Networking
+          - slug: azure-nat-gateway
+            label: Azure NAT Gateway
+            asset: azure-nat-gateway
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a08b1a7d9291d0edb0a6c1a34f7e434e0f5ad977
+          ref: 0db0e938204df3174121926c4e58aacada44c55b
           sparse-checkout: |
             app/services
             app/azure-services
