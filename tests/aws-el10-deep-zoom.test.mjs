@@ -744,3 +744,8 @@ test('Azure Enclave uses exclusive verified 8K mapping', () => {
 test('Azure Multicloud Interconnect uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-multicloud-interconnect.webp'], '/azure/8k/azure-multicloud-interconnect-fidelity-v1.webp');
 });
+
+
+test('Azure App Configuration uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/security/azure-app-configuration.webp'], '/azure/8k/azure-app-configuration-fidelity-v1.webp');
+});
