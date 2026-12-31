@@ -1,4 +1,4 @@
-name: Azure Resource Mover original fidelity QA
+name: Azure Update management center original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-resource-mover
-            renderer: azure-resource-mover-render.mjs
-            hash: e991e989b3a4c799214b302d6fdba0f7e25b34a041b14b6ce354d21f906f1282
+          - slug: update-management-center
+            renderer: update-management-center-render.mjs
+            hash: a3aaf1984f0c5e746e0d1623aa6e2186e2acd2b73317051ff88ae145a7ec7709
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-resource-mover.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-update-management-center.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-resource-mover':[(6,84,962,299),(6,309,1595,480),(640,489,1277,678),(6,687,1595,856)]
+            'update-management-center':[(6,88,641,288),(647,297,1592,489),(959,497,1592,680),(6,686,1592,866)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
