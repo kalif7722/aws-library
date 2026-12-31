@@ -1,4 +1,4 @@
-name: Verify Azure SDKs production viewer
+name: Verify Azure Pipelines production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: sdks
-            label: SDKs
-            asset: sdks
+          - slug: azure-pipelines
+            label: Azure Pipelines
+            asset: azure-pipelines
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 3a44bda22eadd3c3f7857e89f7c153108fae6f16
+          ref: c84a356fea494625503d9e66923b912a363b14ac
           sparse-checkout: |
             app/services
             app/azure-services
