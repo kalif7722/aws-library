@@ -1,4 +1,4 @@
-name: Azure Copilot and Immersive Reader icon polish QA
+name: Azure Phi header and Content Understanding QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-security-copilot
-            renderer: microsoft-security-copilot-render.mjs
-            hash: 7d8122c37042873444cfd44e6d2cc5ee360db10159bf0625ba59a88a2e4dfce6
-          - slug: azure-ai-immersive-reader
-            renderer: azure-ai-immersive-reader-render.mjs
-            hash: dfc84efcc6384587cc4da18e26354084a333dcd511c0c7104492e7a209ffeb98
+          - slug: phi-open-models
+            renderer: phi-open-models-render.mjs
+            hash: 6c244f49d0cffc5646020d63529653f3b0c82c9df857a0487810267f39738e68
+          - slug: azure-content-understanding-in-foundry-tools
+            renderer: azure-content-understanding-in-foundry-tools-render.mjs
+            hash: 674fbe5c8a69f276f77f635a4b5fa75b2050c51e9e8d207e1a1bacf813aa8819
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'phi-open-models':[(517,130,692,244),(785,548,960,649),(560,686,735,770),(1325,436,1500,560)],
+            'azure-content-understanding-in-foundry-tools':[(991,126,1166,245),(560,441,735,555),(17,204,192,305),(617,700,792,801)],
+            'phi-open-models':[(1100,6,1275,88),(785,548,960,649),(560,686,735,770),(1325,436,1500,560)],
             'azure-ai-immersive-reader':[(579,126,754,240),(1289,129,1464,242),(500,641,675,766),(1252,642,1427,766)],
             'microsoft-foundry':[(220,155,295,247),(576,115,750,215),(1000,440,1175,535)],
             'azure-ai-bot-service':[(190,205,330,300),(480,120,650,220),(1280,400,1450,496)],
