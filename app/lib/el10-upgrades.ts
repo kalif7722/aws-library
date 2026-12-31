@@ -369,6 +369,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/compute/azure-compute-fleet.webp": "/azure/8k/azure-compute-fleet-fidelity-v1.webp",
   "/azure/compute/azure-spot-virtual-machines.webp": "/azure/8k/azure-spot-virtual-machines-fidelity-v1.webp",
   "/azure/compute/azure-quantum.webp": "/azure/8k/azure-quantum-fidelity-v1.webp",
+  "/azure/compute/azure-spring-apps.webp": "/azure/8k/azure-spring-apps-fidelity-v1.webp",
+  "/azure/compute/azure-cloud-services.webp": "/azure/8k/azure-cloud-services-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
