@@ -424,3 +424,18 @@ test('Azure Stack Hub uses exclusive verified 8K mapping', () => {
 test('Azure Operator Service Manager uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/hybrid-multicloud/azure-operator-service-manager.webp'], '/azure/8k/azure-operator-service-manager-fidelity-v1.webp');
 });
+
+
+test('Azure Stack Edge uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-stack-edge.webp'], '/azure/8k/azure-stack-edge-fidelity-v1.webp');
+});
+
+
+test('Azure Operator Nexus uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-operator-nexus.webp'], '/azure/8k/azure-operator-nexus-fidelity-v1.webp');
+});
+
+
+test('Azure Storage Mover uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/azure-storage-mover.webp'], '/azure/8k/azure-storage-mover-fidelity-v1.webp');
+});

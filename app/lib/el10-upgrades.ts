@@ -438,6 +438,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/hybrid-multicloud/azure-local.webp": "/azure/8k/azure-local-fidelity-v1.webp",
   "/azure/hybrid-multicloud/azure-stack-hub.webp": "/azure/8k/azure-stack-hub-fidelity-v1.webp",
   "/azure/hybrid-multicloud/azure-operator-service-manager.webp": "/azure/8k/azure-operator-service-manager-fidelity-v1.webp",
+  "/azure/hybrid-multicloud/azure-stack-edge.webp": "/azure/8k/azure-stack-edge-fidelity-v1.webp",
+  "/azure/hybrid-multicloud/azure-operator-nexus.webp": "/azure/8k/azure-operator-nexus-fidelity-v1.webp",
+  "/azure/hybrid-multicloud/azure-storage-mover.webp": "/azure/8k/azure-storage-mover-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
