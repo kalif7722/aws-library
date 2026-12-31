@@ -1,4 +1,4 @@
-name: Azure Storage Mover fidelity QA
+name: Hybrid final fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-storage-mover
-            renderer: azure-storage-mover-render.mjs
-            hash: 936cef45837c8bdaa55ad766484ca9bfa24490e9cdc196e0fdf2f8eb85724119
+          - slug: azure-stack-edge
+            renderer: azure-stack-edge-render.mjs
+            hash: 8fb4832b69591247135d54113de88ab19708073d284b5ad92799a82c849d1b73
+          - slug: azure-operator-nexus
+            renderer: azure-operator-nexus-render.mjs
+            hash: 183c6a62057b99f32ce96e0ad8811f1a3ecdafe0fe74952de876d82df3da1658
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-storage-mover':[(537,78,797,326),(531,334,854,564),(814,572,1202,774),(1209,572,1594,774)]
+            'azure-stack-edge':[(7,89,320,331),(325,340,640,549),(644,555,959,732),(1280,739,1595,877)],
+            'azure-operator-nexus':[(618,78,909,348),(1363,746,1592,879),(332,521,804,738),(811,521,1242,738)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
