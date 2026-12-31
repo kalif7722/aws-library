@@ -484,6 +484,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/mobile/azure-communication-services.webp": "/azure/8k/azure-communication-services-fidelity-v1.webp",
   "/azure/networking/azure-application-gateway.webp": "/azure/8k/azure-application-gateway-fidelity-v1.webp",
   "/azure/migration/azure-data-box.webp": "/azure/8k/azure-data-box-fidelity-v1.webp",
+  "/azure/networking/azure-bastion.webp": "/azure/8k/azure-bastion-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

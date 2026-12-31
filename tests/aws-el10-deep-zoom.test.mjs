@@ -654,3 +654,8 @@ test('Azure Application Gateway uses exclusive verified 8K mapping', () => {
 test('Azure Data Box uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/migration/azure-data-box.webp'], '/azure/8k/azure-data-box-fidelity-v1.webp');
 });
+
+
+test('Azure Bastion uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-bastion.webp'], '/azure/8k/azure-bastion-fidelity-v1.webp');
+});
