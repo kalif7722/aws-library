@@ -1,4 +1,4 @@
-name: Azure NetApp Files original fidelity QA 3
+name: Azure Disk Storage original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-netapp-files
-            renderer: azure-netapp-files-render.mjs
-            hash: b6162a5f9871855893205cc6ead5410d42d1f745db32f8d8f9b38c42e26a486e
+          - slug: azure-disk-storage
+            renderer: azure-disk-storage-render.mjs
+            hash: a2e549b01e85d19270d06cca2bdb48f67bf73325bb01b80d462ffbdb2c516fa0
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/storage/azure-netapp-files.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/storage/azure-disk-storage.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-netapp-files':[(309,535,796,739),(801,535,1235,739)]
+            'azure-disk-storage':[(273,297,543,520),(1073,528,1594,726)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
