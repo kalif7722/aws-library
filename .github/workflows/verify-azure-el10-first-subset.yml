@@ -1,4 +1,4 @@
-name: Verify Azure Boards production viewer
+name: Verify Azure Artifacts production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-boards
-            label: Azure Boards
-            asset: azure-boards
+          - slug: azure-artifacts
+            label: Azure Artifacts
+            asset: azure-artifacts
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 49e28d924d7967bbbf7af25700e7b2b144deace5
+          ref: a2cfc593db6a4a58f58af9d4dc98dadbae75290f
           sparse-checkout: |
             app/services
             app/azure-services
