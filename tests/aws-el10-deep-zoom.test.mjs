@@ -364,3 +364,18 @@ test('Azure Managed Grafana uses exclusive verified 8K mapping', () => {
 test('Azure Test Plans uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/azure-test-plans.webp'], '/azure/8k/azure-test-plans-fidelity-v1.webp');
 });
+
+
+test('GitHub Advanced Security for Azure DevOps uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/github-advanced-security-for-azure-devops.webp'], '/azure/8k/github-advanced-security-for-azure-devops-fidelity-v1.webp');
+});
+
+
+test('Github Enterprise uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/github-enterprise.webp'], '/azure/8k/github-enterprise-fidelity-v1.webp');
+});
+
+
+test('GitHub Advanced Security uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/github-advanced-security.webp'], '/azure/8k/github-advanced-security-fidelity-v1.webp');
+});

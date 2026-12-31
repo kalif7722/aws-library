@@ -426,6 +426,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/devops/devops-tool-integrations.webp": "/azure/8k/devops-tool-integrations-fidelity-v1.webp",
   "/azure/devops/azure-managed-grafana.webp": "/azure/8k/azure-managed-grafana-fidelity-v1.webp",
   "/azure/devops/azure-test-plans.webp": "/azure/8k/azure-test-plans-fidelity-v1.webp",
+  "/azure/devops/github-advanced-security-for-azure-devops.webp": "/azure/8k/github-advanced-security-for-azure-devops-fidelity-v1.webp",
+  "/azure/devops/github-enterprise.webp": "/azure/8k/github-enterprise-fidelity-v1.webp",
+  "/azure/devops/github-advanced-security.webp": "/azure/8k/github-advanced-security-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
