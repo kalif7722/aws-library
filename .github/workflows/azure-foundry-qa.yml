@@ -1,4 +1,4 @@
-name: Azure Observability and Vision source fidelity QA
+name: Azure Foundry IQ and Control Plane fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: observability-in-foundry-control-plane
-            renderer: observability-in-foundry-control-plane-render.mjs
-            hash: bd9bc7b7dc7d7dc60b4a923960fb39f6f8939f7afaec168592ef5a9e0aad7248
-          - slug: azure-vision-in-foundry-tools
-            renderer: azure-vision-in-foundry-tools-render.mjs
-            hash: db5b7542f6332e3d7031753a68209e83150906f5987c1887f6aff9ee3c7b3dde
+          - slug: foundry-iq
+            renderer: foundry-iq-render.mjs
+            hash: 37cacdc8d492c97f3534c9584f87b7f603c8edc37cb4805b5d06be5334d46e0c
+          - slug: foundry-control-plane
+            renderer: foundry-control-plane-render.mjs
+            hash: f37f0f57e4f58df8721ff19e445a8829631b37b148c022b6e3cd8720bc6e569e
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,6 +57,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'foundry-iq':[(759,143,934,345),(366,472,541,618),(1009,681,1184,854),(1100,16,1275,73)],
+            'foundry-control-plane':[(823,158,998,405),(284,489,459,683),(850,461,1025,622),(1067,725,1242,885)],
             'azure-vision-in-foundry-tools':[(942,131,1117,288),(708,389,883,538),(1277,353,1452,538),(702,741,877,858)],
             'observability-in-foundry-control-plane':[(1240,103,1415,266),(1279,346,1454,509),(1100,558,1275,713),(1044,754,1219,869)],
             'azure-sre-agent':[(637,157,812,347),(524,421,699,578),(14,798,189,880),(1352,798,1527,898)],
