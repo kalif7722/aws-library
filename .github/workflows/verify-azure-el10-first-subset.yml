@@ -1,4 +1,4 @@
-name: Verify Elastic SAN and Storage Accounts production viewers
+name: Verify Disk and Queue Storage production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,13 +11,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-elastic-san
-            label: Azure Elastic SAN
-            asset: azure-elastic-san
+          - slug: azure-disk-storage
+            label: Azure Disk Storage
+            asset: azure-disk-storage
             branch: Storage
-          - slug: storage-accounts
-            label: Storage Accounts
-            asset: storage-accounts
+          - slug: queue-storage
+            label: Queue Storage
+            asset: queue-storage
             branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 22544d9e6276d3f033bba875ca1e7e79349f0cb4
+          ref: 01f304434f32ea26eb20059dc77688d5da3d01d7
           sparse-checkout: |
             app/services
             app/azure-services
