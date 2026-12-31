@@ -1,4 +1,4 @@
-name: Policy precise chart and ARM final symbol QA
+name: Azure Cloud Shell original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-policy
-            renderer: azure-policy-render.mjs
-            hash: 58efddc5cfbf70828de43c447b35e6aa5a8d83597a8a0a7e3015e3e1c357af4a
-          - slug: azure-resource-manager
-            renderer: azure-resource-manager-render.mjs
-            hash: a9db7ecf55e21a1f27c0573fe0850cc1532bbc94281f91bad711113f534f5f7d
+          - slug: cloud-shell
+            renderer: cloud-shell-render.mjs
+            hash: 2241e23d95d5804e9f61f0fca7595e7c4558f7c1698faa8ab6ea4faf5614cb5c
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-policy':[(4,88,642,285),(643,291,1594,487),(643,493,1273,680),(4,686,958,874)],
-            'azure-resource-manager':[(4,85,797,285),(539,292,1594,500),(802,505,1594,715),(669,720,1594,870)]
+            'cloud-shell':[(325,97,957,300),(6,307,638,502),(963,307,1595,502),(6,694,638,873)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
