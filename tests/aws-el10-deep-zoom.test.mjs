@@ -394,3 +394,13 @@ test('Azure Arc uses exclusive verified 8K mapping', () => {
 test('Azure IoT Edge uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/hybrid-multicloud/azure-iot-edge.webp'], '/azure/8k/azure-iot-edge-fidelity-v1.webp');
 });
+
+
+test('Microsoft Sentinel uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/microsoft-sentinel.webp'], '/azure/8k/microsoft-sentinel-fidelity-v1.webp');
+});
+
+
+test('Microsoft Defender for Cloud uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/hybrid-multicloud/microsoft-defender-for-cloud.webp'], '/azure/8k/microsoft-defender-for-cloud-fidelity-v1.webp');
+});
