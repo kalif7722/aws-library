@@ -142,3 +142,6 @@ test('Azure Virtual Machines uses the reviewed exclusive 8K path', () => { asser
 
 
 test('Azure Virtual Desktop uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-virtual-desktop.webp'], '/azure/8k/azure-virtual-desktop-fidelity-v1.webp'); });
+
+
+test('Windows Server on Azure uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/windows-server.webp'], '/azure/8k/windows-server-fidelity-v1.webp'); });
