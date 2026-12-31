@@ -1,4 +1,4 @@
-name: Verify final IoT production viewers
+name: Verify first Management and Governance production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-maps
-            label: Azure Maps
-            asset: azure-maps
-          - slug: azure-sphere
-            label: Azure Sphere
-            asset: azure-sphere
+          - slug: automation
+            label: Automation
+            asset: automation
+          - slug: azure-advisor
+            label: Azure Advisor
+            asset: azure-advisor
+          - slug: defender-external-attack-surface-management
+            label: Defender External Attack Surface Management
+            asset: defender-external-attack-surface-management
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9c08a7f71b63bff98a85c28dc6ac912b2970267b
+          ref: 4a82641dad31c3f9d2be20cdb63729f030faf826
           sparse-checkout: |
             app/services
             app/azure-services
@@ -63,7 +66,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Internet of Things'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Management and governance'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
