@@ -1,4 +1,4 @@
-name: Azure Planetary and Foundry Agent icon fidelity QA
+name: Azure SRE Agent final footer and telemetry QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-planetary-computer-pro
-            renderer: microsoft-planetary-computer-pro-render.mjs
-            hash: dace12b14c657569e2390b5db4bce029b9b4194d247a53b2d84660d31ead554a
-          - slug: foundry-agent-service
-            renderer: foundry-agent-service-render.mjs
-            hash: 3002ac936e0ae449ed263e97a783eaec2cbcb8991a507ab1abb50c9291ed4099
+          - slug: azure-sre-agent
+            renderer: azure-sre-agent-render.mjs
+            hash: 7ed3ac40f26ebefd1645165bbaa964dc24c6fba604decfc3f64a0c5c468a6560
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +54,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-sre-agent':[(637,157,812,347),(805,423,980,575),(14,798,189,880),(982,654,1157,754)],
+            'azure-sre-agent':[(637,157,812,347),(805,423,980,575),(14,798,189,880),(1352,798,1527,898)],
             'foundry-agent-service':[(961,172,1136,272),(769,430,944,562),(193,517,368,574),(17,8,192,70)],
             'microsoft-planetary-computer-pro':[(616,150,791,294),(265,450,440,620),(996,677,1171,808),(791,450,966,618)],
             'azure-speech-in-foundry-tools':[(995,112,1170,240),(617,405,792,542),(612,613,787,735),(17,752,192,869)],
