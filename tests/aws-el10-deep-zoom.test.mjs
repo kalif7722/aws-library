@@ -159,3 +159,8 @@ test('Azure Kubernetes Service uses the reviewed exclusive 8K path', () => { ass
 test('Azure Functions uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/compute/azure-functions.webp'], '/azure/8k/azure-functions-fidelity-v1.webp');
 });
+
+
+test('Azure Container Apps uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/compute/azure-container-apps.webp'], '/azure/8k/azure-container-apps-fidelity-v1.webp');
+});
