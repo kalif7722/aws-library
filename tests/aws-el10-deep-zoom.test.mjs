@@ -439,3 +439,23 @@ test('Azure Operator Nexus uses exclusive verified 8K mapping', () => {
 test('Azure Storage Mover uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/hybrid-multicloud/azure-storage-mover.webp'], '/azure/8k/azure-storage-mover-fidelity-v1.webp');
 });
+
+
+test('Microsoft Entra ID (formerly Azure AD) uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/identity/microsoft-entra-id.webp'], '/azure/8k/microsoft-entra-id-fidelity-v1.webp');
+});
+
+
+test('Microsoft Entra Domain Services uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/identity/microsoft-entra-domain-services.webp'], '/azure/8k/microsoft-entra-domain-services-fidelity-v1.webp');
+});
+
+
+test('Microsoft Entra Verified ID uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/identity/microsoft-entra-verified-id.webp'], '/azure/8k/microsoft-entra-verified-id-fidelity-v1.webp');
+});
+
+
+test('Microsoft Entra External ID uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/identity/microsoft-entra-external-id.webp'], '/azure/8k/microsoft-entra-external-id-fidelity-v1.webp');
+});

@@ -441,6 +441,10 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/hybrid-multicloud/azure-stack-edge.webp": "/azure/8k/azure-stack-edge-fidelity-v1.webp",
   "/azure/hybrid-multicloud/azure-operator-nexus.webp": "/azure/8k/azure-operator-nexus-fidelity-v1.webp",
   "/azure/hybrid-multicloud/azure-storage-mover.webp": "/azure/8k/azure-storage-mover-fidelity-v1.webp",
+  "/azure/identity/microsoft-entra-id.webp": "/azure/8k/microsoft-entra-id-fidelity-v1.webp",
+  "/azure/identity/microsoft-entra-domain-services.webp": "/azure/8k/microsoft-entra-domain-services-fidelity-v1.webp",
+  "/azure/identity/microsoft-entra-verified-id.webp": "/azure/8k/microsoft-entra-verified-id-fidelity-v1.webp",
+  "/azure/identity/microsoft-entra-external-id.webp": "/azure/8k/microsoft-entra-external-id-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
