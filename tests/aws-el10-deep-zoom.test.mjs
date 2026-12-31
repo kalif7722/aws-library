@@ -659,3 +659,13 @@ test('Azure Data Box uses exclusive verified 8K mapping', () => {
 test('Azure Bastion uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-bastion.webp'], '/azure/8k/azure-bastion-fidelity-v1.webp');
 });
+
+
+test('Azure DDoS Protection uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-ddos-protection.webp'], '/azure/8k/azure-ddos-protection-fidelity-v1.webp');
+});
+
+
+test('Azure DNS uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-dns.webp'], '/azure/8k/azure-dns-fidelity-v1.webp');
+});
