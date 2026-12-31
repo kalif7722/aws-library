@@ -1,4 +1,4 @@
-name: Azure Anomaly, Foundry Models and Security Copilot QA
+name: Azure Immersive Reader fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: ai-anomaly-detector
-            renderer: ai-anomaly-detector-render.mjs
-            hash: 04a1929919f329cf2d1e3e3646957af66bdb2e8208bd63ea060312633a721f51
-          - slug: foundry-models
-            renderer: foundry-models-render.mjs
-            hash: 407119e4498dd61bed004207635ac91df787a42a12a4546685c0a3a03865f452
-          - slug: microsoft-security-copilot
-            renderer: microsoft-security-copilot-render.mjs
-            hash: 7d8122c37042873444cfd44e6d2cc5ee360db10159bf0625ba59a88a2e4dfce6
+          - slug: azure-ai-immersive-reader
+            renderer: azure-ai-immersive-reader-render.mjs
+            hash: dfc84efcc6384587cc4da18e26354084a333dcd511c0c7104492e7a209ffeb98
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,6 +54,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-ai-immersive-reader':[(579,126,754,240),(1289,129,1464,242),(500,641,675,766),(1252,642,1427,766)],
             'microsoft-foundry':[(220,155,295,247),(576,115,750,215),(1000,440,1175,535)],
             'azure-ai-bot-service':[(190,205,330,300),(480,120,650,220),(1280,400,1450,496)],
             'azure-ai-search':[(631,128,793,222),(337,628,512,715),(1200,412,1375,505)],
