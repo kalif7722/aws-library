@@ -1,4 +1,4 @@
-name: Verify Azure Pipelines production viewer
+name: Verify Visual Studio production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-pipelines
-            label: Azure Pipelines
-            asset: azure-pipelines
+          - slug: visual-studio
+            label: Visual Studio
+            asset: visual-studio
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c84a356fea494625503d9e66923b912a363b14ac
+          ref: d779e9cb3f2b057ce0119cb722a052a5d4c6acaa
           sparse-checkout: |
             app/services
             app/azure-services
