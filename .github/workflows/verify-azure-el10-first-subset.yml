@@ -1,4 +1,4 @@
-name: Verify Traffic Manager production viewer
+name: Verify Automanage production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-traffic-manager
-            label: Azure Traffic Manager
-            asset: azure-traffic-manager
+          - slug: azure-automanage
+            label: Azure Automanage
+            asset: azure-automanage
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: a0d05cbd4e66512c523598bccacb2dc6056f01fd
+          ref: c3a25a84caec6e04dd8d1b2f8b8d3b6de26f2e6f
           sparse-checkout: |
             app/services
             app/azure-services
