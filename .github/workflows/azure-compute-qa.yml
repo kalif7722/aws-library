@@ -1,4 +1,4 @@
-name: Azure Data Box final silhouette QA
+name: Azure Bastion final diagram fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-data-box
-            renderer: azure-data-box-render.mjs
-            hash: 89af8d2b5b783c3b51f7f989e8bb3189820298775c89ee5cd7ab26a93791e457
+          - slug: azure-bastion
+            renderer: azure-bastion-render.mjs
+            hash: ee110fdcd048f4ffee1ee2a2a20e5ce4f87421b4c1b24b8a33f60d62cf6738b5
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/migration/azure-data-box.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-bastion.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-data-box':[(0,107,649,339),(656,107,1283,339),(628,527,1301,692),(964,699,1594,855)]
+            'azure-bastion':[(916,77,1592,289),(318,298,979,509),(622,519,1253,684),(937,693,1592,888)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
