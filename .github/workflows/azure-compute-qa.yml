@@ -1,4 +1,4 @@
-name: Network Watcher and Traffic Manager native diagram polish
+name: Azure Resource Mover original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,21 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-network-watcher
-            renderer: azure-network-watcher-render.mjs
-            hash: 81a15827332dce0f3ef12e0eb87eee619854aa0c0dd4f04786310fe0e0eefc9d
-            source: azure/management-and-governance/azure-network-watcher.webp
-          - slug: azure-traffic-manager
-            renderer: azure-traffic-manager-render.mjs
-            hash: c1f779a95e47ad159b4ebbd393809890d8da429d42666704b3666ebc18bae124
-            source: azure/management-and-governance/azure-traffic-manager.webp
+          - slug: azure-resource-mover
+            renderer: azure-resource-mover-render.mjs
+            hash: e991e989b3a4c799214b302d6fdba0f7e25b34a041b14b6ce354d21f906f1282
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       SLUG: ${{ matrix.slug }}
       RENDERER: ${{ matrix.renderer }}
       ORIGINAL_SHA: ${{ matrix.hash }}
-      SOURCE: ${{ matrix.source }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
@@ -39,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/azure-resource-mover.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -63,8 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-network-watcher':[(6,73,709,370),(1156,73,1595,370),(988,555,1322,725),(1062,731,1594,880)],
-            'azure-traffic-manager':[(5,87,805,318),(293,328,796,586),(802,328,1308,586),(1297,752,1594,894)]
+            'azure-resource-mover':[(6,84,962,299),(6,309,1595,480),(640,489,1277,678),(6,687,1595,856)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
