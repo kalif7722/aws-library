@@ -1,4 +1,4 @@
-name: Verify three Containers production viewers
+name: Verify Fleet Manager and Cosmos DB production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,25 +11,25 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-container-registry
-            label: Azure Container Registry
-            asset: azure-container-registry
-          - slug: azure-red-hat-openshift
-            label: Azure Red Hat OpenShift
-            asset: azure-red-hat-openshift
-          - slug: azure-service-fabric
-            label: Azure Service Fabric
-            asset: azure-service-fabric
+          - slug: azure-kubernetes-fleet-manager
+            label: Azure Kubernetes Fleet Manager
+            asset: azure-kubernetes-fleet-manager
+            branch: Containers
+          - slug: azure-cosmos-db
+            label: Azure Cosmos DB
+            asset: azure-cosmos-db
+            branch: Databases
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
       ASSET: ${{ matrix.asset }}
+      BRANCH_NAME: ${{ matrix.branch }}
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: e84ebd90d1f1b8b131f1aec508d5450ae8118589
+          ref: 9fd1cad6fce4c3ea20dab13cc517e9b5d158885b
           sparse-checkout: |
             app/services
             app/azure-services
@@ -66,7 +66,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Containers'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:process.env.BRANCH_NAME}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
