@@ -77,3 +77,15 @@ test('Management and Governance completed source-fidelity assets cannot regress 
     assert.match(map['/el10/' + name + '.webp'], new RegExp('^/el10/8k/' + name + '-fidelity-v\\d+\\.webp$'));
   }
 });
+
+
+test('minimap is hidden by default, can be toggled without recreating viewer, and does not intercept image gestures', () => {
+  const css = read('app/services/DeepZoomVisual.css');
+  assert.match(viewer, /const \[navigatorVisible, setNavigatorVisible\] = useState\(false\)/);
+  assert.match(viewer, /setNavigatorVisible\(visible => !visible\)/);
+  assert.match(viewer, /aria-expanded=\{navigatorVisible\}/);
+  assert.match(viewer, /navigatorVisible \? "Hide minimap" : "Show minimap"/);
+  assert.match(viewer, /data-navigator-visible=\{navigatorVisible\}/);
+  assert.doesNotMatch(viewer, /\[source, candidateKey, tileSource, expanded, navigatorVisible\]/);
+  assert.match(css, /\[data-navigator-visible="false"\] \.navigator \{[^}]*visibility: hidden !important;[^}]*pointer-events: none !important;/);
+});

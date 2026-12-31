@@ -24,6 +24,7 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSour
   const [error, setError] = useState("");
   const [full, setFull] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [navigatorVisible, setNavigatorVisible] = useState(false);
   const expandButton = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -144,6 +145,7 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSour
         <button type="button" disabled={!info} onClick={() => zoomBy(1.4)} aria-label="Zoom in">+</button>
         <button type="button" disabled={!info} onClick={fit}>Fit</button>
         <button type="button" disabled={!info} onClick={actual} title="One source pixel per CSS pixel">1:1</button>
+        <button type="button" disabled={!info} onClick={() => setNavigatorVisible(visible => !visible)} aria-expanded={navigatorVisible} title="Toggle the overview minimap without changing zoom">{navigatorVisible ? "Hide minimap" : "Show minimap"}</button>
       </div>
       <div className="aws-deepzoom-meta" aria-label="Source dimensions and zoom">
         {info ? <><strong>{info.zoom}%</strong><span>{info.width} × {info.height} px{info.tiled ? " · Tiled" : ""}</span></> : <span>{error ? "Visual unavailable" : "Loading visual…"}</span>}
@@ -151,11 +153,11 @@ export default function AwsDeepZoomVisual({ source, fallbackSource, fallbackSour
       <button type="button" ref={expandButton} onClick={() => { void toggleFull(); }} aria-label={full || expanded ? "Exit full-screen visual" : "Open visual full screen"}>{full || expanded ? "Close" : "Full screen"}</button>
     </div>
     <div className="aws-deepzoom-stage">
-      <div className="aws-deepzoom-host" ref={host} role="region" aria-label={label + ", interactive image. Use arrow keys to pan and plus or minus to zoom."} />
+      <div className="aws-deepzoom-host" data-navigator-visible={navigatorVisible} ref={host} role="region" aria-label={label + ", interactive image. Use arrow keys to pan and plus or minus to zoom."} />
       {!info && !error && <div className="aws-deepzoom-message" role="status">Loading full-resolution visual…</div>}
       {error && <div className="aws-deepzoom-message" role="status"><p>{error}</p><a href={fallbackSource || source} target="_blank" rel="noreferrer">Open full-resolution image</a></div>}
     </div>
-    <div className="aws-deepzoom-footer"><span>Scroll to zoom · Drag to pan · Pinch on touch screens</span><span>Navigator highlights the visible area</span></div>
+    <div className="aws-deepzoom-footer"><span>Scroll to zoom · Drag to pan · Pinch on touch screens</span>{navigatorVisible && <span>Navigator highlights the visible area</span>}</div>
   </>;
 
   return <>
