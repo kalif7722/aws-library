@@ -1,4 +1,4 @@
-name: Verify Site Recovery production viewer
+name: Verify Cloud Shell and Cost Management production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-site-recovery
-            label: Azure Site Recovery
-            asset: azure-site-recovery
+          - slug: cloud-shell
+            label: Cloud Shell
+            asset: cloud-shell
+          - slug: microsoft-cost-management
+            label: Microsoft Cost Management
+            asset: microsoft-cost-management
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5bf49aa49bba41c2ffdf6f42d29755ef70590659
+          ref: aa8557dc4db6205ffd6ac18a5c923fa1f702b817
           sparse-checkout: |
             app/services
             app/azure-services
