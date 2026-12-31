@@ -1,4 +1,4 @@
-name: Verify final four Azure AI branch production viewers
+name: Verify first two Analytics production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 13a8d8bc6254a644dc258b8293621fd8fae8ea35
+          ref: 1f433a69e5adf5d0c57aeee4d12c5e5f7014d503
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-sre-agent','Azure SRE Agent'],['azure-vision-in-foundry-tools','Azure Vision in Foundry Tools'],['foundry-iq','Foundry IQ'],['foundry-control-plane','Foundry Control Plane']];
+          const items=[['azure-analysis-services','Azure Analysis Services'],['azure-data-explorer','Azure Data Explorer']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
