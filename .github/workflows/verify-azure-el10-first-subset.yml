@@ -1,4 +1,4 @@
-name: Verify Storage Actions production viewer
+name: Verify Azure Files production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-storage-actions
-            label: Azure Storage Actions
-            asset: azure-storage-actions
+          - slug: azure-files
+            label: Azure Files
+            asset: azure-files
             branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d1c4478a982aa0ddfed4461bdbc1d8a2e7087333
+          ref: 59d79d433e529b53348c15473fa08db42bc57356
           sparse-checkout: |
             app/services
             app/azure-services
