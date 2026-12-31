@@ -1,4 +1,4 @@
-name: Verify Chaos Studio production 8K viewer
+name: Verify final three Analytics viewers live at 100 percent
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-chaos-studio
-            label: Azure Chaos Studio
-            asset: azure-chaos-studio
+          - slug: microsoft-fabric
+            label: Microsoft Fabric
+            asset: microsoft-fabric
+          - slug: microsoft-purview
+            label: Microsoft Purview
+            asset: microsoft-purview
+          - slug: power-bi
+            label: Power BI
+            asset: power-bi
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 32178e122a9bc9f86c054a88bb380bd464c22513
+          ref: 65cb363f286c153fe726926da4a2b2b544c8b4d8
           sparse-checkout: |
             app/services
             app/azure-services
