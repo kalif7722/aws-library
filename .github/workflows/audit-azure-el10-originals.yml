@@ -1,0 +1,51 @@
+name: Audit Azure EL10 original sources
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/audit-azure-el10-originals.yml"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    env:
+      CHUNK: ${{ matrix.chunk }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: docs/azure-el10-fidelity-inventory.json
+          sparse-checkout-cone-mode: false
+      - run: python -m pip install Pillow
+      - name: Decode real mapped Azure source candidates
+        run: |
+          python - <<'PY'
+          import json,os,hashlib,io,urllib.request,concurrent.futures
+          from PIL import Image
+          with open('docs/azure-el10-fidelity-inventory.json') as f: rows=json.load(f)['rows']
+          chunk=int(os.environ['CHUNK'])
+          def check(row):
+              statuses=[]
+              for path in row['candidates']:
+                  try:
+                      url='https://pub-a5e11688cacf4195a0d3c6afe384eb56.r2.dev'+urllib.parse.quote(path,safe='/')
+                      with urllib.request.urlopen(url,timeout=35) as response: raw=response.read()
+                      with Image.open(io.BytesIO(raw)) as im:
+                          im.load()
+                          result={'index':row['index'],'slug':row['slug'],'source':path,'width':im.width,'height':im.height,'format':im.format,'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw),'attempts':statuses}
+                          return result
+                  except Exception as e: statuses.append({'path':path,'error':str(e)[:180]})
+              return {'index':row['index'],'slug':row['slug'],'source':None,'attempts':statuses}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(check,rows[chunk*20:(chunk+1)*20]))
+          for result in results: print('AZURE_SOURCE '+json.dumps(result,ensure_ascii=False),flush=True)
+          with open('azure-source-audit-'+str(chunk)+'.json','w') as f: json.dump(results,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-source-audit-${{ matrix.chunk }}
+          path: azure-source-audit-*.json
