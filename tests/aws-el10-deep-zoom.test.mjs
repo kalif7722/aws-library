@@ -494,3 +494,13 @@ test('Azure Web PubSub uses exclusive verified 8K mapping', () => {
 test('Microsoft Energy Data Services uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/integration/microsoft-energy-data-services.webp'], '/azure/8k/microsoft-energy-data-services-fidelity-v1.webp');
 });
+
+
+test('Azure Digital Twins uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/internet-of-things/azure-digital-twins.webp'], '/azure/8k/azure-digital-twins-fidelity-v1.webp');
+});
+
+
+test('Azure IoT Hub uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/internet-of-things/azure-iot-hub.webp'], '/azure/8k/azure-iot-hub-fidelity-v1.webp');
+});
