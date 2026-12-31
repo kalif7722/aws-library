@@ -1,4 +1,4 @@
-name: Azure Quantum icon fidelity and VMware Solution native QA
+name: Azure Batch and Cloud Services native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-quantum
-            renderer: azure-quantum-render.mjs
-            hash: 6222e5845850aefc1d2702e92fe0dc8cd0c1c070b596f4f816de90d3a0fe8e7e
-          - slug: azure-vmware-solution
-            renderer: azure-vmware-solution-render.mjs
-            hash: 0a4c14ce0308e4a53127137434f2b7ac46959e1f5a62f62d8b552a31fa0db2ee
+          - slug: azure-batch
+            renderer: azure-batch-render.mjs
+            hash: 622963da9b10a45cc50d60b38fa7ed94a9b3fd71c80951929c821bc27c2caa52
+          - slug: azure-cloud-services
+            renderer: azure-cloud-services-render.mjs
+            hash: 3689f9ac3519f8aa6b550aaeb80fd0917549e7894b6e34041dc2daf7eea591ca
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,8 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-quantum':[(580,131,755,355),(11,492,186,661),(870,127,1045,414),(1445,727,1590,860)],
-            'azure-vmware-solution':[(487,131,662,366),(675,131,850,366),(1040,477,1215,645),(330,709,505,859)],
+            'azure-batch':[(507,159,682,421),(1228,490,1403,661),(818,732,993,861),(860,126,1035,399)],
+            'azure-cloud-services':[(582,146,757,350),(1314,435,1489,651),(323,716,498,865),(789,435,964,641)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
