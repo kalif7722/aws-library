@@ -1,4 +1,4 @@
-name: Azure Cloud Shell original fidelity QA
+name: ARM Templates and Site Recovery final original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: cloud-shell
-            renderer: cloud-shell-render.mjs
-            hash: 2241e23d95d5804e9f61f0fca7595e7c4558f7c1698faa8ab6ea4faf5614cb5c
+          - slug: azure-resource-manager-templates
+            renderer: azure-resource-manager-templates-render.mjs
+            hash: dab10aba69f9d5d2ba3efb89b952747155eef766758c63b7ac06bf9b3100c5d9
+          - slug: azure-site-recovery
+            renderer: azure-site-recovery-render.mjs
+            hash: b1178dd36bd5f3d24158f0ba17a840489c0eeaf419f91a35fcfb5db913938890
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +60,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'cloud-shell':[(325,97,957,300),(6,307,638,502),(963,307,1595,502),(6,694,638,873)]
+            'azure-resource-manager-templates':[(327,72,956,298),(647,307,1292,540),(647,548,1595,730),(6,738,1595,896)],
+            'azure-site-recovery':[(6,88,655,299),(660,88,1595,299),(929,526,1595,699),(6,708,666,868)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
