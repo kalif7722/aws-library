@@ -234,3 +234,13 @@ test('Azure SQL Managed Instance uses exclusive verified 8K mapping', () => {
 test('Azure Cache for Redis uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-cache-for-redis.webp'], '/azure/8k/azure-cache-for-redis-fidelity-v1.webp');
 });
+
+
+test('Azure Managed Redis uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-managed-redis.webp'], '/azure/8k/azure-managed-redis-fidelity-v1.webp');
+});
+
+
+test('Azure Database for MariaDB uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-database-for-mariadb.webp'], '/azure/8k/azure-database-for-mariadb-fidelity-v1.webp');
+});
