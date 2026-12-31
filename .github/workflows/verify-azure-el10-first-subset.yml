@@ -1,4 +1,4 @@
-name: Verify DevOps production viewers
+name: Verify Azure Test Plans production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-repos
-            label: Azure Repos
-            asset: azure-repos
-          - slug: devops-tool-integrations
-            label: DevOps tool integrations
-            asset: devops-tool-integrations
-          - slug: azure-managed-grafana
-            label: Azure Managed Grafana
-            asset: azure-managed-grafana
+          - slug: azure-test-plans
+            label: Azure Test Plans
+            asset: azure-test-plans
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8e3f6a7718ef1a3423b77438ed1b3607aee887f0
+          ref: 74e1a927be9871e5d09fcfcca9b99735b9e2c208
           sparse-checkout: |
             app/services
             app/azure-services
