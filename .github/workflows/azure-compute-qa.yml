@@ -1,4 +1,4 @@
-name: Virtual Machines corrective source icon and code QA
+name: Azure Virtual Desktop 8K fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: virtual-machines
-            renderer: virtual-machines-render.mjs
-            hash: 72d72ce9cfbbbf6e95561489b0360dbee0c8dfd8711a7681553891fc7b7c1679
+          - slug: azure-virtual-desktop
+            renderer: azure-virtual-desktop-render.mjs
+            hash: 2d1f754057deb44f992f9edb4b50eb048bea3a8123c5eb36bcd8947a264bb5c4
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'virtual-machines':[(285,148,460,372),(813,444,988,668),(740,727,915,887),(1123,712,1298,889)],
+            'azure-virtual-desktop':[(548,139,917,303),(1046,705,1592,874),(1304,81,1592,324),(705,705,1039,874)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
