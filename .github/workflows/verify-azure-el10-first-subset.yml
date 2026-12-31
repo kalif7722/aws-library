@@ -1,4 +1,4 @@
-name: Verify DMS production viewer
+name: Verify Table Storage and Confidential Ledger production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-database-migration-service
-            label: Azure Database Migration Service
-            asset: azure-database-migration-service
+          - slug: azure-table-storage
+            label: Azure Table Storage
+            asset: azure-table-storage
+          - slug: azure-confidential-ledger
+            label: Azure Confidential Ledger
+            asset: azure-confidential-ledger
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: d596470b03528dadc5af03baabfb5f9dd4e06c2e
+          ref: a39577b195632a3010aa01ab36212586531ce031
           sparse-checkout: |
             app/services
             app/azure-services
