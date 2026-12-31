@@ -1,4 +1,4 @@
-name: Inspect Azure Analytics originals, batch 3
+name: Inspect Azure Compute first four exact originals
 on:
   push:
     branches: [el10-release-verification]
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        index: [42, 43, 44, 45, 46]
+        index: [47, 48, 49, 50]
     env:
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -33,9 +33,10 @@ jobs:
           import json,os,hashlib,io,subprocess,base64
           from PIL import Image
           row=json.load(open('docs/azure-el10-fidelity-inventory.json'))['rows'][int(os.environ['INDEX'])]
-          for path in row['candidates']:
+          for path in [row['source']]:
               try:
                   raw=subprocess.check_output(['aws','s3','cp','s3://'+os.environ['R2_BUCKET']+path,'-','--endpoint-url',os.environ['R2_ENDPOINT'],'--only-show-errors'],stderr=subprocess.STDOUT,timeout=45)
+                  assert hashlib.sha256(raw).hexdigest()==row['sha256'], 'Source SHA differs from inventory'
                   im=Image.open(io.BytesIO(raw));im.load()
                   print('SOURCE',path,im.size,hashlib.sha256(raw).hexdigest(),flush=True)
                   open('original.webp','wb').write(raw)
