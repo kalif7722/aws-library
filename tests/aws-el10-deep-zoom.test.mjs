@@ -151,3 +151,6 @@ test('Azure Dedicated Host uses the reviewed exclusive 8K path', () => { assert.
 
 
 test('Azure VM Image Builder uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-vm-image-builder.webp'], '/azure/8k/azure-vm-image-builder-fidelity-v1.webp'); });
+
+
+test('Azure Kubernetes Service uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-kubernetes-service.webp'], '/azure/8k/azure-kubernetes-service-fidelity-v1.webp'); });

@@ -383,6 +383,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/compute/windows-server.webp": "/azure/8k/windows-server-fidelity-v1.webp",
   "/azure/compute/azure-dedicated-host.webp": "/azure/8k/azure-dedicated-host-fidelity-v1.webp",
   "/azure/compute/azure-vm-image-builder.webp": "/azure/8k/azure-vm-image-builder-fidelity-v1.webp",
+  "/azure/compute/azure-kubernetes-service.webp": "/azure/8k/azure-kubernetes-service-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
