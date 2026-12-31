@@ -358,6 +358,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/analytics/azure-synapse-analytics.webp": "/azure/8k/azure-synapse-analytics-fidelity-v1.webp",
   "/azure/analytics/azure-event-hubs.webp": "/azure/8k/azure-event-hubs-fidelity-v1.webp",
   "/azure/analytics/data-lake-analytics.webp": "/azure/8k/data-lake-analytics-fidelity-v1.webp",
+  "/azure/analytics/power-bi-embedded.webp": "/azure/8k/power-bi-embedded-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
