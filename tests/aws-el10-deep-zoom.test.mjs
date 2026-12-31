@@ -714,3 +714,8 @@ test('Azure Load Balancer uses exclusive verified 8K mapping', () => {
 test('Azure Firewall Manager uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-firewall-manager.webp'], '/azure/8k/azure-firewall-manager-fidelity-v1.webp');
 });
+
+
+test('Azure Private Link uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-private-link.webp'], '/azure/8k/azure-private-link-fidelity-v1.webp');
+});
