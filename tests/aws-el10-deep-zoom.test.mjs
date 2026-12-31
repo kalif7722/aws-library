@@ -339,3 +339,8 @@ test('Azure Boards uses exclusive verified 8K mapping', () => {
 test('Azure Artifacts uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/azure-artifacts.webp'], '/azure/8k/azure-artifacts-fidelity-v1.webp');
 });
+
+
+test('Azure Monitor uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/azure-monitor.webp'], '/azure/8k/azure-monitor-fidelity-v1.webp');
+});
