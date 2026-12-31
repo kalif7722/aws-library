@@ -480,6 +480,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/management-and-governance/azure-automanage.webp": "/azure/8k/azure-automanage-fidelity-v1.webp",
   "/azure/management-and-governance/azure-resource-mover.webp": "/azure/8k/azure-resource-mover-fidelity-v1.webp",
   "/azure/management-and-governance/azure-update-management-center.webp": "/azure/8k/update-management-center-fidelity-v1.webp",
+  "/azure/media/azure-content-delivery-network.webp": "/azure/8k/azure-content-delivery-network-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

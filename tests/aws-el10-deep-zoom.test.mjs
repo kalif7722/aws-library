@@ -634,3 +634,8 @@ test('Azure Resource Mover uses exclusive verified 8K mapping', () => {
 test('Update management center uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-update-management-center.webp'], '/azure/8k/update-management-center-fidelity-v1.webp');
 });
+
+
+test('Azure Content Delivery Network uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/media/azure-content-delivery-network.webp'], '/azure/8k/azure-content-delivery-network-fidelity-v1.webp');
+});
