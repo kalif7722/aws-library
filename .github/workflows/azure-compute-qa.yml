@@ -1,4 +1,4 @@
-name: Azure Traffic Manager original fidelity QA
+name: Cloud Shell and Cost Management icon fidelity refinements
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-traffic-manager
-            renderer: azure-traffic-manager-render.mjs
-            hash: c1f779a95e47ad159b4ebbd393809890d8da429d42666704b3666ebc18bae124
+          - slug: cloud-shell
+            renderer: cloud-shell-render.mjs
+            hash: 2241e23d95d5804e9f61f0fca7595e7c4558f7c1698faa8ab6ea4faf5614cb5c
+            source: azure/management-and-governance/azure-cloud-shell.webp
+          - slug: microsoft-cost-management
+            renderer: microsoft-cost-management-render.mjs
+            hash: d18ade2632a471c4f5d49f1745986f25826a37aa6432dc5171cc8f554a35537f
+            source: azure/management-and-governance/microsoft-cost-management.webp
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
       SLUG: ${{ matrix.slug }}
       RENDERER: ${{ matrix.renderer }}
       ORIGINAL_SHA: ${{ matrix.hash }}
+      SOURCE: ${{ matrix.source }}
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       AWS_DEFAULT_REGION: auto
@@ -33,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/management-and-governance/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +63,8 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-traffic-manager':[(544,87,1342,318),(293,328,796,586),(802,328,1308,586),(926,594,1594,894)]
+            'cloud-shell':[(6,97,640,300),(644,307,1594,502),(963,307,1594,502),(6,694,1594,873)],
+            'microsoft-cost-management':[(11,107,641,287),(11,486,641,661),(11,671,671,853),(682,671,1590,853)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
