@@ -1,4 +1,4 @@
-name: Azure Analytics first three final architecture and icon fidelity QA
+name: Azure Analytics native refinement QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-analysis-services
-            renderer: azure-analysis-services-render.mjs
-            hash: 2638a0847ea61749cb771c31e9d1b6ace63b5c4561de83ed9d08c94ba36d6ac2
-          - slug: azure-data-explorer
-            renderer: azure-data-explorer-render.mjs
-            hash: 780ab22cd9ce1f24e57024cb5b40b1f56f33bce9302e30753e3748b5c63dde79
           - slug: azure-data-factory
             renderer: azure-data-factory-render.mjs
             hash: 961ab184896052e6f830fd689dda56abdd5e76e61efe5707adc4aa08b79ae404
+          - slug: azure-data-lake-storage
+            renderer: azure-data-lake-storage-render.mjs
+            hash: aabf7b16a9bcdaf36311cce6358a5914f8f8b2133f9193a4727c6595e1b67f6d
+          - slug: azure-data-share
+            renderer: azure-data-share-render.mjs
+            hash: 8b72a8d54bb4e6ff22fc69a284368649fdddad5fd299345a6341f70ca8d4eb99
+          - slug: azure-stream-analytics
+            renderer: azure-stream-analytics-render.mjs
+            hash: 8c22c51af12fedfca5c233e3a70ce9bf1547bd348f50f89839ed0058fba45095
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
