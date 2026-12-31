@@ -679,3 +679,8 @@ test('Azure Firewall uses exclusive verified 8K mapping', () => {
 test('Azure Route Server uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-route-server.webp'], '/azure/8k/azure-route-server-fidelity-v1.webp');
 });
+
+
+test('Azure Web Application Firewall uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-web-application-firewall.webp'], '/azure/8k/azure-web-application-firewall-fidelity-v1.webp');
+});
