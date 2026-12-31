@@ -1,4 +1,4 @@
-name: Managed Redis layout correction and MariaDB native 8K QA
+name: Database Migration Service and corrected Redis MariaDB native 8K QA
 on:
   push:
     branches: [el10-release-verification]
@@ -17,6 +17,9 @@ jobs:
           - slug: azure-database-for-mariadb
             renderer: azure-database-for-mariadb-render.mjs
             hash: 548291259f633d6b0b628b33a069e2594f0b8b00690cb1fa970e5d950f620a89
+          - slug: azure-database-migration-service
+            renderer: azure-database-migration-service-render.mjs
+            hash: 2e60fbd8ca9390e5e0016edd3b45f41621c0b57a13034172d0fd8e6d25043f99
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -61,7 +64,8 @@ jobs:
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
             'azure-managed-redis':[(1099,359,1592,622),(544,632,824,872),(564,359,852,622),(1340,632,1592,872)],
-            'azure-database-for-mariadb':[(269,354,1056,717),(539,103,796,345),(1065,354,1331,572),(622,727,1350,865)]
+            'azure-database-for-mariadb':[(269,354,1056,717),(539,103,796,345),(1065,354,1331,572),(622,727,1350,865)],
+            'azure-database-migration-service':[(838,84,1172,301),(302,308,1000,525),(1007,308,1592,525),(977,710,1592,863)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
