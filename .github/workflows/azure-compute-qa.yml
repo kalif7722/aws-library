@@ -1,4 +1,4 @@
-name: Virtual Network Manager original fidelity QA
+name: NAT Gateway original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-virtual-network-manager
-            renderer: azure-virtual-network-manager-render.mjs
-            hash: a1b34c24d0c8549241e777c7497b5d39843aceb9519fb60020579794427500ac
+          - slug: azure-nat-gateway
+            renderer: azure-nat-gateway-render.mjs
+            hash: c8b9eff61f8d881f9e2b6129d25ca205c4b1260e33b60813dab598a4bc391e79
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-virtual-network-manager.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/networking/azure-nat-gateway.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-virtual-network-manager':[(805,87,1324,279),(12,471,677,728),(688,471,1237,728),(693,738,1588,874)]
+            'azure-nat-gateway':[(881,79,1588,343),(325,353,957,524),(965,535,1588,695),(13,703,659,860)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
