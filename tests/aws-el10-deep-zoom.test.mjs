@@ -639,3 +639,13 @@ test('Update management center uses exclusive verified 8K mapping', () => {
 test('Azure Content Delivery Network uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/media/azure-content-delivery-network.webp'], '/azure/8k/azure-content-delivery-network-fidelity-v1.webp');
 });
+
+
+test('Azure Communication Services uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/mobile/azure-communication-services.webp'], '/azure/8k/azure-communication-services-fidelity-v1.webp');
+});
+
+
+test('Azure Application Gateway uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-application-gateway.webp'], '/azure/8k/azure-application-gateway-fidelity-v1.webp');
+});
