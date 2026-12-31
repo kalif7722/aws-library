@@ -1,4 +1,4 @@
-name: Publish verified Azure AI Custom Vision EL10
+name: Publish verified Azure DSVM and Language EL10
 on:
   push:
     branches: [el10-release-verification]
@@ -12,8 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-ai-custom-vision
-            hash: b40159238bdb30e3296adf4dc8be9e43d47a5464ba0c5fafdb1542ea8b43e2c7
+          - slug: data-science-virtual-machines
+            hash: 8af5ca48a32bfa40d717e660678a33f27b2ba4154f1ac405e739015ec50787d2
+            run: 52925967626
+          - slug: azure-language-in-foundry-tools
+            hash: 331066061e0f1a6fab93bc7f3ac23828f23f7657ab985251c82499ff413c40b1
+            run: 52926086193
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -29,7 +33,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.slug }}-fidelity-qa
-          run-id: 52924564097
+          run-id: ${{ matrix.run }}
           github-token: ${{ github.token }}
           path: staged
       - name: Publish reviewed exact SHA and validate public lossless bytes
