@@ -1,0 +1,109 @@
+name: Azure Analytics batch 1 source fidelity QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-analytics-qa.yml"]
+permissions:
+  contents: read
+jobs:
+  qa:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-analysis-services
+            renderer: azure-analysis-services-render.mjs
+            hash: 2638a0847ea61749cb771c31e9d1b6ace63b5c4561de83ed9d08c94ba36d6ac2
+          - slug: azure-data-explorer
+            renderer: azure-data-explorer-render.mjs
+            hash: 780ab22cd9ce1f24e57024cb5b40b1f56f33bce9302e30753e3748b5c63dde79
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SLUG: ${{ matrix.slug }}
+      RENDERER: ${{ matrix.renderer }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 install -y -qq inkscape potrace webp fonts-liberation2 fonts-urw-base35 python3-pil
+      - name: Recover exact source, render internal vector master and lossless WebP
+        run: |
+          set -euo pipefail
+          mkdir -p qa icons
+          aws s3 cp "s3://$R2_BUCKET/azure/analytics/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          for n in microsoft-foundry azure-ai-search; do
+            aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          done
+          python3 -c 'from PIL import Image; Image.open("source.webp").convert("RGB").tobytes(); open("source.rgb","wb").write(Image.open("source.webp").convert("RGB").tobytes())'
+          node el10/$RENDERER source.rgb master.svg icons
+          inkscape master.svg --export-filename=output.png
+          cwebp -lossless -z 6 output.png -o qa/$SLUG-fidelity-v1.webp
+          sha256sum qa/*.webp
+          python3 - <<'PY'
+          from PIL import Image
+          import base64
+          from pathlib import Path
+          import os
+          im=Image.open('qa/'+os.environ['SLUG']+'-fidelity-v1.webp').convert('RGB')
+          assert im.size==(7680,4320)
+          source=Image.open('source.webp').convert('RGB')
+          im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
+          source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
+          boxes={
+            'azure-analysis-services':[(520,129,695,338),(837,134,1012,330),(1181,639,1356,777),(920,814,1095,898)],
+            'azure-data-explorer':[(589,137,764,328),(749,493,924,589),(576,645,751,753),(11,798,186,884)],
+            'foundry-iq':[(759,143,934,345),(366,472,541,618),(1009,681,1184,854),(1100,16,1275,73)],
+            'foundry-control-plane':[(823,158,998,405),(284,489,459,683),(850,461,1025,622),(1067,725,1242,885)],
+            'azure-vision-in-foundry-tools':[(942,131,1117,288),(708,389,883,538),(1277,353,1452,538),(702,741,877,858)],
+            'observability-in-foundry-control-plane':[(1240,103,1415,266),(1279,346,1454,509),(1100,558,1275,713),(1044,754,1219,869)],
+            'azure-sre-agent':[(637,157,812,347),(524,421,699,578),(14,798,189,880),(1352,798,1527,898)],
+            'foundry-agent-service':[(961,172,1136,272),(769,430,944,562),(193,517,368,574),(17,8,192,70)],
+            'microsoft-planetary-computer-pro':[(616,150,791,294),(265,450,440,620),(996,677,1171,808),(791,450,966,618)],
+            'azure-speech-in-foundry-tools':[(995,112,1170,240),(617,405,792,542),(612,613,787,735),(17,752,192,869)],
+            'azure-content-understanding-in-foundry-tools':[(991,126,1166,245),(560,441,735,555),(17,204,192,305),(17,810,192,898)],
+            'phi-open-models':[(1100,6,1275,88),(785,548,960,649),(560,686,735,770),(1325,436,1500,560)],
+            'azure-ai-immersive-reader':[(579,126,754,240),(1289,129,1464,242),(500,641,675,766),(1252,642,1427,766)],
+            'microsoft-foundry':[(220,155,295,247),(576,115,750,215),(1000,440,1175,535)],
+            'azure-ai-bot-service':[(190,205,330,300),(480,120,650,220),(1280,400,1450,496)],
+            'azure-ai-search':[(631,128,793,222),(337,628,512,715),(1200,412,1375,505)],
+            'azure-databricks':[(22,216,182,314),(338,154,514,247),(910,445,1084,543)],
+            'azure-machine-learning':[(526,146,700,237),(348,628,523,718),(1273,415,1448,505)],
+            'azure-open-datasets':[(630,130,807,240),(1032,397,1207,502),(1370,797,1540,895)],
+            'foundry-tools':[(20,276,195,379),(760,158,935,263),(262,500,437,593)],
+            'azure-ai-video-indexer':[(306,150,480,252),(18,422,193,522),(543,750,718,850)],
+            'azure-ai-custom-vision':[(521,136,696,238),(16,419,190,544),(1299,414,1474,510),(632,635,807,741)],
+            'data-science-virtual-machines':[(527,219,702,339),(1086,131,1261,237),(307,651,482,763),(989,651,1164,765)],
+            'azure-translator-in-foundry-tools':[(497,125,672,239),(306,427,481,539),(1073,684,1248,798),(1069,137,1244,250)],
+            'azure-openai-in-foundry-models':[(606,127,781,240),(860,461,1000,560),(1265,368,1440,473),(1145,26,1320,68)],
+            'azure-document-intelligence-in-foundry-tools':[(887,128,1062,246),(323,480,498,592),(606,416,781,530),(10,764,185,864)],
+            'microsoft-security-copilot':[(635,128,810,240),(1344,127,1519,230),(740,414,915,520),(14,804,189,883)],
+            'foundry-models':[(805,133,980,237),(15,421,190,543),(335,461,510,574),(1069,708,1244,855)],
+            'ai-anomaly-detector':[(710,348,885,455),(1090,161,1265,266),(1302,388,1477,500),(920,739,1095,858)],
+            'health-bot':[(515,195,690,315),(1095,129,1270,244),(600,669,775,785),(235,805,410,895)],
+            'content-safety-in-foundry-control-plane':[(843,175,1018,291),(16,731,191,851),(541,470,716,581),(1340,447,1515,560)],
+            'azure-language-in-foundry-tools':[(581,130,756,240),(668,410,843,515),(1278,622,1453,732),(350,817,525,895)]
+          }
+          names=['fit','original']
+          for i,b in enumerate(boxes[os.environ['SLUG']]):
+            crop=im.crop(tuple(round(x*4.8) for x in b))
+            org=source.crop(tuple(round(x*source.width/1600) for x in b)).resize(crop.size,Image.Resampling.LANCZOS)
+            pair=Image.new('RGB',(crop.width,crop.height*2),'white')
+            pair.paste(org,(0,0));pair.paste(crop,(0,crop.height))
+            n='native'+str(i)
+            pair.save('qa/'+n+'.jpg',quality=91)
+            names.append(n)
+          for n in names:
+            s=base64.b64encode(Path('qa/'+n+'.jpg').read_bytes()).decode()
+            for i in range(0,len(s),16000):print('AZ_'+n.upper()+'_CHUNK '+s[i:i+16000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.slug }}-fidelity-qa
+          path: qa/
