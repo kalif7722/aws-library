@@ -1,4 +1,4 @@
-name: Verify Cache for Redis production viewer
+name: Verify Managed Redis and MariaDB production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-cache-for-redis
-            label: Azure Cache for Redis
-            asset: azure-cache-for-redis
+          - slug: azure-managed-redis
+            label: Azure Managed Redis
+            asset: azure-managed-redis
+          - slug: azure-database-for-mariadb
+            label: Azure Database for MariaDB
+            asset: azure-database-for-mariadb
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5e6a289c7ff1dfe5d652de4da28bfac70943cd01
+          ref: f2ef9e3fb9217fd60a2b002009a077d3a30c93d9
           sparse-checkout: |
             app/services
             app/azure-services
