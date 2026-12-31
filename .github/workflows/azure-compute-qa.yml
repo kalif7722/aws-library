@@ -1,4 +1,4 @@
-name: Virtual Machine Scale Sets 8K fidelity QA
+name: Azure Virtual Machines 8K fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-virtual-machine-scale-sets
-            renderer: azure-virtual-machine-scale-sets-render.mjs
-            hash: d3603e7b3acc9a3dd651e6723b0e58d9c2f8405ceec2008d896d43c8ec567790
+          - slug: virtual-machines
+            renderer: virtual-machines-render.mjs
+            hash: 72d72ce9cfbbbf6e95561489b0360dbee0c8dfd8711a7681553891fc7b7c1679
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-virtual-machine-scale-sets':[(474,374,649,573),(970,208,1145,518),(14,100,189,275),(1183,775,1358,881)],
+            'virtual-machines':[(285,148,460,372),(813,444,988,668),(740,727,915,887),(1123,712,1298,889)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
