@@ -1,4 +1,4 @@
-name: Verify live Azure Virtual Machines 8K
+name: Verify live Azure Virtual Desktop 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: virtual-machines
-            label: Virtual Machines
-            asset: virtual-machines
+          - slug: azure-virtual-desktop
+            label: Azure Virtual Desktop
+            asset: azure-virtual-desktop
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 56261e598bd40769227c577b16e053ddf874abf3
+          ref: 95f25e5db6a2e43c755498c7425020df8604246c
           sparse-checkout: |
             app/services
             app/azure-services
