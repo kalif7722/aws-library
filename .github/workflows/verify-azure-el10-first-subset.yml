@@ -1,4 +1,4 @@
-name: Verify Virtual WAN production viewer
+name: Verify VPN Gateway production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-virtual-wan
-            label: Azure Virtual WAN
-            asset: azure-virtual-wan
+          - slug: azure-vpn-gateway
+            label: Azure VPN Gateway
+            asset: azure-vpn-gateway
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: c8a9c44ddd9782a2856e2b78439728faf29ee050
+          ref: 560cbff5e5c376040f48fe9762871fbb86633d18
           sparse-checkout: |
             app/services
             app/azure-services
