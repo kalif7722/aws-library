@@ -1,4 +1,4 @@
-name: Azure Stack Hub corrected render QA
+name: Azure Operator Nexus fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-hub
-            renderer: azure-stack-hub-render.mjs
-            hash: 81dccc1b3db966510dded27a09f8da9bbb9a02990777ff35ecad843f46deaf8b
+          - slug: azure-operator-nexus
+            renderer: azure-operator-nexus-render.mjs
+            hash: 183c6a62057b99f32ce96e0ad8811f1a3ecdafe0fe74952de876d82df3da1658
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-stack-hub':[(293,87,615,304),(950,87,1290,304),(656,516,961,712),(620,720,946,874)]
+            'azure-operator-nexus':[(618,78,909,348),(915,78,1243,348),(332,521,804,738),(811,521,1242,738)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
