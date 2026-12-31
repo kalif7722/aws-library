@@ -97,3 +97,9 @@ test('Azure QA-approved first subset maps exact service sources to versioned 8K 
   }
   assert.match(azure, /const exclusiveUpgrade = Boolean\(upgradedImagePath\)/);
 });
+
+test('Azure Analytics reviewed assets have exclusive 8K mappings', () => {
+  for (const slug of ["azure-analysis-services","azure-data-explorer"]) {
+    assert.equal(map['/azure/analytics/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
+  }
+});
