@@ -1,4 +1,4 @@
-name: Verify Azure Blob Storage production viewer
+name: Verify Azure NetApp Files production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-blob-storage
-            label: Azure Blob Storage
-            asset: azure-blob-storage
+          - slug: azure-netapp-files
+            label: Azure NetApp Files
+            asset: azure-netapp-files
             branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 71335bfd79be182e9dfcfdbe6831f60b8d54d2af
+          ref: e92c33d899b10d7cf31595c4440eae71eb70651e
           sparse-checkout: |
             app/services
             app/azure-services
