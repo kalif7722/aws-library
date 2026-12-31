@@ -579,3 +579,13 @@ test('Azure Managed Applications uses exclusive verified 8K mapping', () => {
 test('Azure Migrate uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/azure-migrate.webp'], '/azure/8k/azure-migrate-fidelity-v1.webp');
 });
+
+
+test('Azure Policy uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-policy.webp'], '/azure/8k/azure-policy-fidelity-v1.webp');
+});
+
+
+test('Azure Resource Manager uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-resource-manager.webp'], '/azure/8k/azure-resource-manager-fidelity-v1.webp');
+});
