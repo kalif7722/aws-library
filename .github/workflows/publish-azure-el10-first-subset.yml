@@ -1,4 +1,4 @@
-name: Publish Azure Container Storage
+name: Publish three QA-passed Containers 8K assets
 on:
   push:
     branches: [el10-release-verification]
@@ -12,9 +12,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-container-storage
-            hash: 7539a0f9a5819f7c2b0384c70401e0847c27d6ed6300bbd8aa5a4b2e020d8bb2
-            run: 52976965866
+          - slug: azure-container-registry
+            hash: 87970230a7c37a7a82927e1609a39c07cb712a78c7df4cbd1ee51fa9009d816c
+            run: 52978937014
+          - slug: azure-red-hat-openshift
+            hash: 69b3dc5f2c513fa21a2131440ef0ed75cd3a45a484ba8bd0bcad1cd12d8b5647
+            run: 52979066957
+          - slug: azure-service-fabric
+            hash: a7e9bbcc1365d9c97ce28bf2677a9bcfbe2ccc190552fa7c291196570db3b44f
+            run: 52978937014
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
