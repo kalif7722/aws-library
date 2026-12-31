@@ -501,6 +501,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/networking/azure-virtual-wan.webp": "/azure/8k/azure-virtual-wan-fidelity-v1.webp",
   "/azure/networking/azure-vpn-gateway.webp": "/azure/8k/azure-vpn-gateway-fidelity-v1.webp",
   "/azure/networking/azure-enclave.webp": "/azure/8k/azure-enclave-fidelity-v1.webp",
+  "/azure/networking/azure-multicloud-interconnect.webp": "/azure/8k/azure-multicloud-interconnect-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
