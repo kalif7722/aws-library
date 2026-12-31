@@ -1,4 +1,4 @@
-name: Publish verified Azure Open Datasets and Foundry Tools EL10
+name: Publish verified Azure AI Video Indexer EL10
 on:
   push:
     branches: [el10-release-verification]
@@ -12,10 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-open-datasets
-            hash: 703dbfd0571346975790d860462ef0d2a076efc4812bc0814a5896148625f918
-          - slug: foundry-tools
-            hash: 6858a45dfc289edc70ffffca836f654be469f5b3492b85096423e6d94ba648c3
+          - slug: azure-ai-video-indexer
+            hash: 5b5aa440d33decc1b5dc49af6cfed32b868fc9e495a937076f755eb714d145db
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
@@ -31,7 +29,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ${{ matrix.slug }}-fidelity-qa
-          run-id: 52923134787
+          run-id: 52923355657
           github-token: ${{ github.token }}
           path: staged
       - name: Publish reviewed exact SHA and validate public lossless bytes
