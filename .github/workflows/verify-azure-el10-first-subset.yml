@@ -1,4 +1,4 @@
-name: Verify Data Box production viewer
+name: Verify Bastion production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,10 +11,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-data-box
-            label: Azure Data Box
-            asset: azure-data-box
-            branch: Migration
+          - slug: azure-bastion
+            label: Azure Bastion
+            asset: azure-bastion
+            branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
       BRANCH: ${{ matrix.branch }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7af5f27809906816ad968f8aaa0cc1a4035a4edb
+          ref: 340633f22c91780accd19111570a6c2ab4fc6914
           sparse-checkout: |
             app/services
             app/azure-services
