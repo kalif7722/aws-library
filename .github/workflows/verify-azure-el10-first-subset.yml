@@ -1,4 +1,4 @@
-name: Verify Azure Enclave production viewer
+name: Verify Multicloud Interconnect production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-enclave
-            label: Azure Enclave
-            asset: azure-enclave
+          - slug: azure-multicloud-interconnect
+            label: Azure Multicloud Interconnect
+            asset: azure-multicloud-interconnect
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4b4467fe0fd4d225aa8a88a016bfe4c26bb8a34c
+          ref: 08e456a33f7642457a9d9236eb1c1bdad4839442
           sparse-checkout: |
             app/services
             app/azure-services
