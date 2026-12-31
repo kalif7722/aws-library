@@ -1,4 +1,4 @@
-name: Energy Data Services final icon geometry QA
+name: IoT Central original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-energy-data-services
-            renderer: microsoft-energy-data-services-render.mjs
-            hash: e81bf848ede940686c1ba52924c47632dc0b09a64d37bdcca64c63b70ca8a280
+          - slug: azure-iot-central
+            renderer: azure-iot-central-render.mjs
+            hash: 42889204401dd4ec5f8c097fa639a63c658af89684420d76d14d4c844bdae808
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/integration/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/internet-of-things/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-energy-data-services':[(15,337,869,581),(879,337,1586,581),(15,588,340,792),(662,93,949,328)]
+            'azure-iot-central':[(310,94,1089,395),(278,405,945,666),(954,405,1260,666),(12,818,512,895)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
