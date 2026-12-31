@@ -1,0 +1,54 @@
+name: Azure Foundry EL10 fidelity QA
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-foundry-qa.yml"]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq inkscape potrace webp fonts-liberation2 fonts-urw-base35 python3-pil
+      - name: Recover exact source, render internal vector master and lossless WebP
+        run: |
+          set -euo pipefail
+          mkdir -p qa icons
+          aws s3 cp "s3://$R2_BUCKET/azure/ai-machine-learning/microsoft-foundry.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "770b38de7308f048e1473bc6704e53685eedf2fdcfc5da5f702149143e8f58ee  source.webp" | sha256sum -c -
+          for n in microsoft-foundry azure-ai-search; do
+            aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          done
+          python3 -c 'from PIL import Image; Image.open("source.webp").convert("RGB").tobytes(); open("source.rgb","wb").write(Image.open("source.webp").convert("RGB").tobytes())'
+          node el10/azure-foundry-render.mjs source.rgb master.svg icons
+          inkscape master.svg --export-filename=output.png
+          cwebp -lossless -z 6 output.png -o qa/azure-microsoft-foundry-fidelity-v1.webp
+          sha256sum qa/*.webp
+          python3 - <<'PY'
+          from PIL import Image
+          import base64
+          from pathlib import Path
+          im=Image.open('qa/azure-microsoft-foundry-fidelity-v1.webp').convert('RGB')
+          assert im.size==(7680,4320)
+          source=Image.open('source.webp').convert('RGB')
+          im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
+          source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
+          for n,b in [('rag',(570,336,985,540)),('portal',(570,85,933,329)),('lower',(8,549,310,682)),('code',(992,336,1289,540))]:
+            im.crop(tuple(round(x*4.8) for x in b)).save('qa/'+n+'.png')
+          for n in ['fit','original']:
+            s=base64.b64encode(Path('qa/'+n+'.jpg').read_bytes()).decode()
+            for i in range(0,len(s),16000):print('AZ_'+n.upper()+'_CHUNK '+s[i:i+16000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: azure-foundry-fidelity-qa
+          path: qa/
