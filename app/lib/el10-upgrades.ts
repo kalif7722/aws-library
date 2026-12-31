@@ -350,6 +350,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/ai-machine-learning/foundry-control-plane.webp": "/azure/8k/foundry-control-plane-fidelity-v1.webp",
   "/azure/analytics/azure-analysis-services.webp": "/azure/8k/azure-analysis-services-fidelity-v1.webp",
   "/azure/analytics/azure-data-explorer.webp": "/azure/8k/azure-data-explorer-fidelity-v1.webp",
+  "/azure/analytics/azure-data-factory.webp": "/azure/8k/azure-data-factory-fidelity-v1.webp",
+  "/azure/analytics/azure-data-lake-storage.webp": "/azure/8k/azure-data-lake-storage-fidelity-v1.webp",
+  "/azure/analytics/azure-stream-analytics.webp": "/azure/8k/azure-stream-analytics-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
