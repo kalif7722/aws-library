@@ -1,4 +1,4 @@
-name: Verify GitHub Copilot production viewer
+name: Verify Hybrid Arc and IoT Edge production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: github-copilot
-            label: GitHub Copilot
-            asset: github-copilot
+          - slug: azure-arc
+            label: Azure Arc
+            asset: azure-arc
+          - slug: azure-iot-edge
+            label: Azure IoT Edge
+            asset: azure-iot-edge
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 038b08a8e6e2a6256376f12e4591b2a7a29b3890
+          ref: 9d2241bde6c878afd826da6b5d2dd3be3f5179da
           sparse-checkout: |
             app/services
             app/azure-services
@@ -60,7 +63,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'DevOps'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Hybrid + multicloud'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
