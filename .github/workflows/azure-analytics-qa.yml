@@ -1,4 +1,4 @@
-name: Azure Analytics three more render QA
+name: Azure Analytics HDInsight first and Data Lake final QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-synapse-analytics
-            renderer: azure-synapse-analytics-render.mjs
-            hash: 4cd621bae25ef17d57794021e97ac7a05a23ada66a14c2a7b5344f82710f0247
           - slug: data-lake-analytics
             renderer: data-lake-analytics-render.mjs
             hash: dc0961581fc17b1800ebc8826c7fed4d5e5565ddd3d61ddb633c9484cf8f21b8
-          - slug: azure-event-hubs
-            renderer: azure-event-hubs-render.mjs
-            hash: daa30e95a7bf091c594e09a4cdaf3d7ed5e3a1d3d60e0d6c34aa91cdde3641c5
+          - slug: azure-hdinsight
+            renderer: azure-hdinsight-render.mjs
+            hash: 9ebcac5fc65709b913fbda869f4d7ba23175d19219d959c1ec35481a9cb70554
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -60,6 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-hdinsight':[(603,129,778,337),(1252,476,1427,659),(579,718,754,866),(961,495,1136,637)],
             'azure-event-hubs':[(641,153,788,340),(753,420,928,585),(1107,649,1282,777),(1342,420,1517,582)],
             'data-lake-analytics':[(522,134,697,432),(261,474,436,672),(341,729,516,859),(853,124,1028,397)],
             'azure-data-catalog':[(778,131,953,328),(500,586,675,665),(1017,474,1192,655),(1142,131,1317,328)],
