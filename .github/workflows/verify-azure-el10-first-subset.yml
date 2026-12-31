@@ -1,4 +1,4 @@
-name: Verify Hybrid Arc and IoT Edge production viewers
+name: Verify Hybrid Sentinel and Defender production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-arc
-            label: Azure Arc
-            asset: azure-arc
-          - slug: azure-iot-edge
-            label: Azure IoT Edge
-            asset: azure-iot-edge
+          - slug: microsoft-sentinel
+            label: Microsoft Sentinel
+            asset: microsoft-sentinel
+          - slug: microsoft-defender-for-cloud
+            label: Microsoft Defender for Cloud
+            asset: microsoft-defender-for-cloud
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9d2241bde6c878afd826da6b5d2dd3be3f5179da
+          ref: 665635a9046c950f9c32e01b27e37d6c72914b90
           sparse-checkout: |
             app/services
             app/azure-services
