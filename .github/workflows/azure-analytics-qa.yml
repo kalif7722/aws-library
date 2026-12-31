@@ -1,4 +1,4 @@
-name: Fabric dense section typography and Chaos footer QA
+name: Microsoft Purview and Fabric color fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-chaos-studio
-            renderer: azure-chaos-studio-render.mjs
-            hash: 1cadd9af3af42d84ee9d7ba1c6f2f614f2be620cb064b38d578fcc07f4d07fcf
+          - slug: microsoft-purview
+            renderer: microsoft-purview-render.mjs
+            hash: 3760566b6a9fe7ce6ff98b8f1be98db51592ee7e753a434cae019c126bb4402e
           - slug: microsoft-fabric
             renderer: microsoft-fabric-render.mjs
             hash: e0045390c57dd3d2c89ce0f066c02604fef204f5dd69fd05c663f042d9af3638
@@ -57,6 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'microsoft-purview':[(626,128,801,357),(11,680,186,786),(1064,664,1239,784),(1163,431,1338,600)],
             'microsoft-fabric':[(515,146,690,336),(10,655,185,796),(511,652,686,790),(1198,446,1373,598)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
             'microsoft-graph-data-connect':[(514,128,689,380),(1317,454,1492,649),(626,713,801,861),(885,128,1060,374)],
