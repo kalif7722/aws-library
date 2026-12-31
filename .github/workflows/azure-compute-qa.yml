@@ -1,4 +1,4 @@
-name: Microsoft Sentinel refined fidelity QA
+name: Azure Local fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-sentinel
-            renderer: microsoft-sentinel-render.mjs
-            hash: ec010aaf1f7629fb8dca4ef422f22ab2f306a7704c492b98bdbde8d38db2c7c8
+          - slug: azure-local
+            renderer: azure-local-render.mjs
+            hash: 6acc0c57c411be52dfbeee25a1afe6d2a58af82ed44748ffa990385fa7c0a65f
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-sentinel':[(7,67,571,292),(847,67,1282,292),(585,688,1016,868),(1023,688,1593,868)]
+            'azure-local':[(6,97,644,298),(648,302,1276,496),(968,503,1594,714),(639,720,1594,872)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
