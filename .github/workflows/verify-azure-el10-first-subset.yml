@@ -1,4 +1,4 @@
-name: Verify Azure NFM production viewer
+name: Verify Azure Front Door production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-network-function-manager
-            label: Azure Network Function Manager
-            asset: azure-network-function-manager
+          - slug: azure-front-door
+            label: Azure Front Door
+            asset: azure-front-door
             branch: Networking
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: dea866524ab11c60aaf2ae93572836402a7ffc48
+          ref: a08b1a7d9291d0edb0a6c1a34f7e434e0f5ad977
           sparse-checkout: |
             app/services
             app/azure-services
