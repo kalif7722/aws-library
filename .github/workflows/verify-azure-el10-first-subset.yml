@@ -1,4 +1,4 @@
-name: Verify Azure DevTest Labs production viewer
+name: Verify Azure SDKs production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-devtest-labs
-            label: Azure DevTest Labs
-            asset: azure-devtest-labs
+          - slug: sdks
+            label: SDKs
+            asset: sdks
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 210e40b52ed0f5eb2b251f88c224e7b8e02e4f0d
+          ref: 3a44bda22eadd3c3f7857e89f7c153108fae6f16
           sparse-checkout: |
             app/services
             app/azure-services
