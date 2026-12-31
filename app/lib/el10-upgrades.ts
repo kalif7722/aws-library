@@ -332,6 +332,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/ai-machine-learning/azure-translator-in-foundry-tools.webp": "/azure/8k/azure-translator-in-foundry-tools-fidelity-v1.webp",
   "/azure/ai-machine-learning/azure-openai-in-foundry-models.webp": "/azure/8k/azure-openai-in-foundry-models-fidelity-v1.webp",
   "/azure/ai-machine-learning/content-safety-in-foundry-control-plane.webp": "/azure/8k/content-safety-in-foundry-control-plane-fidelity-v1.webp",
+  "/azure/ai-machine-learning/health-bot.webp": "/azure/8k/health-bot-fidelity-v1.webp",
+  "/azure/ai-machine-learning/azure-document-intelligence-in-foundry-tools.webp": "/azure/8k/azure-document-intelligence-in-foundry-tools-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
