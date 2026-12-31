@@ -1,4 +1,4 @@
-name: Publish Azure Local native 8K
+name: Publish Hybrid verified native 8K subset
 on:
   push:
     branches: [el10-release-verification]
@@ -12,9 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-local
-            hash: 85b50fcf717753c22aacc9171a29dbea3edf3c07e91ca4468fdaeecd195da979
-            run: 53012166220
+          - slug: azure-stack-hub
+            hash: 7d0705cac799e385a468fc50b04bc63cf755c08d4252446429fe57b7b6a0b902
+            run: 53014399004
+          - slug: azure-operator-service-manager
+            hash: 1d011472d9508242c8bccc6562c25866a2c711eb7e119129e4098aa2544e26f2
+            run: 53014399004
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:
