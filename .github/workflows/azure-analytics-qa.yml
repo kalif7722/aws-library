@@ -1,4 +1,4 @@
-name: Azure Fabric and corrected Chaos Studio QA
+name: Analytics source-color restoration and icon geometry QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-chaos-studio
-            renderer: azure-chaos-studio-render.mjs
-            hash: 1cadd9af3af42d84ee9d7ba1c6f2f614f2be620cb064b38d578fcc07f4d07fcf
-          - slug: microsoft-fabric
-            renderer: microsoft-fabric-render.mjs
-            hash: e0045390c57dd3d2c89ce0f066c02604fef204f5dd69fd05c663f042d9af3638
+          - slug: azure-hdinsight
+            renderer: azure-hdinsight-render.mjs
+            hash: 9ebcac5fc65709b913fbda869f4d7ba23175d19219d959c1ec35481a9cb70554
+          - slug: microsoft-graph-data-connect
+            renderer: microsoft-graph-data-connect-render.mjs
+            hash: 1c2cfaa04e8857d4b52ffe3e4befc8b8f0932abe1d7e066ed24bc5d2a4e48288
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,6 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-fabric':[(515,146,690,336),(10,655,185,796),(1034,743,1209,800),(1198,446,1373,598)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
             'microsoft-graph-data-connect':[(514,128,689,380),(1317,454,1492,649),(626,713,801,861),(885,128,1060,374)],
             'power-bi-embedded':[(514,131,689,353),(505,485,680,670),(1307,500,1482,628),(1363,304,1538,371)],
