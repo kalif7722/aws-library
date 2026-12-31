@@ -1,0 +1,80 @@
+name: Verify first Azure EL10 live subset
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/verify-azure-el10-first-subset.yml"]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8b607bd7c3bca27cdebcac42e6e5da5da590b23e
+          sparse-checkout: |
+            app/services
+            app/azure-services
+            app/gcp-services
+            app/lib/el10-upgrades.ts
+            tests/aws-el10-deep-zoom.test.mjs
+            package.json
+            package-lock.json
+      - name: Run source mapping and shared viewer tests
+        run: node --test tests/aws-el10-deep-zoom.test.mjs
+      - name: Verify exact published URL and native viewer zoom
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/azure-el10-verify
+          cd /tmp/azure-el10-verify
+          npm install playwright
+          npx playwright install --with-deps chromium
+          cat > verify.cjs <<'JS'
+          const assert = require('node:assert/strict');
+          const {chromium} = require('playwright');
+          const items=[['microsoft-foundry','Microsoft Foundry'],['azure-ai-bot-service','Azure AI Bot Service'],['azure-ai-search','Azure AI Search']];
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              for(const [slug,label] of items){
+                const page=await browser.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:1});
+                page.setDefaultTimeout(20000);
+                const frame=page.locator('.aws-deepzoom-frame').first(),host=frame.locator('.aws-deepzoom-host'),nav=host.locator('.navigator').first(),meta=frame.locator('.aws-deepzoom-meta');
+                const show=frame.getByRole('button',{name:'Show minimap',exact:true}),hide=frame.getByRole('button',{name:'Hide minimap',exact:true});
+                let seen=[];
+                page.on('response',res=>{if(res.status()===200&&res.url().includes('/azure/8k/'))seen.push(res.url())});
+                for(let attempt=0;attempt<20;attempt++){
+                  try{
+                    seen=[];
+                    await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
+                    await page.locator('button[aria-current="page"]').filter({hasText:label}).waitFor({timeout:20000});
+                    await show.waitFor({timeout:15000});
+                    await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
+                    await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),slug,{timeout:15000});
+                    assert.ok(seen.some(u=>u.includes('/azure/8k/'+slug+'-fidelity-v1.webp')),seen.join(','));
+                    break;
+                  }catch(e){console.log('DEPLOY_RETRY',slug,attempt,String(e));if(attempt===19)throw e;await page.waitForTimeout(25000);}
+                }
+                let css=()=>nav.evaluate(el=>({visibility:getComputedStyle(el).visibility,opacity:getComputedStyle(el).opacity,pointerEvents:getComputedStyle(el).pointerEvents}));
+                assert.equal(await host.getAttribute('data-navigator-visible'),'false');
+                assert.deepEqual(await css(),{visibility:'hidden',opacity:'0',pointerEvents:'none'});
+                await frame.getByRole('button',{name:'1:1',exact:true}).click();
+                await meta.getByText('100%',{exact:true}).waitFor();
+                await show.click();await nav.waitFor({state:'visible'});assert.equal(await host.getAttribute('data-navigator-visible'),'true');
+                await meta.getByText('100%',{exact:true}).waitFor();
+                await hide.click();assert.deepEqual(await css(),{visibility:'hidden',opacity:'0',pointerEvents:'none'});
+                await meta.getByText('100%',{exact:true}).waitFor();
+                console.log('AZURE_LIVE_VERIFIED '+slug+' exact 8K public source; 7680x4320; 100%; optional minimap');
+                await frame.screenshot({path:process.env.GITHUB_WORKSPACE+'/'+slug+'-native.jpg',type:'jpeg'});
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: azure-first-live-verification
+          path: '*-native.jpg'
