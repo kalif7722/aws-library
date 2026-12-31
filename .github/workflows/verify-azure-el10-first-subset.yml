@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 855fe83b8ee30c81d0ad7870d769284c10c38890
+          ref: cefb6040fce75a6371a791ce34f004fde93bf1a3
           sparse-checkout: |
             app/services
             app/azure-services
@@ -33,7 +33,7 @@ jobs:
           cat > verify.cjs <<'JS'
           const assert = require('node:assert/strict');
           const {chromium} = require('playwright');
-          const items=[['azure-translator-in-foundry-tools','Azure Translator in Foundry Tools'],['azure-openai-in-foundry-models','Azure OpenAI in Foundry Models']];
+          const items=[['content-safety-in-foundry-control-plane','Content Safety in Foundry Control Plane']];
           (async () => {
             const browser = await chromium.launch({headless:true});
             try {
