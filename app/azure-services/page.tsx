@@ -67,7 +67,10 @@ export default function AzureServicesPage() {
     if (!requested) return;
     setSelectedSlug(requested.slug);
     const requestedBranch = azureBranches.findIndex((item) => item.services.some((service) => service.slug === requested.slug));
-    if (requestedBranch >= 0) setSelectedBranchIndex(requestedBranch);
+    if (requestedBranch >= 0) {
+      setSelectedBranchIndex(requestedBranch);
+      setOpenedBranches((current) => current.includes(requestedBranch) ? current : [...current, requestedBranch]);
+    }
   }, [searchParams]);
 
   useEffect(() => {

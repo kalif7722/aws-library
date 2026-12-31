@@ -103,3 +103,7 @@ test('Azure Analytics reviewed assets have exclusive 8K mappings', () => {
     assert.equal(map['/azure/analytics/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
   }
 });
+
+test('Azure service deep links open the selected branch for review', () => {
+  assert.match(azure, /setOpenedBranches\(\(current\) => current\.includes\(requestedBranch\) \? current : \[\.\.\.current, requestedBranch\]\)/);
+});
