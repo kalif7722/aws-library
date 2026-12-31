@@ -1,4 +1,4 @@
-name: Verify live Azure Virtual Desktop 8K
+name: Verify live Azure Virtual Desktop cross-listed 8K
 on:
   push:
     branches: [el10-release-verification]
@@ -59,7 +59,7 @@ jobs:
                   try{
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
-                    const selected=page.locator('button[aria-current="page"]').filter({hasText:label});
+                    const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
                     const branch=page.locator('.azure-branch-trigger').filter({hasText:'Compute'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
