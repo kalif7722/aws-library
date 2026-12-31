@@ -1,4 +1,4 @@
-name: Entra External final arrow QA
+name: API Management native fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-entra-external-id
-            renderer: microsoft-entra-external-id-render.mjs
-            hash: 17959b508b2aee8733253da6ed06bbaecf27e8448cf56d744e251d2a8efeeef5
+          - slug: api-management
+            renderer: api-management-render.mjs
+            hash: bf31b8b529d2ea596b794ca0aea3dca9808ec682aabfc30c72026f18e093b9ee
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,12 +33,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/identity/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/integration/$SLUG.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
           done
-          for n in azure-app-service azure-sql-database azure-cosmos-db azure-storage-account azure-container-registry; do
+          for n in azure-app-service azure-sql-database azure-cosmos-db azure-storage-account azure-container-registry azure-kubernetes-service azure-functions; do
             if aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors 2>/dev/null; then echo "OFFICIAL_ICON $n"; else echo "SOURCE_REDRAW $n"; fi
           done
           python3 -c 'from PIL import Image; Image.open("source.webp").convert("RGB").tobytes(); open("source.rgb","wb").write(Image.open("source.webp").convert("RGB").resize((3840,2160)).tobytes())'
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'microsoft-entra-external-id':[(644,322,955,542),(1282,322,1592,542),(953,549,1274,753),(1282,549,1592,753)]
+            'api-management':[(336,65,646,282),(654,290,951,509),(959,517,1268,727),(1277,734,1593,881)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
