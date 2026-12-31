@@ -297,7 +297,7 @@ function flPanel(x,y,w,h,n,t,sub){sec=n;sectionHeader=true;rect(x,y,w,h,'#fcfeff
 function flT(x,y,w,t,s=12.5,b=400,c=flD){tx(x,y,w,t,s,c,b)}
 function flC(x,y,w,t,s=12.5,b=700,c=flD){ct(x,y,w,t,s,c,b)}
 function flI(x,y,w,h,k,c=flB){out.push('<g transform="translate('+x+' '+y+') scale('+w/40+' '+h/40+')">');
-if(k==='fleet'){[[11,2],[21,2],[5,14],[15,14],[25,14],[11,26],[21,26]].forEach(([a,b])=>{path('M'+a+' '+b+'l5-2 5 2v11l-5 2-5-2Z','none',0,c);path('M'+(a+5)+' '+(b-2)+'l5 2v11l-5 2Z','none',0,c===flP?'#5621a7':c);path('M'+a+' '+b+'v11l5 2 5-2M'+(a+5)+' '+(b-2)+'v15',W,.6)})}
+if(k==='fleet'){[[10,3],[22,3],[4,16],[16,16],[28,16],[10,29],[22,29]].forEach(([a,b])=>{path('M'+a+' '+b+'l5-2 5 2v9l-5 2-5-2Z','none',0,c);path('M'+(a+5)+' '+(b-2)+'l5 2v9l-5 2Z','none',0,c===flP?'#5621a7':c);path('M'+a+' '+b+'v9l5 2 5-2M'+(a+5)+' '+(b-2)+'v13',W,.7)})}
 else if(k==='money'){circle(20,20,18,'#39b53e');out.push('<text x="20" y="30" text-anchor="middle" font-family="Liberation Sans" font-size="29" font-weight="700" fill="white">$</text>')}
 else if(k==='shield'){path('M20 1Q10 7 2 6v16Q4 34 20 39Q36 34 38 22V6Q30 7 20 1Z','none',0,'#12a330');path('M20 1Q10 7 2 6v16Q4 34 20 39Z','none',0,'#36ba48');rect(13,18,14,14,W,3);path('M15 18v-6q0-6 5-6t5 6v6',W,2.6);circle(20,24,2,'#149634')}
 else if(k==='checkbox'){rect(5,1,30,38,c,3);path('M10 12l4 4 7-9M10 26l4 4 7-9M24 14h7m-7 14h7',W,2)}
