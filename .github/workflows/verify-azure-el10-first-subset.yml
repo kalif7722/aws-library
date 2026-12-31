@@ -1,4 +1,4 @@
-name: Verify ARM Templates production viewer
+name: Verify Site Recovery production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-resource-manager-templates
-            label: Azure Resource Manager templates
-            asset: azure-resource-manager-templates
+          - slug: azure-site-recovery
+            label: Azure Site Recovery
+            asset: azure-site-recovery
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: aae0413f4fc355719a58eb4dd34ae6722a1d6bd7
+          ref: 5bf49aa49bba41c2ffdf6f42d29755ef70590659
           sparse-checkout: |
             app/services
             app/azure-services
