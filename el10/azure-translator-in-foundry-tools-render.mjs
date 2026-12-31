@@ -77,7 +77,7 @@ function miniFoundry(x,y,w,h){out.push('<g transform="translate('+x+' '+y+') sca
 const TR='#086dd4',TD='#0a1b3d';
 function tsec(x,y,w,h,n,title){sec=n;sectionHeader=true;rect(x,y,w,h,'#fcfdff',7,'#d5ebf5',.8);circle(x+26,y+22,15,TR);ct(x+17,y+29,18,String(n),21,W);tx(x+53,y+28,w-60,title,18,TD,700);sectionHeader=false}
 function trText(x,y,w,a,s=13,b=400){tx(x,y,w,a,s,TD,b)}
-function lines(x,y,w,rows,s=12.4){for(const [yy,box,title,desc] of rows){if(box)sym(box,TR);trText(x,yy,w,title,s,700);if(desc)trText(x,yy+s*1.18,w,desc,s,400)}}
+function lines(x,w,rows,s=12.4){for(const [yy,box,title,desc] of rows){if(box)sym(box,TR);trText(x,yy,w,title,s,700);if(desc)trText(x,yy+s*1.18*(Array.isArray(title)?title.length:1),w,desc,s,400)}}
 function twocol(x,y,w,h){rect(x,y,w,h,'#e5f3fb',5)}
 function tmark(x,y,w,h,c=TR){out.push('<g transform="translate('+x+' '+y+') scale('+w/78+' '+h/70+')">');rect(1,1,40,39,'#0d9fdd',5);path('M9 14h23m-12-8v8M13 15q4 13 18 17m-4-17Q21 28 10 33',W,3.6);rect(32,30,44,38,'#0862b3',5);path('M42 59l11-20 11 20m-18-7h15',W,4);path('M47 8q19 2 24 14m-6-4 6 5 2-8M26 61Q8 57 7 45m-3 6 3-7 6 5','#5d93bc',3.1);out.push('</g>')}
 function translateSymbol(x,y,w,h,c=TR){out.push('<g transform="translate('+x+' '+y+') scale('+w/40+' '+h/40+')">');path('M3 10h17m-8-6v6M6 13q4 11 14 12m-4-12Q11 21 4 25',c,2.6);path('M23 34l7-16 7 16m-11-5h8',c,2.8);path('M22 4h13v11m-5-5 5 5 5-5M18 36H4V26',c,1.8);out.push('</g>')}
