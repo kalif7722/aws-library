@@ -1,4 +1,4 @@
-name: Verify first Management and Governance production viewers
+name: Verify second Management and Governance production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,15 +11,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: automation
-            label: Automation
-            asset: automation
-          - slug: azure-advisor
-            label: Azure Advisor
-            asset: azure-advisor
-          - slug: defender-external-attack-surface-management
-            label: Defender External Attack Surface Management
-            asset: defender-external-attack-surface-management
+          - slug: azure-copilot
+            label: Azure Copilot
+            asset: azure-copilot
+          - slug: azure-backup
+            label: Azure Backup
+            asset: azure-backup
+          - slug: azure-blueprints
+            label: Azure Blueprints
+            asset: azure-blueprints
+          - slug: azure-lighthouse
+            label: Azure Lighthouse
+            asset: azure-lighthouse
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -29,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 4a82641dad31c3f9d2be20cdb63729f030faf826
+          ref: 3754c76e162e5f0a9a8a367791f98795c8d6740e
           sparse-checkout: |
             app/services
             app/azure-services
