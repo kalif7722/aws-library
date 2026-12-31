@@ -609,3 +609,8 @@ test('Cloud Shell uses exclusive verified 8K mapping', () => {
 test('Microsoft Cost Management uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/management-and-governance/microsoft-cost-management.webp'], '/azure/8k/microsoft-cost-management-fidelity-v1.webp');
 });
+
+
+test('Azure Network Watcher uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-network-watcher.webp'], '/azure/8k/azure-network-watcher-fidelity-v1.webp');
+});
