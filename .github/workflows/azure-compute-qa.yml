@@ -1,4 +1,4 @@
-name: Azure Kubernetes Service corrective native 8K QA
+name: Azure Functions native 8K fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-kubernetes-service
-            renderer: azure-kubernetes-service-render.mjs
-            hash: 7dc0eddcd1ec82fba328c8e1e6522e54258cbce872d72ab5ec50fa704f4c2afc
+          - slug: azure-functions
+            renderer: azure-functions-render.mjs
+            hash: 219105fea7a31ff469d003cc1875987648939c7c35139f2fd0373ced92a27880
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-kubernetes-service':[(372,80,796,309),(4,314,403,529),(802,314,1212,529),(1111,717,1592,880)],
+            'azure-functions':[(804,99,1116,332),(567,339,899,573),(1243,339,1594,573),(839,762,1594,877)],
             'azure-compute-fleet':[(597,228,772,371),(11,731,186,866),(687,733,862,862),(1259,483,1434,670)],
             'azure-app-service':[(512,129,687,392),(11,722,186,856),(321,701,496,824),(1103,132,1278,321)],
             'azure-chaos-studio':[(522,129,697,338),(13,685,188,791),(1010,671,1185,792),(481,455,656,595)],
