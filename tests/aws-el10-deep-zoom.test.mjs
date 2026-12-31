@@ -534,3 +534,18 @@ test('Azure Maps uses exclusive verified 8K mapping', () => {
 test('Azure Sphere uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/internet-of-things/azure-sphere.webp'], '/azure/8k/azure-sphere-fidelity-v1.webp');
 });
+
+
+test('Automation uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/automation.webp'], '/azure/8k/automation-fidelity-v1.webp');
+});
+
+
+test('Azure Advisor uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/azure-advisor.webp'], '/azure/8k/azure-advisor-fidelity-v1.webp');
+});
+
+
+test('Defender External Attack Surface Management uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/management-and-governance/defender-external-attack-surface-management.webp'], '/azure/8k/defender-external-attack-surface-management-fidelity-v1.webp');
+});
