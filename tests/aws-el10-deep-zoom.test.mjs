@@ -148,3 +148,6 @@ test('Windows Server on Azure uses the reviewed exclusive 8K path', () => { asse
 
 
 test('Azure Dedicated Host uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-dedicated-host.webp'], '/azure/8k/azure-dedicated-host-fidelity-v1.webp'); });
+
+
+test('Azure VM Image Builder uses the reviewed exclusive 8K path', () => { assert.equal(map['/azure/compute/azure-vm-image-builder.webp'], '/azure/8k/azure-vm-image-builder-fidelity-v1.webp'); });
