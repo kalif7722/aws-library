@@ -1,4 +1,4 @@
-name: Azure Analytics Data Share final and Synapse first QA
+name: Azure Data Catalog first native QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-data-share
-            renderer: azure-data-share-render.mjs
-            hash: 8b72a8d54bb4e6ff22fc69a284368649fdddad5fd299345a6341f70ca8d4eb99
-          - slug: azure-synapse-analytics
-            renderer: azure-synapse-analytics-render.mjs
-            hash: 4cd621bae25ef17d57794021e97ac7a05a23ada66a14c2a7b5344f82710f0247
+          - slug: azure-data-catalog
+            renderer: azure-data-catalog-render.mjs
+            hash: fc951f92f209c1cfe0800a3c0f6e8a1cee4f37f934384f98efc00cc4bae66b0a
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,6 +54,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
+            'azure-data-catalog':[(778,131,953,328),(500,586,675,665),(1017,474,1192,655),(1142,131,1317,328)],
             'azure-synapse-analytics':[(595,143,770,363),(909,622,1084,762),(336,793,511,882),(998,129,1173,341)],
             'azure-data-lake-storage':[(522,153,697,331),(405,650,580,757),(10,800,185,878),(575,416,750,564)],
             'azure-data-share':[(592,129,767,343),(935,616,1110,732),(321,777,496,868),(987,128,1162,335)],
