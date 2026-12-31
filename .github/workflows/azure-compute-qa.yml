@@ -1,4 +1,4 @@
-name: Azure Artifacts icon fidelity recheck
+name: Azure Boards icon and chart fidelity recheck
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-artifacts
-            renderer: azure-artifacts-render.mjs
-            hash: a5d463eaefc6c2bc75eb7023b0f53b18f414dfd37a63ec6253a772683c18c85a
+          - slug: azure-boards
+            renderer: azure-boards-render.mjs
+            hash: cdcbf999cd8d7a3bc5dfb59dd031fbc4350d12f891426ccd459b56455a09c074
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-artifacts':[(4,89,270,377),(792,89,1059,377),(4,625,796,864),(1332,625,1595,864)]
+            'azure-boards':[(4,426,270,675),(794,110,1065,421),(275,426,546,675),(1046,679,1306,868)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
