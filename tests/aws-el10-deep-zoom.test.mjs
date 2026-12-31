@@ -169,3 +169,8 @@ test('Azure Container Apps uses exclusive verified 8K mapping', () => {
 test('Azure Container Instances uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/compute/azure-container-instances.webp'], '/azure/8k/azure-container-instances-fidelity-v1.webp');
 });
+
+
+test('Nutanix Cloud Clusters uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/compute/nutanix-cloud-clusters.webp'], '/azure/8k/nutanix-cloud-clusters-fidelity-v1.webp');
+});
