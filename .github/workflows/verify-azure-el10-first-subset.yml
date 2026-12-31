@@ -1,4 +1,4 @@
-name: Verify App Configuration production viewer
+name: Verify Defender EASM production viewer
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-app-configuration
-            label: Azure App Configuration
-            asset: azure-app-configuration
+          - slug: microsoft-defender-external-attack-surface-management
+            label: Microsoft Defender External Attack Surface Management
+            asset: microsoft-defender-external-attack-surface-management
             branch: Security
     env:
       SLUG: ${{ matrix.slug }}
@@ -25,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 7e503f5551af1a515f21ee0ba824340f767fe6c5
+          ref: 4257abe1f48ce060a26b9659a3f35db4f80508a7
           sparse-checkout: |
             app/services
             app/azure-services
