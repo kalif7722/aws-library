@@ -1,4 +1,4 @@
-name: Azure Test Plans chart fidelity QA
+name: GitHub Advanced Security for Azure DevOps fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-test-plans
-            renderer: azure-test-plans-render.mjs
-            hash: 6f9e8a32482ad17f54cf4342420b957c854a04dcb3141b064dbda680ff869961
+          - slug: github-advanced-security-for-azure-devops
+            renderer: github-advanced-security-for-azure-devops-render.mjs
+            hash: 8e71c78b79d4def463c29ea4add147b35b7aad77e87e568f836ad574314f7299
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-test-plans':[(750,95,1070,395),(0,405,295,690),(1328,405,1595,690),(1327,695,1595,871)]
+            'github-advanced-security-for-azure-devops':[(795,89,1065,373),(4,379,293,672),(1307,379,1595,672),(1023,680,1595,877)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
