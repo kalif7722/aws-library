@@ -1,4 +1,4 @@
-name: Azure Maps layout correction QA
+name: Notification Hubs original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-maps
-            renderer: azure-maps-render.mjs
-            hash: 9d66082f93f34e9213fcda77eb0eb7d32a13df1ef33044c08a48ff42eca0dc5a
+          - slug: notification-hubs
+            renderer: notification-hubs-render.mjs
+            hash: 3ae29afe492acbb1293c425f0a5feb4df7eed4894c5d843f3810833a7a701a1f
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-maps':[(273,90,800,334),(5,345,527,582),(542,591,1330,778),(5,784,1483,892)]
+            'notification-hubs':[(8,91,640,295),(962,91,1594,295),(326,300,956,510),(962,515,1594,703)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):

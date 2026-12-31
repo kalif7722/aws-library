@@ -1,4 +1,4 @@
-name: Verify Energy Data Services production viewer
+name: Verify IoT production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: microsoft-energy-data-services
-            label: Microsoft Energy Data Services
-            asset: microsoft-energy-data-services
+          - slug: azure-digital-twins
+            label: Azure Digital Twins
+            asset: azure-digital-twins
+          - slug: azure-iot-hub
+            label: Azure IoT Hub
+            asset: azure-iot-hub
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -23,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 9c3c3c65a1838e6bd12957090a33bf7443cf7c3c
+          ref: 359295406ce21abbb980d123e21989c893c89b81
           sparse-checkout: |
             app/services
             app/azure-services
@@ -60,7 +63,7 @@ jobs:
                     seen=[];
                     await page.goto('https://aws-library.kalifs.workers.dev/azure-services?service='+slug+'&verify='+Date.now(),{waitUntil:'domcontentloaded',timeout:45000});
                     const selected=page.locator('button[aria-current="page"]').filter({hasText:label}).first();
-                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Integration'}).first();
+                    const branch=page.locator('.azure-branch-trigger').filter({hasText:'Internet of things'}).first();
                     await branch.waitFor({timeout:20000});
                     const target=page.locator('.azure-inline-services button').filter({has:page.locator('strong',{hasText:label})}).first();
                     for(let tries=0;tries<5 && !(await target.isVisible());tries++){if(await branch.getAttribute('aria-expanded')==='false') await branch.click(); await page.waitForTimeout(1000);}
