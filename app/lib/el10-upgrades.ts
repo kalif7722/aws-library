@@ -396,6 +396,7 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/containers/azure-kubernetes-fleet-manager.webp": "/azure/8k/azure-kubernetes-fleet-manager-fidelity-v1.webp",
   "/azure/databases/azure-cosmos-db.webp": "/azure/8k/azure-cosmos-db-fidelity-v1.webp",
   "/azure/databases/azure-database-for-postgresql.webp": "/azure/8k/azure-database-for-postgresql-fidelity-v1.webp",
+  "/azure/databases/azure-database-for-mysql.webp": "/azure/8k/azure-database-for-mysql-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.

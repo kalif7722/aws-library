@@ -214,3 +214,8 @@ test('Azure Cosmos DB uses exclusive verified 8K mapping', () => {
 test('Azure Database for PostgreSQL uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/databases/azure-database-for-postgresql.webp'], '/azure/8k/azure-database-for-postgresql-fidelity-v1.webp');
 });
+
+
+test('Azure Database for MySQL uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/databases/azure-database-for-mysql.webp'], '/azure/8k/azure-database-for-mysql-fidelity-v1.webp');
+});
