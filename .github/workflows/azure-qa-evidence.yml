@@ -1,0 +1,43 @@
+name: Re-emit Visual Studio Code compact QA evidence
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-qa-evidence.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52994322487
+          name: visual-studio-code-fidelity-qa
+          path: qa
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil
+          sha256sum qa/*.webp
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import base64
+          for n in ('fit','native0','native1','native2','native3'):
+            p=Path('qa/'+n+'.jpg')
+            im=Image.open(p)
+            if n!='fit':
+              w,h=im.size
+              # Preserve native pixel scale of two matching subcrops.
+              half=h//2
+              cw=min(w,1800)
+              ch=min(half,1000)
+              x=max(0,(w-cw)//2)
+              y=max(0,(half-ch)//2)
+              pair=Image.new('RGB',(cw,ch*2),'white')
+              pair.paste(im.crop((x,y,x+cw,y+ch)),(0,0))
+              pair.paste(im.crop((x,y+half,x+cw,y+half+ch)),(0,ch))
+              pair.save(p,quality=86)
+            s=base64.b64encode(p.read_bytes()).decode()
+            for i in range(0,len(s),16000): print('AZ_'+n.upper()+'_CHUNK '+s[i:i+16000])
+          PY
