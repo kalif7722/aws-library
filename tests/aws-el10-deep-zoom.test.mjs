@@ -107,3 +107,10 @@ test('Azure Analytics reviewed assets have exclusive 8K mappings', () => {
 test('Azure service deep links open the selected branch for review', () => {
   assert.match(azure, /setOpenedBranches\(\(current\) => current\.includes\(requestedBranch\) \? current : \[\.\.\.current, requestedBranch\]\)/);
 });
+
+
+test('Azure Compute reviewed first assets have exclusive 8K mappings', () => {
+  for (const slug of ["azure-app-service","azure-compute-fleet","azure-spot-virtual-machines"]) {
+    assert.equal(map['/azure/compute/' + slug + '.webp'], '/azure/8k/' + slug + '-fidelity-v1.webp');
+  }
+});

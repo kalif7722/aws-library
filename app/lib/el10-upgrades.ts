@@ -365,6 +365,9 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/analytics/microsoft-fabric.webp": "/azure/8k/microsoft-fabric-fidelity-v1.webp",
   "/azure/analytics/microsoft-purview.webp": "/azure/8k/microsoft-purview-fidelity-v1.webp",
   "/azure/analytics/power-bi.webp": "/azure/8k/power-bi-fidelity-v1.webp",
+  "/azure/compute/azure-app-service.webp": "/azure/8k/azure-app-service-fidelity-v1.webp",
+  "/azure/compute/azure-compute-fleet.webp": "/azure/8k/azure-compute-fleet-fidelity-v1.webp",
+  "/azure/compute/azure-spot-virtual-machines.webp": "/azure/8k/azure-spot-virtual-machines-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
