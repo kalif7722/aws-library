@@ -1,4 +1,4 @@
-name: Verify Stack Hub and Operator Service Manager production viewers
+name: Verify remaining Hybrid production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,12 +11,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-stack-hub
-            label: Azure Stack Hub
-            asset: azure-stack-hub
-          - slug: azure-operator-service-manager
-            label: Azure Operator Service Manager
-            asset: azure-operator-service-manager
+          - slug: azure-stack-edge
+            label: Azure Stack Edge
+            asset: azure-stack-edge
+          - slug: azure-operator-nexus
+            label: Azure Operator Nexus
+            asset: azure-operator-nexus
+          - slug: azure-storage-mover
+            label: Azure Storage Mover
+            asset: azure-storage-mover
     env:
       SLUG: ${{ matrix.slug }}
       LABEL: ${{ matrix.label }}
@@ -26,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 5c4adbf0f18fb8229e99f5595de50fe5a5128b44
+          ref: 275eb9b07e571923c8e8dcb992b363244b49977e
           sparse-checkout: |
             app/services
             app/azure-services
