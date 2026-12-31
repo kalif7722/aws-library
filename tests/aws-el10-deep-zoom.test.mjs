@@ -334,3 +334,8 @@ test('Artifact Signing uses exclusive verified 8K mapping', () => {
 test('Azure Boards uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/devops/azure-boards.webp'], '/azure/8k/azure-boards-fidelity-v1.webp');
 });
+
+
+test('Azure Artifacts uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/devops/azure-artifacts.webp'], '/azure/8k/azure-artifacts-fidelity-v1.webp');
+});
