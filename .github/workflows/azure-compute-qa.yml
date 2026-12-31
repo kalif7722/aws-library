@@ -1,4 +1,4 @@
-name: App Configuration precise App Service icon QA
+name: Cloud HSM original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-app-configuration
-            renderer: azure-app-configuration-render.mjs
-            hash: 2a1e80d491190861778ef182caf3cc7a84ebfed1b05a42b9f0b94cb7ec6d56a6
+          - slug: azure-cloud-hsm
+            renderer: azure-cloud-hsm-render.mjs
+            hash: 290b50fc15caf2b5d4d505042fb499e79ae178b7d3ac80b0d45df3a8cb268ff9
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/security/azure-app-configuration.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/security/azure-cloud-hsm.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-app-configuration':[(11,583,400,739),(741,583,1100,739)]
+            'azure-cloud-hsm':[(17,523,449,648),(624,515,1030,655)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
@@ -66,7 +66,7 @@ jobs:
             pair=Image.new('RGB',(crop.width,crop.height*2),'white')
             pair.paste(org,(0,0));pair.paste(crop,(0,crop.height))
             n='native'+str(i)
-            pair.save('qa/'+n+'.jpg',quality=80)
+            pair.save('qa/'+n+'.jpg',quality=76)
             names.append(n)
           for n in names:
             s=base64.b64encode(Path('qa/'+n+'.jpg').read_bytes()).decode()
