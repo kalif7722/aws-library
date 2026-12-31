@@ -1,0 +1,89 @@
+name: Azure Databases original source inspection
+on:
+  push:
+    branches: [el10-release-verification]
+    paths: [".github/workflows/azure-databases-source.yml"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: azure-cosmos-db
+            source: azure/databases/azure-cosmos-db.webp
+            hash: b4ddc8e614261f0e6a35817a16a69b1ec721b551962ed50ef643ddbde67d0a3c
+          - slug: azure-database-for-postgresql
+            source: azure/databases/azure-database-for-postgresql.webp
+            hash: ba78c58c55f9086865af1263e1b307fd6981d2c3e8fee14d4235dc190f93a6a1
+          - slug: azure-database-for-mysql
+            source: azure/databases/azure-database-for-mysql.webp
+            hash: 4712cd22928317710d81dca9b148a8abe33de6dbafbafb483d2428938100fb05
+          - slug: azure-sql-database
+            source: azure/databases/azure-sql-database.webp
+            hash: 53b4a6a8bea69b997be795e56ff49843c9f9d58072cf98ef352986cb9f334cd1
+          - slug: azure-sql-managed-instance
+            source: azure/databases/azure-sql-managed-instance.webp
+            hash: df1e64d4a123cd98d548df80fa374980110f7bef96312fd4f0173da46c8fbc86
+          - slug: azure-cache-for-redis
+            source: azure/databases/azure-cache-for-redis.webp
+            hash: 10cac390942292c59f14d9fd6cc479ec891f9d44940f7a9bf69967e53e21e081
+          - slug: azure-managed-redis
+            source: azure/databases/azure-managed-redis.webp
+            hash: e7d59184f53a1e31ce51e970249953bad69644765e72e0b3457632254e620732
+          - slug: azure-database-for-mariadb
+            source: azure/databases/azure-database-for-mariadb.webp
+            hash: 548291259f633d6b0b628b33a069e2594f0b8b00690cb1fa970e5d950f620a89
+          - slug: azure-database-migration-service
+            source: azure/databases/azure-database-migration-service.webp
+            hash: 2e60fbd8ca9390e5e0016edd3b45f41621c0b57a13034172d0fd8e6d25043f99
+          - slug: azure-database-for-postgresql-flexible-server
+            source: azure/databases/azure-database-for-postgresql-flexible-server.webp
+            hash: c37b2112e8651e38e81128acb3ba7c66d811fb296dde0c163d3d55d1c5fbe7ad
+          - slug: azure-database-for-mysql-flexible-server
+            source: azure/databases/azure-database-for-mysql-flexible-server.webp
+            hash: 7cc893f815c2c436c383bb517f005f3e9075fc44937bcec5cd50354069251587
+          - slug: azure-table-storage
+            source: azure/databases/azure-table-storage.webp
+            hash: a6b1c0ab828f9f18d8f5e5450e41286c17a63149126eff90548e25020311575c
+          - slug: azure-confidential-ledger
+            source: azure/databases/azure-confidential-ledger.webp
+            hash: 4474725a3ab3899121666601922548a94b979c1c9e91eca6e849fc47bc5345b7
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SLUG: ${{ matrix.slug }}
+      SOURCE: ${{ matrix.source }}
+      ORIGINAL_SHA: ${{ matrix.hash }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      AWS_EC2_METADATA_DISABLED: "true"
+      R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+    steps:
+      - run: sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 update -qq && sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=25 install -y -qq python3-pil tesseract-ocr
+      - name: Recover exact original and inspect
+        run: |
+          set -euo pipefail
+          aws s3 cp "s3://$R2_BUCKET/$SOURCE" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import base64
+          from pathlib import Path
+          im=Image.open('source.webp').convert('RGB')
+          print('SOURCE_DIMENSIONS', im.size)
+          im.resize((1600,900),Image.Resampling.LANCZOS).save('source.jpg',quality=90)
+          s=base64.b64encode(Path('source.jpg').read_bytes()).decode()
+          for i in range(0,len(s),16000):print('AZ_SOURCE_CHUNK '+s[i:i+16000])
+          im.save('source.png')
+          PY
+          tesseract source.png stdout --psm 11 tsv > ocr.tsv
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          s=base64.b64encode(Path('ocr.tsv').read_bytes()).decode()
+          for i in range(0,len(s),16000):print('AZ_OCR_CHUNK '+s[i:i+16000])
+          PY
