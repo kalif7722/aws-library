@@ -1,4 +1,4 @@
-name: Azure Blueprints original fidelity QA
+name: Azure Lighthouse original fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-blueprints
-            renderer: azure-blueprints-render.mjs
-            hash: fb59cbbc76a378433158ed6fbe54de89a7236ce1668740177af7c38ffa50bcd5
+          - slug: azure-lighthouse
+            renderer: azure-lighthouse-render.mjs
+            hash: d566f44b637a812f8fffe9efb5dfc41ca1e3e7615f3c66f01e99dc1af3b260fe
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=87)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=87)
           boxes={
-            'azure-blueprints':[(10,94,655,294),(604,305,1265,495),(300,505,945,699),(10,709,623,890)]
+            'azure-lighthouse':[(10,95,602,282),(610,95,1256,282),(610,486,1316,683),(888,694,1592,864)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
