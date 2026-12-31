@@ -1,4 +1,4 @@
-name: Azure Lab Services original fidelity QA
+name: Azure Storage Explorer diagram fidelity QA 3
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-lab-services
-            renderer: azure-lab-services-render.mjs
-            hash: 04aef4b95f9d2a4ad6f40f07eb3f2280eb3f2552c2e76c7b9baa37ca6abe524d
+          - slug: storage-explorer
+            renderer: storage-explorer-render.mjs
+            hash: eb8aad8bff8fe96db39377deff168032eefb5b3a0c04b30c75beffeae67b36ca
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/virtual-desktop-infrastructure/azure-lab-services.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/storage/storage-explorer.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-lab-services':[(1288,497,1595,670),(5,680,374,862)]
+            'storage-explorer':[(5,539,640,733),(433,739,899,896)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
