@@ -689,3 +689,8 @@ test('Azure Web Application Firewall uses exclusive verified 8K mapping', () => 
 test('Azure Network Function Manager uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/networking/azure-network-function-manager.webp'], '/azure/8k/azure-network-function-manager-fidelity-v1.webp');
 });
+
+
+test('Azure Front Door uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/networking/azure-front-door.webp'], '/azure/8k/azure-front-door-fidelity-v1.webp');
+});
