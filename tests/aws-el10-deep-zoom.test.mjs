@@ -824,3 +824,8 @@ test('Storage Accounts uses exclusive verified 8K mapping', () => {
 test('Queue Storage uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/storage/queue-storage.webp'], '/azure/8k/queue-storage-fidelity-v1.webp');
 });
+
+
+test('Storage Explorer uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/storage/storage-explorer.webp'], '/azure/8k/storage-explorer-fidelity-v1.webp');
+});
