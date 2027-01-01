@@ -834,3 +834,13 @@ test('Storage Explorer uses exclusive verified 8K mapping', () => {
 test('Azure Lab Services uses exclusive verified 8K mapping', () => {
   assert.equal(map['/azure/virtual-desktop-infrastructure/azure-lab-services.webp'], '/azure/8k/azure-lab-services-fidelity-v1.webp');
 });
+
+
+test('Azure Storage Discovery uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/storage/azure-storage-discovery.webp'], '/azure/8k/azure-storage-discovery-fidelity-v1.webp');
+});
+
+
+test('Azure SignalR Service uses exclusive verified 8K mapping', () => {
+  assert.equal(map['/azure/web/azure-signalr-service.webp'], '/azure/8k/azure-signalr-service-fidelity-v1.webp');
+});

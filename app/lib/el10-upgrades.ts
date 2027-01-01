@@ -520,6 +520,8 @@ export const el10UpgradeAssets: Record<string, string> = {
   "/azure/storage/queue-storage.webp": "/azure/8k/queue-storage-fidelity-v1.webp",
   "/azure/storage/storage-explorer.webp": "/azure/8k/storage-explorer-fidelity-v1.webp",
   "/azure/virtual-desktop-infrastructure/azure-lab-services.webp": "/azure/8k/azure-lab-services-fidelity-v1.webp",
+  "/azure/storage/azure-storage-discovery.webp": "/azure/8k/azure-storage-discovery-fidelity-v1.webp",
+  "/azure/web/azure-signalr-service.webp": "/azure/8k/azure-signalr-service-fidelity-v1.webp",
 };
 
 // EL10 release verification: AWS Budgets fidelity v7.
