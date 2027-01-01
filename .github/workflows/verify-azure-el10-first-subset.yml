@@ -1,4 +1,4 @@
-name: Verify Disk and Queue Storage production viewers
+name: Verify four newly mapped Storage production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,13 +11,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-disk-storage
-            label: Azure Disk Storage
-            asset: azure-disk-storage
+          - slug: azure-elastic-san
+            label: Azure Elastic SAN
+            asset: azure-elastic-san
             branch: Storage
           - slug: queue-storage
             label: Queue Storage
             asset: queue-storage
+            branch: Storage
+          - slug: storage-accounts
+            label: Storage Accounts
+            asset: storage-accounts
+            branch: Storage
+          - slug: storage-explorer
+            label: Storage Explorer
+            asset: storage-explorer
             branch: Storage
     env:
       SLUG: ${{ matrix.slug }}
@@ -29,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 01f304434f32ea26eb20059dc77688d5da3d01d7
+          ref: 57def4d3b695a67b3cd3d48472aa4f60e57ac759
           sparse-checkout: |
             app/services
             app/azure-services
@@ -73,7 +81,7 @@ jobs:
                     if(!(await selected.isVisible())){await target.waitFor({timeout:10000});await target.click();}
                     await selected.waitFor({timeout:15000});
                     await show.waitFor({timeout:15000});
-                    await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
+                    console.log('VIEWER_DIAGNOSTIC',await meta.allTextContents(),await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>e.name.includes('/azure/')).map(e=>e.name)));await meta.getByText('7680 × 4320 px',{exact:false}).waitFor({timeout:15000});
                     await page.waitForFunction(s=>[...performance.getEntriesByType('resource')].some(e=>e.name.includes('/azure/8k/'+s+'-fidelity-v1.webp')),asset,{timeout:15000});
                     assert.ok(seen.some(u=>u.includes('/azure/8k/'+asset+'-fidelity-v1.webp')),seen.join(','));
                     break;
