@@ -1,4 +1,4 @@
-name: Azure SignalR typography and diagram fidelity QA 3
+name: Azure Storage Discovery final direction fidelity QA
 on:
   push:
     branches: [el10-release-verification]
@@ -11,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-signalr-service
-            renderer: azure-signalr-service-render.mjs
-            hash: 301a89f9315f141da96c5c5b58212717d52506bbeb10ce9d29b03510dd622a80
+          - slug: azure-storage-discovery
+            renderer: azure-storage-discovery-render.mjs
+            hash: 2c1f8eb7e1c399d0f6ebc999cf9e6250f882209a310db781eb1c5c31b8ab5cf6
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -33,7 +33,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p qa icons
-          aws s3 cp "s3://$R2_BUCKET/azure/web/azure-signalr-service.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
+          aws s3 cp "s3://$R2_BUCKET/azure/storage/azure-storage-discovery.webp" source.webp --endpoint-url "$R2_ENDPOINT" --only-show-errors
           echo "$ORIGINAL_SHA  source.webp" | sha256sum -c -
           for n in microsoft-foundry azure-ai-search; do
             aws s3 cp "s3://$R2_BUCKET/azure-icons/$n.svg" "icons/$n.svg" --endpoint-url "$R2_ENDPOINT" --only-show-errors
@@ -57,7 +57,7 @@ jobs:
           im.resize((1600,900),Image.Resampling.LANCZOS).save('qa/fit.jpg',quality=74)
           source.resize((1600,900),Image.Resampling.LANCZOS).save('qa/original.jpg',quality=74)
           boxes={
-            'azure-signalr-service':[(333,542,973,729),(6,734,562,867)]
+            'azure-storage-discovery':[(869,306,1594,539),(339,542,672,726)]
           }
           names=['fit','original']
           for i,b in enumerate(boxes[os.environ['SLUG']]):
