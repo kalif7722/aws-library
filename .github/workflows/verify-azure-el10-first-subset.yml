@@ -1,4 +1,4 @@
-name: Verify Azure Lab Services production viewer
+name: Verify final Azure production viewers
 on:
   push:
     branches: [el10-release-verification]
@@ -11,10 +11,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - slug: azure-lab-services
-            label: Azure Lab Services
-            asset: azure-lab-services
-            branch: Virtual desktop infrastructure
+          - slug: azure-storage-discovery
+            label: Azure Storage Discovery
+            asset: azure-storage-discovery
+            branch: Storage
+          - slug: azure-signalr-service
+            label: Azure SignalR Service
+            asset: azure-signalr-service
+            branch: Web
     env:
       SLUG: ${{ matrix.slug }}
       BRANCH: ${{ matrix.branch }}
@@ -25,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 8f1f502c6be160edebe28b15543dd12c765a05f4
+          ref: bb74c36b9e5a584ec6fa3eb02f8393e1d291e8a7
           sparse-checkout: |
             app/services
             app/azure-services
